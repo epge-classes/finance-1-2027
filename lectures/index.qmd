@@ -1,0 +1,63 @@
+---
+pagetitle: "Finance I - FGV EPGE 2027"
+format:
+  html:
+    theme: [default, _theme/landing.scss]
+    include-in-header: _theme/fonts.html
+    page-layout: article
+    anchor-sections: false
+---
+
+<!-- Course landing page, published at the site root.
+     To release a lecture, replace its [coming soon]{.soon} with this span
+     (change both folder names):
+     [[Slides](lecture00/lecture00.html){.pill} [PDF](lecture00/lecture00.html?print-pdf "Print-ready view: use your browser's Print → Save as PDF"){.pill}]{.links}
+     Lecture titles follow the 2026 iteration; update each one to match its deck when it is ported. -->
+
+::: {.hero}
+# Finance I
+
+[[**Raul Riva**](https://rgriva.github.io/)]{.sub}
+
+[[FGV EPGE]{.fgv} · 2027]{.sub}
+:::
+
+::: {.navlinks}
+[Course repository](https://github.com/epge-classes/finance-1-2027){.pill}
+[Syllabus](https://github.com/epge-classes/finance-1-2027#readme){.pill}
+[Topics and readings](https://github.com/epge-classes/finance-1-2027/blob/main/Topics.md){.pill}
+[Research proposal](https://github.com/epge-classes/finance-1-2027/blob/main/Instructions_Research_Proposal.md){.pill}
+[Paper presentation](https://github.com/epge-classes/finance-1-2027/blob/main/Instructions_Paper_Presentation.md){.pill}
+:::
+
+## Lectures
+
+::: {.lectures}
+- [00]{.num} [Class Setup]{.ttl} [coming soon]{.soon}
+- [01]{.num} [Motivation + Stylized Facts]{.ttl} [coming soon]{.soon}
+- [02]{.num} [Welcome to Class, Mr. SDF]{.ttl} [coming soon]{.soon}
+- [03]{.num} [The Geometry of No-Arbitrage]{.ttl} [coming soon]{.soon}
+- [04]{.num} [Beta-Representation of Returns and Factor Models]{.ttl} [coming soon]{.soon}
+- [05]{.num} [The Equity Premium and Risk-Free Rate Puzzles]{.ttl} [coming soon]{.soon}
+- [06]{.num} [Excessive Volatility in Prices and Returns]{.ttl} [coming soon]{.soon}
+- [07]{.num} [By Force of Habit]{.ttl} [coming soon]{.soon}
+- [08]{.num} [Rare Disasters and Asset Prices]{.ttl} [coming soon]{.soon}
+- [09]{.num} [Risk Aversion vs Intertemporal Substitution]{.ttl} [coming soon]{.soon}
+- [10]{.num} [Long-Run Risks]{.ttl} [coming soon]{.soon}
+- [11]{.num} [Early CAPM Tests and First Cracks]{.ttl} [coming soon]{.soon}
+- [12]{.num} [The Death of CAPM?]{.ttl} [coming soon]{.soon}
+- [13]{.num} [Characteristics, Covariances, and Time-Varying Betas]{.ttl} [coming soon]{.soon}
+- [14]{.num} [The Factor Zoo]{.ttl} [coming soon]{.soon}
+- [15]{.num} [Regularization and High-Dimensional Inference]{.ttl} [coming soon]{.soon}
+- [16]{.num} [Asset Pricing in High Dimensions]{.ttl} [coming soon]{.soon}
+- [17]{.num} [Intro to the Term Structure]{.ttl} [coming soon]{.soon}
+- [18]{.num} [Exponentially Affine Models in Discrete Time]{.ttl} [coming soon]{.soon}
+:::
+
+::: {.pdfnote}
+**PDF** opens a print-ready version of the slides. Use your browser's *Print → Save as PDF* (works best in Chrome).
+:::
+
+::: {.footer-note}
+Materials licensed under [CC BY 4.0](https://github.com/epge-classes/finance-1-2027/blob/main/LICENSE). You can freely use, share, and adapt them, provided you give appropriate credit.
+:::
