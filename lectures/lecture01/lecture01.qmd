@@ -1,0 +1,1323 @@
+---
+title: "Lecture 1: Stylized Facts in Asset Pricing"
+talkdate: "January 2027"
+bibliography: ../asset_pricing_references.bib
+jupyter: python3
+---
+
+```{python}
+#| include: false
+# Data come from the download_*.py scripts in this folder (see their docstrings).
+# This cell only reads data/*.csv: the deck never touches the network.
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from matplotlib.dates import date2num
+from matplotlib.ticker import PercentFormatter, FuncFormatter, LogLocator, NullFormatter, MultipleLocator
+import matplotlib.dates as mdates
+from matplotlib.colors import LinearSegmentedColormap
+import statsmodels.api as sm
+from statsmodels.tsa.stattools import acf
+from scipy import stats
+import json
+
+blue, orange, slate, green, red, grey = "#0072BC", "#EB811B", "#2D3E50", "#2E7D32", "#C62828", "#9AA5B1"
+fgv_map = LinearSegmentedColormap.from_list("fgv", ["#BFDDF0", "#0072BC", "#2D3E50"])
+
+plt.rcParams.update({
+    "font.family": "Arial", "font.size": 13, "axes.labelsize": 13, "axes.titlesize": 14,
+    "axes.titlecolor": slate, "xtick.labelsize": 12, "ytick.labelsize": 12,
+    "legend.fontsize": 12, "legend.frameon": False,
+    "axes.spines.top": True, "axes.spines.right": True, "axes.linewidth": 0.9,
+    "xtick.direction": "in", "ytick.direction": "in", "xtick.top": True, "ytick.right": True,
+    "mathtext.fontset": "custom", "mathtext.rm": "Arial", "mathtext.it": "Arial:italic",
+    "mathtext.bf": "Arial:bold", "mathtext.sf": "Arial",
+    "axes.grid": True, "grid.alpha": 0.25, "axes.axisbelow": True,
+    "lines.linewidth": 2.0, "figure.dpi": 200,
+})
+
+
+def load(name):
+    return pd.read_csv(f"data/{name}", parse_dates=["date"], index_col="date")
+
+
+def month(ts):
+    return f"{pd.Timestamp(ts):%B %Y}"
+
+
+def pct(x, d=1):
+    return f"{100 * x:.{d}f}%".replace("-", "−")
+
+
+def num(x, d=2):
+    return f"{x:.{d}f}".replace("-", "−")
+
+
+def pct_axis(ax, which="y", decimals=0):
+    (ax.yaxis if which == "y" else ax.xaxis).set_major_formatter(PercentFormatter(1.0, decimals=decimals))
+
+
+def end_labels(ax, items, gap=0.07, dx=0.012, fontsize=12):
+    """Label lines at their right end; items are (x, y, text, color[, alpha]).
+    Labels are pushed apart to at least `gap` (axes fraction). Call after setting limits."""
+    ax.get_xlim(), ax.get_ylim()                      # settle autoscaled limits first
+    to_axes = ax.transData + ax.transAxes.inverted()
+    pts = []
+    for item in items:
+        x, y, text, color = item[:4]
+        alpha = item[4] if len(item) > 4 else 1.0
+        xa, ya = to_axes.transform((date2num(x) if hasattr(x, "year") else x, y))
+        pts.append([xa, ya, ya, text, color, alpha])
+    pts.sort(key=lambda p: p[1])
+    for i in range(1, len(pts)):
+        pts[i][2] = max(pts[i][2], pts[i - 1][2] + gap)
+    for xa, ya, yl, text, color, alpha in pts:
+        ax.annotate(text, xy=(xa, ya), xycoords="axes fraction", xytext=(xa + dx, yl),
+                    textcoords="axes fraction", va="center", ha="left", color=color,
+                    fontsize=fontsize, fontweight="bold", alpha=alpha, annotation_clip=False)
+
+
+def ojs_json(name, obj):
+    """Hand data to OJS as JSON inside the page; call it from a cell with `output: asis`.
+    (ojs_define, or HTML display output, would make Quarto load RequireJS from a CDN.)"""
+    print(f'\n<script type="application/json" id="ojs-{name}">{json.dumps(obj)}</script>\n')
+
+
+def full_months(s):
+    """Drop a trailing partial month."""
+    last = s.index.max()
+    if (last + pd.offsets.BDay(1)).month == last.month:
+        return s[s.index < last.replace(day=1)]
+    return s
+
+
+def stems(ax, lags, rho, color, offset=0.0, lw=2.4, ms=6):
+    ax.vlines(lags + offset, 0, rho, color=color, lw=lw)
+    ax.plot(lags + offset, rho, "o", color=color, ms=ms)
+
+
+# ---- Data ----
+ff3m, ff3d, ff5 = load("ff3_monthly.csv"), load("ff3_daily.csv"), load("ff5_monthly.csv")
+beta_p, ff25, sorts = load("beta_deciles_monthly.csv"), load("ff25_monthly.csv"), load("sorts_monthly.csv")
+shiller = load("shiller_monthly.csv")
+fred_d, fred_m, fred_q = load("fred_daily.csv"), load("fred_monthly.csv"), load("fred_quarterly.csv")
+gsw, br = load("gsw_monthly.csv"), load("brazil_daily.csv")
+
+shiller = shiller[shiller.D.notna()]
+ff_end = month(ff3m.index.max())
+shiller_end = month(shiller.index.max())
+vix_end = month(fred_d.vix.dropna().index.max())
+fx_end = month(fred_d.brl_usd.dropna().index.max())
+gsw_end = month(gsw.index.max())
+br_end = month(br.ibov.dropna().index.max())
+
+# US market: monthly and daily total returns, annual excess returns over full years
+us_m = ff3m.mkt_rf + ff3m.rf
+us_d = ff3d.mkt_rf + ff3d.rf
+full_years = ff3m.groupby(ff3m.index.year).size().loc[lambda n: n == 12].index
+us_ann = (1 + us_m).groupby(us_m.index.year).prod().loc[full_years] - 1
+rf_ann = (1 + ff3m.rf).groupby(ff3m.index.year).prod().loc[full_years] - 1
+us_xs = us_ann - rf_ann
+us_y0, us_y1 = full_years.min(), full_years.max()
+
+# Brazil: Ibovespa (a total-return index) and the CDI, from the end of 1994
+ibov = br.ibov.dropna()
+cdi = (br.cdi_daily_pct / 100).dropna()
+br_years = range(1995, min(ibov.index.max().year, cdi.index.max().year))
+br_ann = ibov.groupby(ibov.index.year).last().pct_change().loc[br_years]
+cdi_ann = ((1 + cdi).groupby(cdi.index.year).prod() - 1).loc[br_years]
+br_xs = br_ann - cdi_ann
+br_y1 = max(br_years)
+br_d = ibov.pct_change().loc["1995":]
+us_d95 = us_d.loc["1995":]
+
+# Shiller, January observations
+jan = shiller[shiller.index.month == 1].copy()
+jan.index = jan.index.year
+post = jan.loc[1947:]
+dp_now = float(np.log(shiller.D.iloc[-1] / shiller.P.iloc[-1]))
+```
+
+## What Is Asset Pricing?
+
+- How are financial assets _priced_?
+- Why do different stocks have different expected returns?
+- Why do bonds with different maturities have different yields?
+- Why are prices moving around all the time?
+- How do people allocate money across assets? How _should_ they do it?
+- Why do we have some insurance contracts, but not _all_ of them?
+
+## Are These Things Really Separated?
+
+- Asset pricing, corporate finance, banking, microstructure, financial econometrics, ...
+- The split is just pedagogical. It's all Economics
+- This course is about Asset Pricing. Reason: that's what I know best
+
+. . .
+
+- Felipe: across Asset Pricing and Corporate Finance
+- Lars: Banking and Financial Intermediation
+- Rodrigo Leite: Behavioral Finance, at COPPEAD
+- Fernando Mendo: Macro-Finance, at PUC
+- EMAp: lots of Financial Math
+
+## What Are the Top Journals?
+
+- Economics: the usual top 5
+- Finance: _Journal of Finance_, _Journal of Financial Economics_, _Review of Financial Studies_
+- Also great: _JFQA_, _Management Science_, _Review of Finance_
+- Econometrics-oriented: _J. of Econometrics_, _JBES_, _JAE_, _J. of Financial Econometrics_
+- Surveys: _JEL_, _JEP_, _Annual Review of Financial Economics_
+
+. . .
+
+::: {.center}
+[Go through the latest issues and see what interests you!]{.alert}
+:::
+
+## Flight Plan
+
+1. The aggregate stock market: a large, noisy premium
+2. Volatility and tails: clusters, persistence, crashes
+3. The cross-section: what does (and does not) explain average returns
+4. Bonds: level, slope and shape of the yield curve
+5. Exchange rates: random walks, and yet carry pays
+
+. . .
+
+The rest of the course tries to explain these facts
+
+# The Aggregate Stock Market {visibility="uncounted"}
+
+## Stocks Beat Bills in the US, Not in Brazil
+
+```{python}
+#| include: false
+start_us = pd.Series({pd.Timestamp("1926-06-30"): 1.0})
+start_br = pd.Series({pd.Timestamp("1994-12-31"): 1.0})
+us_w = pd.concat([start_us, (1 + us_m).cumprod()])
+rf_w = pd.concat([start_us, (1 + ff3m.rf).cumprod()])
+ibov_w = pd.concat([start_br, (ibov.loc["1995":] / ibov.loc[:"1994"].iloc[-1]).resample("ME").last()])
+cdi_w = pd.concat([start_br, (1 + cdi.loc["1995":]).cumprod().resample("ME").last()])
+br_ahead = ibov_w[ibov_w > cdi_w].index.max()
+
+
+def wealth_fig(show_stocks):
+    a = 1.0 if show_stocks else 0.0
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), gridspec_kw={"width_ratios": [1.5, 1]})
+    panels = [
+        (axes[0], us_w, rf_w, "Stocks", "T-bills", blue, r"\$", "United States, since 1926", (0.5, 5e4)),
+        (axes[1], ibov_w, cdi_w, "Ibovespa", "CDI", orange, r"R\$", "Brazil, since 1995", (0.3, 300)),
+    ]
+    for ax, stock, bill, sname, bname, color, cur, title, ylim in panels:
+        ax.plot(bill, color=slate, lw=2.2)
+        ax.plot(stock, color=color, lw=1.8, alpha=a)
+        ax.set_yscale("log")
+        ax.set_ylim(*ylim)
+        ax.set_xlim(stock.index.min(), stock.index.max())
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}" if v >= 1 else f"{v:g}"))
+        ax.set_title(title, loc="left")
+        end_labels(ax, [
+            (bill.index[-1], bill.iloc[-1], f"{bname}: {cur}{bill.iloc[-1]:,.0f}", slate),
+            (stock.index[-1], stock.iloc[-1], f"{sname}: {cur}{stock.iloc[-1]:,.0f}", color, a),
+        ], gap=0.09)
+    axes[0].xaxis.set_major_locator(mdates.YearLocator(20))
+    axes[1].xaxis.set_major_locator(mdates.YearLocator(10))
+    axes[0].set_ylabel("Value of 1 invested (log scale)")
+    fig.tight_layout(w_pad=4)
+```
+
+::: {.r-stack}
+```{python}
+#| fig-align: center
+#| fig-alt: "Two panels on a log scale. Left: value of one dollar invested in US one-month Treasury bills since 1926. Right: value of one real invested in the Brazilian CDI since 1995."
+wealth_fig(show_stocks=False)
+```
+
+::: {.fragment fragment-index=1}
+```{python}
+#| fig-align: center
+#| fig-alt: "Same two panels with stocks added. One dollar in the US stock market in 1926 grew to tens of thousands of dollars, far above bills. In Brazil, one real in the Ibovespa since 1995 ended below one real in the CDI."
+wealth_fig(show_stocks=True)
+```
+:::
+:::
+
+::: {.fragment fragment-index=1}
+- Brazil: the Ibovespa was last ahead of the CDI in `{python} month(br_ahead)`
+:::
+
+Source: Ken French, through `{python} ff_end`; B3 and BCB, through `{python} br_end`
+
+## How Big Is the Premium?
+
+```{python}
+#| output: asis
+def premium_row(name, x):
+    m, s, n = x.mean(), x.std(), len(x)
+    se = s / np.sqrt(n)
+    return {"Annual excess returns": name, "Mean": pct(m), "Volatility": pct(s), "Sharpe ratio": num(m / s),
+            "Std. error": pct(se), "95% interval": f"[{pct(m - 1.96 * se)},\u00a0{pct(m + 1.96 * se)}]"}
+
+
+prem = pd.DataFrame([
+    premium_row(f"US, {us_y0}–{us_y1}", us_xs),
+    premium_row(f"US, 1995–{us_y1}", us_xs.loc[1995:]),
+    premium_row(f"Brazil, 1995–{br_y1}", br_xs),
+])
+print(prem.to_markdown(index=False, disable_numparse=True, colalign=["left"] + ["right"] * 5))
+us_ci_width = num(100 * 2 * 1.96 * us_xs.std() / np.sqrt(len(us_xs)), 0)
+```
+
+- Even with `{python} len(us_xs)` years of US data, the 95% interval is `{python} us_ci_width` points wide
+- Brazil: a positive average premium, yet the CDI ended ahead. Volatility drag:
+
+$$
+\E[\log(1 + R)] \approx \E[R] - \tfrac{1}{2}\Var(R)
+$$
+
+Source: Ken French; B3 and BCB
+
+## A Century Is a Short Sample
+
+```{python}
+#| echo: false
+#| output: asis
+ojs_json("eqp", {"mu": float(us_xs.mean()), "sigma": float(us_xs.std()), "T": int(len(us_xs))})
+```
+
+{{< include ../_libs/ojs-local.qmd >}}
+
+```{ojs}
+//| echo: false
+//| output: false
+ojsData = name => JSON.parse(document.getElementById(`ojs-${name}`).textContent)
+eqp = ojsData("eqp")
+dpd = ojsData("dpd")
+dpnow = ojsData("dpnow")
+gswd = ojsData("gswd")
+```
+
+Simulated i.i.d. returns with the US mean and volatility; shaded: 95% interval
+
+```{ojs}
+//| echo: false
+viewof eq = Inputs.form({
+  T: Inputs.range([10, 200], {value: eqp.T, step: 1, label: "Years T"}),
+  seed: Inputs.button("Draw new history", {value: 1, reduce: v => v + 1})
+}, {template: ({T, seed}) => {
+  T.style.setProperty("--input-width", "380px")
+  T.style.setProperty("--label-width", "80px")
+  T.style.maxWidth = "none"
+  return html`<div style="display: flex; justify-content: center; align-items: center; column-gap: 30px">${T}${seed}</div>`
+}})
+```
+
+```{ojs}
+//| echo: false
+// Mixes the click count, so that "Draw new history" really changes the first draws
+hashSeed = k => {
+  let x = Math.imul(k ^ (k >>> 16), 0x85ebca6b)
+  x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35)
+  return ((x ^ (x >>> 16)) >>> 0) / 4294967296
+}
+
+eqDraws = {
+  const draw = d3.randomNormal.source(d3.randomLcg(hashSeed(1926 + eq.seed)))(eqp.mu, eqp.sigma)
+  return Float64Array.from({length: 200}, draw)
+}
+
+eqPath = {
+  let s = 0
+  return Array.from({length: eq.T}, (_, t) => {
+    s += eqDraws[t]
+    const m = s / (t + 1), half = 1.96 * eqp.sigma / Math.sqrt(t + 1)
+    return {t: t + 1, m, lo: m - half, hi: m + half}
+  })
+}
+
+eqStats = {
+  const x = eqDraws.slice(0, eq.T)
+  const m = d3.mean(x), se = d3.deviation(x) / Math.sqrt(eq.T)
+  return {m, se, t: m / se}
+}
+
+html`<div style="text-align: center; font-size: 21px; margin-top: 4px">
+  After ${eq.T} years: mean = <b>${(100 * eqStats.m).toFixed(1)}%</b>, s.e. = ${(100 * eqStats.se).toFixed(1)}%,
+  <span style="color: #EB811B; font-weight: bold"><i>t</i> = ${eqStats.t.toFixed(1)}</span>.
+  True mean: ${(100 * eqp.mu).toFixed(1)}%
+</div>
+${Plot.plot({
+  width: 1100, height: 380, marginLeft: 60, marginBottom: 45, marginRight: 20,
+  style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
+  x: {label: "Years of data", labelAnchor: "center", labelArrow: "none", domain: [0, 200]},
+  y: {label: null, domain: [-0.15, 0.35], tickFormat: "%", ticks: 6},
+  grid: true,
+  clip: true,
+  marks: [
+    Plot.frame({stroke: "black"}),
+    Plot.areaY(eqPath, {x: "t", y1: "lo", y2: "hi", fill: "#0072BC", fillOpacity: 0.15}),
+    Plot.ruleY([0], {stroke: "black"}),
+    Plot.ruleY([eqp.mu], {stroke: "#2D3E50", strokeDasharray: "6,4", strokeWidth: 2}),
+    Plot.line(eqPath, {x: "t", y: "m", stroke: "#0072BC", strokeWidth: 3})
+  ]
+})}`
+```
+
+- [Exercise: How many years of data give a 95% interval of ±1 point?]{.alert}
+
+## Consumption Is Smooth, Stocks Are Not
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Annual US real stock returns, real consumption growth per capita and real T-bill returns since 1948. Stock returns swing between large gains and losses, while consumption growth and the real bill rate stay within a few percent."
+pce = fred_q.real_pce_pc.dropna()
+cons_g = np.log(pce[pce.index.month == 10]).diff()          # fourth quarter to fourth quarter
+cons_g.index = cons_g.index.year
+cpi_dec = fred_m.cpi.dropna()
+infl = np.log(cpi_dec[cpi_dec.index.month == 12]).diff()    # December to December
+infl.index = infl.index.year
+c_years = cons_g.dropna().index.intersection(infl.dropna().index).intersection(us_ann.index)
+real_stock = (np.log(1 + us_ann) - infl).loc[c_years]
+real_bill = (np.log(1 + rf_ann) - infl).loc[c_years]
+cons = cons_g.loc[c_years]
+
+fig, ax = plt.subplots(figsize=(11, 4.8))
+ax.axhline(0, color=slate, lw=1)
+ax.plot(c_years, real_stock, color=blue, lw=1.8, marker="o", ms=3.5)
+ax.plot(c_years, real_bill, color=grey, lw=2.0)
+ax.plot(c_years, cons, color=orange, lw=2.4)
+ax.set_xlim(c_years.min(), c_years.max())
+pct_axis(ax)
+end_labels(ax, [
+    (c_years[-1], real_stock.iloc[-1], "Real stock return", blue),
+    (c_years[-1], cons.iloc[-1], "Consumption growth", orange),
+    (c_years[-1], real_bill.iloc[-1], "Real T-bill", grey),
+], gap=0.07)
+fig.tight_layout()
+
+vol_c, vol_s, vol_b = pct(cons.std()), pct(real_stock.std()), pct(real_bill.std())
+corr_cs = num(cons.corr(real_stock))
+```
+
+- Volatility: consumption `{python} vol_c`, real T-bill `{python} vol_b`, stocks `{python} vol_s`
+- Correlation of consumption and stocks: `{python} corr_cs`. So why is the premium so large? Lecture 5
+
+Source: FRED and Ken French, `{python} int(c_years.min())`–`{python} int(c_years.max())`
+
+## Prices Move Much More Than Dividends
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Real S&P Composite price and real dividends since 1871, both starting at one, on a log scale. Dividends grow along a steady path; prices swing far above and below it for decades at a time."
+fig, ax = plt.subplots(figsize=(11, 5.4))
+rp = shiller.real_price / shiller.real_price.iloc[0]
+rd = shiller.real_dividend / shiller.real_dividend.iloc[0]
+ax.plot(rp, color=blue, lw=1.6)
+ax.plot(rd, color=orange, lw=2.4)
+ax.set_yscale("log")
+ax.set_xlim(shiller.index.min(), shiller.index.max())
+ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5)))
+ax.yaxis.set_minor_formatter(NullFormatter())
+ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}" if v >= 1 else f"{v:g}"))
+ax.set_ylabel("Real value, January 1871 = 1 (log scale)")
+end_labels(ax, [(rp.index[-1], rp.iloc[-1], "Real price", blue),
+                (rd.index[-1], rd.iloc[-1], "Real dividends", orange)])
+fig.tight_layout()
+
+vol_p = pct(np.log(jan.real_price).diff().std(), 0)
+vol_d = pct(np.log(jan.real_dividend).diff().std(), 0)
+```
+
+- Volatility of annual changes since 1871: real prices `{python} vol_p`, real dividends `{python} vol_d` [@Shiller1981]
+
+Source: Robert Shiller, through `{python} shiller_end`
+
+## High Prices Today, Low Returns Tomorrow
+
+```{python}
+#| echo: false
+#| output: asis
+ojs_json("dpd", {"year": post.index.tolist(), "dp": np.log(post.D / post.P).round(5).tolist(),
+                 "tr": post.real_total_return_price.round(4).tolist()})
+ojs_json("dpnow", {"dp": float(dp_now), "label": month(shiller.index.max())})
+```
+
+```{ojs}
+//| echo: false
+viewof dpIn = Inputs.form({
+  h: Inputs.range([1, 15], {value: 10, step: 1, label: "Horizon h (years)"})
+}, {template: ({h}) => {
+  h.style.setProperty("--input-width", "380px")
+  h.style.setProperty("--label-width", "210px")
+  h.style.maxWidth = "none"
+  return html`<div style="display: flex; justify-content: center">${h}</div>`
+}})
+```
+
+```{ojs}
+//| echo: false
+dpRows = transpose(dpd)
+
+dpPts = dpRows.slice(0, dpRows.length - dpIn.h).map((d, i) => ({
+  year: d.year, dp: d.dp, r: Math.log(dpRows[i + dpIn.h].tr / d.tr) / dpIn.h
+}))
+
+dpFit = {
+  const mx = d3.mean(dpPts, d => d.dp), my = d3.mean(dpPts, d => d.r)
+  let sxx = 0, sxy = 0, syy = 0
+  for (const d of dpPts) {
+    sxx += (d.dp - mx) ** 2; sxy += (d.dp - mx) * (d.r - my); syy += (d.r - my) ** 2
+  }
+  const b = sxy / sxx
+  return {a: my - b * mx, b, r2: sxy * sxy / (sxx * syy), n: dpPts.length}
+}
+
+dpXDomain = {
+  const e = d3.extent([...dpRows.map(d => d.dp), dpnow.dp])
+  return [e[0] - 0.1, e[1] + 0.1]
+}
+
+dpLine = dpXDomain.map(x => ({x, y: dpFit.a + dpFit.b * x}))
+
+html`<div style="text-align: center; font-size: 21px; margin-top: 4px">
+  ${dpFit.n} years, from 1947: slope = ${dpFit.b.toFixed(3)},
+  <span style="color: #EB811B; font-weight: bold">R² = ${dpFit.r2.toFixed(2)}</span>
+</div>
+${Plot.plot({
+  width: 1100, height: 410, marginLeft: 70, marginBottom: 50, marginRight: 30,
+  style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
+  x: {label: "log(D/P) in January of year t", labelAnchor: "center", labelArrow: "none", domain: dpXDomain},
+  y: {label: "Real return per year, t to t + h", labelArrow: "none", tickFormat: "%", ticks: 6},
+  grid: true,
+  marks: [
+    Plot.frame({stroke: "black"}),
+    Plot.ruleY([0], {stroke: "black"}),
+    Plot.ruleX([dpnow.dp], {stroke: "#2D3E50", strokeDasharray: "6,4", strokeWidth: 2}),
+    Plot.text([dpnow], {x: "dp", frameAnchor: "top", dx: 8, dy: 4, textAnchor: "start", text: d => `Today: ${d.label}`, fill: "#2D3E50", fontWeight: "bold"}),
+    Plot.dot(dpPts, {x: "dp", y: "r", r: 4.5, fill: "#0072BC", fillOpacity: 0.65}),
+    Plot.line(dpLine, {x: "x", y: "y", stroke: "#EB811B", strokeWidth: 3})
+  ]
+})}`
+```
+
+Source: Robert Shiller
+
+## Dividend Yields Predict Returns, Not Dividends
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Grouped bars of R-squared by horizon, since 1947. The R-squared of future real returns on the log dividend yield grows with the horizon, while the R-squared for future real dividend growth stays close to zero."
+hs = [1, 3, 5, 10]
+dp_post = np.log(post.D / post.P)
+
+
+def r2(y):
+    d = pd.concat([y, dp_post], axis=1, keys=["y", "x"]).dropna()
+    return sm.OLS(d.y, sm.add_constant(d.x)).fit().rsquared
+
+
+r2_ret = [r2(np.log(post.real_total_return_price.shift(-h) / post.real_total_return_price)) for h in hs]
+r2_div = [r2(np.log(post.real_dividend.shift(-h) / post.real_dividend)) for h in hs]
+
+fig, ax = plt.subplots(figsize=(11, 4.8))
+pos, wdt = np.arange(len(hs)), 0.36
+for vals, off, color in [(r2_ret, -wdt / 2, blue), (r2_div, wdt / 2, orange)]:
+    bars = ax.bar(pos + off, vals, wdt, color=color)
+    ax.bar_label(bars, labels=[pct(v, 0) for v in vals], padding=3, fontsize=12, color=color, fontweight="bold")
+ax.set_xticks(pos, [f"{h} year" + ("s" if h > 1 else "") for h in hs])
+ax.set_xlabel("Horizon h")
+ax.set_ylabel(r"$R^2$")
+ax.grid(axis="x", visible=False)
+pct_axis(ax)
+ax.set_ylim(0, max(r2_ret) * 1.2)
+ax.text(0.02, 0.92, "Real returns", color=blue, fontweight="bold", transform=ax.transAxes, fontsize=13)
+ax.text(0.02, 0.83, "Real dividend growth", color=orange, fontweight="bold", transform=ax.transAxes, fontsize=13)
+fig.tight_layout()
+```
+
+- At 10 years, log D/P explains `{python} pct(r2_ret[-1], 0)` of returns and `{python} pct(r2_div[-1], 0)` of dividend growth. Lecture 6
+
+Source: Robert Shiller. See @cochrane_presidential_2011
+
+## Short-Horizon Returns Are Nearly Unpredictable
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Autocorrelations of daily stock returns at lags 1 to 20 for the US and Brazil since 1995. All are small, below 0.1 in absolute value, though a few fall just outside the narrow 95 percent band."
+nl = 20
+lags = np.arange(1, nl + 1)
+acf_us = acf(us_d95, nlags=nl, fft=True)[1:]
+acf_br = acf(br_d, nlags=nl, fft=True)[1:]
+
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), sharey=True)
+for ax, rho, n, color, title in [(axes[0], acf_us, len(us_d95), blue, "United States"),
+                                 (axes[1], acf_br, len(br_d), orange, "Brazil")]:
+    band = 1.96 / np.sqrt(n)
+    ax.axhspan(-band, band, color=grey, alpha=0.3, lw=0)
+    ax.axhline(0, color=slate, lw=1)
+    stems(ax, lags, rho, color)
+    ax.set_xticks([1, 5, 10, 15, 20])
+    ax.set_xlabel("Lag (trading days)")
+    ax.set_title(title, loc="left")
+ac_lim = max(0.1, 1.2 * max(np.abs(acf_us).max(), np.abs(acf_br).max()))
+ax.set_ylim(-ac_lim, ac_lim)
+ax.yaxis.set_major_locator(MultipleLocator(0.05))
+axes[0].set_ylabel("Autocorrelation")
+fig.tight_layout(w_pad=3)
+
+max_ac_us, max_ac_br = num(np.abs(acf_us).max()), num(np.abs(acf_br).max())
+max_r2 = pct(max(np.abs(acf_us).max(), np.abs(acf_br).max()) ** 2)
+```
+
+- Largest $|\rho|$: `{python} max_ac_us` (US), `{python} max_ac_br` (Brazil). No single lag explains more than `{python} max_r2` of today
+
+Source: Ken French, through `{python} ff_end`; B3, through `{python} br_end`
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# Volatility and Tails {visibility="uncounted"}
+
+## Volatility Comes in Clusters
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Daily stock returns: the US since 1926 on top and Brazil since 1995 below. Quiet stretches alternate with bursts of large moves, such as the early 1930s, 1987, 2008 and 2020 in the US and the late 1990s, 2008 and 2020 in Brazil."
+fig, axes = plt.subplots(2, 1, figsize=(11, 5.4))
+for ax, r, color, title in [(axes[0], us_d, blue, "United States, since 1926"),
+                            (axes[1], br_d, orange, "Brazil, since 1995")]:
+    ax.plot(r.index, r.values, color=color, lw=0.6, rasterized=True)
+    lim = 1.05 * r.abs().max()
+    ax.set_ylim(-lim, lim)
+    ax.set_xlim(r.index.min(), r.index.max())
+    pct_axis(ax)
+    ax.set_title(title, loc="left", fontsize=13)
+fig.tight_layout(h_pad=1.5)
+```
+
+- Large moves follow large moves, and calm follows calm
+
+Source: Ken French, through `{python} ff_end`; B3, through `{python} br_end`
+
+## Volatility Is Persistent and Rises in Bad Times
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Monthly realized volatility, annualized. Top: the US since 1926 with NBER recessions shaded; volatility peaks in the Great Depression, 1987, 2008 and 2020, mostly inside recessions. Bottom: Brazil since 1995, with peaks in 1998, 2008 and 2020."
+def realized_vol(r):
+    return np.sqrt(12 * (full_months(r) ** 2).resample("ME").sum())
+
+
+rv_us, rv_br = realized_vol(us_d), realized_vol(br_d)
+rec = fred_m.usrec.dropna()
+rec.index = rec.index + pd.offsets.MonthEnd(0)
+rec = rec.reindex(rv_us.index)
+
+fig, axes = plt.subplots(2, 1, figsize=(11, 4.8), gridspec_kw={"height_ratios": [1.25, 1]})
+on = rec.eq(1)
+for _, g in rec[on].groupby((on != on.shift()).cumsum()[on]):
+    axes[0].axvspan(g.index[0] - pd.offsets.MonthBegin(1), g.index[-1], color="grey", alpha=0.15, lw=0)
+for ax, v, color, title in [(axes[0], rv_us, blue, "United States, since 1926"),
+                            (axes[1], rv_br, orange, "Brazil, since 1995")]:
+    ax.plot(v, color=color, lw=1.3)
+    ax.set_xlim(v.index.min(), v.index.max())
+    ax.set_ylim(0, None)
+    pct_axis(ax)
+    ax.set_title(title, loc="left", fontsize=13)
+fig.tight_layout(h_pad=1.2)
+
+rv_rec, rv_exp = pct(rv_us[rec == 1].mean(), 0), pct(rv_us[rec == 0].mean(), 0)
+```
+
+- $RV_t = \sqrt{12 \sum_{d \in t} r_d^2}$, over the days $d$ of month $t$. Grey: NBER recessions
+- Average US volatility: `{python} rv_rec` in recessions, `{python} rv_exp` in expansions
+
+Source: Ken French, B3 and FRED
+
+## Returns Forget, Volatility Remembers
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Autocorrelations at lags 1 to 24 months since 1995, US and Brazil side by side. Left: monthly returns, all close to zero. Right: monthly log realized volatility, around 0.65 at lag 1 and decaying slowly over the following months."
+nm = 24
+lags_m = np.arange(1, nm + 1)
+mret_us = (1 + full_months(us_d95)).resample("ME").prod() - 1
+mret_br = (1 + full_months(br_d)).resample("ME").prod() - 1
+lrv_us, lrv_br = np.log(realized_vol(us_d95)), np.log(realized_vol(br_d))
+acfs = {
+    "ret": (acf(mret_us, nlags=nm)[1:], acf(mret_br, nlags=nm)[1:]),
+    "vol": (acf(lrv_us, nlags=nm)[1:], acf(lrv_br, nlags=nm)[1:]),
+}
+
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), sharey=True)
+for ax, key, title in [(axes[0], "ret", "Monthly returns"), (axes[1], "vol", "Monthly log realized volatility")]:
+    band = 1.96 / np.sqrt(len(mret_us))
+    ax.axhspan(-band, band, color=grey, alpha=0.3, lw=0)
+    ax.axhline(0, color=slate, lw=1)
+    stems(ax, lags_m, acfs[key][0], blue, offset=-0.2, lw=2, ms=4.5)
+    stems(ax, lags_m, acfs[key][1], orange, offset=0.2, lw=2, ms=4.5)
+    ax.set_xticks([1, 6, 12, 18, 24])
+    ax.set_xlabel("Lag (months)")
+    ax.set_title(title, loc="left")
+ax.set_ylim(-0.3, 0.8)
+axes[0].set_ylabel("Autocorrelation")
+axes[1].text(0.97, 0.93, "US", color=blue, fontweight="bold", ha="right", transform=axes[1].transAxes)
+axes[1].text(0.97, 0.84, "Brazil", color=orange, fontweight="bold", ha="right", transform=axes[1].transAxes)
+fig.tight_layout(w_pad=3)
+
+ac1 = {k: (num(v[0][0]), num(v[1][0])) for k, v in acfs.items()}
+```
+
+- Lag 1: returns `{python} ac1["ret"][0]` (US), `{python} ac1["ret"][1]` (Brazil); log volatility `{python} ac1["vol"][0]` (US), `{python} ac1["vol"][1]` (Brazil)
+
+Source: Ken French and B3
+
+## When Prices Fall, Volatility Jumps
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Scatter of the monthly US stock market return against the monthly change in the VIX since 1990, with a downward-sloping fitted line. Months with large losses come with large jumps in the VIX."
+vix_m = fred_d.vix.dropna().resample("ME").last()
+sc = pd.concat([us_m, vix_m.diff()], axis=1, keys=["r", "dvix"]).dropna()
+b_sc = np.polyfit(sc.r, sc.dvix, 1)
+
+fig, ax = plt.subplots(figsize=(11, 5.4))
+ax.axhline(0, color=slate, lw=1)
+ax.axvline(0, color=slate, lw=1)
+ax.scatter(sc.r, sc.dvix, s=28, color=blue, alpha=0.55, edgecolor="none")
+xx = np.array([sc.r.min(), sc.r.max()])
+ax.plot(xx, np.polyval(b_sc, xx), color=orange, lw=2.5)
+pct_axis(ax, "x")
+ax.set_xlabel("US stock market return in the month")
+ax.set_ylabel("Change in the VIX (points)")
+fig.tight_layout()
+
+corr_vix = num(sc.r.corr(sc.dvix))
+```
+
+- Correlation: `{python} corr_vix`. Bad news raises volatility: the "leverage effect"
+
+Source: FRED and Ken French, `{python} sc.index.min().year`–`{python} ff_end`
+
+## Tails Are Much Fatter Than Gaussian
+
+:::: {.columns}
+::: {.column width="58%"}
+```{python}
+#| fig-align: center
+#| fig-alt: "Histograms of standardized daily returns for the US and Brazil since 1995 on a log density scale, against the standard normal density. Both have far more mass beyond four standard deviations than the normal, with moves beyond eight standard deviations in both directions."
+z_us = (us_d95 - us_d95.mean()) / us_d95.std()
+z_br = (br_d - br_d.mean()) / br_d.std()
+bins = np.arange(-12, 18.01, 0.5)
+
+fig, ax = plt.subplots(figsize=(6.6, 5.3))
+for z, color in [(z_us, blue), (z_br, orange)]:
+    ax.hist(z, bins=bins, density=True, histtype="step", color=color, lw=1.8)
+xg = np.linspace(-5.5, 5.5, 400)
+ax.plot(xg, stats.norm.pdf(xg), color=slate, ls="--", lw=2)
+ax.set_yscale("log")
+ax.set_ylim(1e-4, 1)
+ax.set_xlim(-12, 18)
+ax.set_xlabel("Standardized daily return")
+ax.set_ylabel("Density (log scale)")
+for y, text, color in [(0.93, "US", blue), (0.85, "Brazil", orange), (0.77, "Normal", slate)]:
+    ax.text(0.97, y, text, color=color, fontweight="bold", ha="right", transform=ax.transAxes)
+fig.tight_layout()
+```
+:::
+
+::: {.column width="42%"}
+```{python}
+#| output: asis
+def every(p):
+    return "never" if p == 0 else f"{1 / p:,.0f}"
+
+
+tails = pd.DataFrame({
+    "": ["Skewness", "Excess kurtosis"] + [f"Days per {k}σ move" for k in (3, 4, 5)],
+    "US": [num(z_us.skew()), num(z_us.kurt(), 1)] + [every(np.mean(np.abs(z_us) > k)) for k in (3, 4, 5)],
+    "Brazil": [num(z_br.skew()), num(z_br.kurt(), 1)] + [every(np.mean(np.abs(z_br) > k)) for k in (3, 4, 5)],
+    "Normal": ["0", "0"] + [every(2 * stats.norm.sf(k)) for k in (3, 4, 5)],
+})
+print(tails.to_markdown(index=False, disable_numparse=True, colalign=["left", "right", "right", "right"]))
+```
+:::
+::::
+
+Source: Ken French and B3. See @cont_empirical_nodate
+
+## Insurance Against Volatility Is Expensive
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Monthly time series since 1990 of the VIX at each month end and the realized volatility of the US market over the next 21 trading days. The VIX sits above realized volatility most of the time, except during sudden crises such as late 2008 and March 2020."
+vix_d = fred_d.vix.dropna()
+rows = []
+for _, v in vix_d.groupby(vix_d.index.to_period("M")):
+    t = v.index[-1]
+    nxt = us_d[us_d.index > t].iloc[:21]
+    if len(nxt) == 21:
+        rows.append((t, v.iloc[-1], 100 * np.sqrt(252 / 21 * (nxt ** 2).sum())))
+vrp = pd.DataFrame(rows, columns=["date", "vix", "rv"]).set_index("date")
+
+fig, ax = plt.subplots(figsize=(11, 4.8))
+ax.plot(vrp.rv, color=orange, lw=1.5)
+ax.plot(vrp.vix, color=blue, lw=1.8)
+ax.set_xlim(vrp.index.min(), vrp.index.max())
+ax.set_ylim(0, None)
+ax.set_ylabel("Volatility, % per year")
+end_labels(ax, [(vrp.index[-1], vrp.vix.iloc[-1], "VIX", blue),
+                (vrp.index[-1], vrp.rv.iloc[-1], "Realized, next 21 days", orange)], gap=0.08)
+fig.tight_layout()
+
+vrp_gap = num(vrp.vix.mean() - vrp.rv.mean(), 1)
+vrp_share = pct((vrp.vix > vrp.rv).mean(), 0)
+```
+
+- VIX above future realized volatility: by `{python} vrp_gap` points on average, in `{python} vrp_share` of months. Lecture 8
+
+Source: FRED and Ken French. See @CarrWu2009; @BollerslevTauchenZhou2009
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# The Cross-Section {visibility="uncounted"}
+
+## The Security Market Line Is Too Flat
+
+```{python}
+#| include: false
+b_sample = beta_p.loc["1963-07":].dropna()
+xs_b = b_sample.sub(ff3m.rf.loc[b_sample.index], axis=0)
+mkt_b = ff3m.mkt_rf.loc[b_sample.index]
+betas = xs_b.apply(lambda c: sm.OLS(c, sm.add_constant(mkt_b)).fit().params.iloc[1])
+means_b = 12 * xs_b.mean()
+mrp_b = 12 * mkt_b.mean()
+slope_b, icpt_b = np.polyfit(betas, means_b, 1)
+
+
+def sml_fig(show):
+    a = 1.0 if show else 0.0
+    fig, ax = plt.subplots(figsize=(11, 4.5))
+    bx = np.array([0, 1.8])
+    ax.plot(bx, mrp_b * bx, color=slate, lw=2.2)
+    ax.plot(bx, icpt_b + slope_b * bx, color=orange, lw=2.5, alpha=a)
+    ax.scatter(betas, means_b, s=110, color=fgv_map(np.linspace(0.25, 1, 10)), edgecolor="white",
+               zorder=3, alpha=a)
+    ax.plot(1, mrp_b, marker="D", color=slate, ms=10, zorder=4)
+    ax.annotate("Market", (1, mrp_b), xytext=(10, -16), textcoords="offset points", color=slate, fontweight="bold")
+    ax.annotate("Low beta", (betas.iloc[0], means_b.iloc[0]), xytext=(0, 14), textcoords="offset points",
+                ha="center", color=slate, alpha=a)
+    ax.annotate("High beta", (betas.iloc[-1], means_b.iloc[-1]), xytext=(0, -22), textcoords="offset points",
+                ha="center", color=slate, alpha=a)
+    ax.set_xlim(0, 1.8)
+    ax.set_ylim(0, 0.14)
+    pct_axis(ax)
+    ax.set_xlabel("Beta")
+    ax.set_ylabel("Average excess return, per year")
+    end_labels(ax, [(1.8, mrp_b * 1.8, "CAPM", slate), (1.8, icpt_b + slope_b * 1.8, "Data", orange, a)], gap=0.08)
+    fig.tight_layout()
+```
+
+::: {.r-stack}
+```{python}
+#| fig-align: center
+#| fig-alt: "The CAPM security market line: average excess return rises one for one with beta through the market portfolio."
+sml_fig(show=False)
+```
+
+::: {.fragment fragment-index=1}
+```{python}
+#| fig-align: center
+#| fig-alt: "Ten beta-sorted portfolios added to the CAPM line. Their fitted line is much flatter than the CAPM line: low-beta portfolios earn more than the CAPM predicts and high-beta portfolios less."
+sml_fig(show=True)
+```
+:::
+:::
+
+::: {.fragment fragment-index=1}
+- Fitted slope: `{python} pct(slope_b)` a year per unit of beta, against `{python} pct(mrp_b)` for the market. Lecture 11
+:::
+
+Source: Ken French, July 1963–`{python} ff_end`. See @BlackJensenScholes1972; @Frazzini2014
+
+## Other Sorts Spread Average Returns More
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Four bar charts of average annual excess returns by decile. Returns rise from low to high book-to-market, from past losers to past winners, and from low to high profitability, and fall from small to large firms."
+sort_specs = [("bm", "Book-to-market"), ("mom", "Momentum"), ("op", "Profitability"), ("me", "Size")]
+colors10 = fgv_map(np.linspace(0.2, 1, 10))
+fig, axes = plt.subplots(1, 4, figsize=(11, 4.8), sharey=True)
+spread = {}
+for ax, (p, title) in zip(axes, sort_specs):
+    s = sorts[[f"{p}_{k}" for k in range(1, 11)]].dropna()
+    m = 12 * s.sub(ff3m.rf.loc[s.index], axis=0).mean()
+    ax.bar(range(1, 11), m.values, color=colors10, width=0.75)
+    ax.set_title(f"{title}\nsince {s.index.min().year}", loc="left", fontsize=13)
+    ax.set_xticks([1, 5, 10])
+    ax.grid(axis="x", visible=False)
+    spread[p] = m.iloc[-1] - m.iloc[0]
+pct_axis(axes[0])
+axes[0].set_ylabel("Average excess return, per year")
+fig.supxlabel("Decile (1 = low, 10 = high)", fontsize=13)
+fig.tight_layout()
+
+sp = {k: num(100 * v, 1) for k, v in spread.items()}
+sp_beta = num(100 * (means_b.iloc[-1] - means_b.iloc[0]), 1)
+```
+
+- Decile 10 minus 1, points a year: B/M `{python} sp["bm"]`, momentum `{python} sp["mom"]`, profitability `{python} sp["op"]`, size `{python} sp["me"]`
+- Sorting on beta: `{python} sp_beta`
+
+Source: Ken French. See @FamaFrench1992; @JegadeeshTitman1993; @NovyMarx2013; @Banz1981
+
+## Premia Shrink After Publication
+
+```{python}
+#| fig-align: center
+#| fig-alt: "For five factors, size, value, momentum, investment and profitability, paired bars of the average annual return before and after the publication year of the paper that documented it, with two-standard-error bars. Every factor earns less after publication."
+pubs = [("smb", "Size", 1981), ("hml", "Value", 1992), ("mom", "Momentum", 1993),
+        ("cma", "Investment", 2004), ("rmw", "Profitability", 2013)]
+pp = []
+for f, name, year in pubs:
+    s = ff5[f].dropna()
+    for when, part in [("before", s[s.index.year <= year]), ("after", s[s.index.year > year])]:
+        pp.append({"f": f, "name": name, "year": year, "when": when,
+                   "mean": 12 * part.mean(), "se": 12 * part.std() / np.sqrt(len(part))})
+pp = pd.DataFrame(pp)
+
+fig, ax = plt.subplots(figsize=(11, 4.8))
+pos, wdt = np.arange(len(pubs)), 0.36
+for when, off, color in [("before", -wdt / 2, blue), ("after", wdt / 2, orange)]:
+    d = pp[pp.when == when]
+    ax.bar(pos + off, d["mean"], wdt, color=color)
+    ax.errorbar(pos + off, d["mean"], yerr=2 * d["se"], fmt="none", ecolor=slate, capsize=5, lw=1.5)
+ax.axhline(0, color=slate, lw=1)
+ax.set_xticks(pos, [f"{n}\n{y}" for _, n, y in pubs])
+ax.grid(axis="x", visible=False)
+ax.yaxis.set_major_locator(MultipleLocator(0.05))
+pct_axis(ax)
+ax.set_ylabel("Average return, per year")
+ax.text(0.98, 0.92, "Before publication", color=blue, fontweight="bold", ha="right", transform=ax.transAxes)
+ax.text(0.98, 0.83, "After publication", color=orange, fontweight="bold", ha="right", transform=ax.transAxes)
+fig.tight_layout()
+
+avg_before = pct(pp[pp.when == "before"]["mean"].mean())
+avg_after = pct(pp[pp.when == "after"]["mean"].mean())
+```
+
+- Average of the five: `{python} avg_before` a year before publication, `{python} avg_after` after. Lecture 14
+
+Source: Ken French. See @McLeanPontiff2016; @HarveyLiuZhu2016
+
+## Returns Move Together
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Bars of the share of variance of the 25 size and book-to-market portfolios explained by each of the first five principal components. The first explains over 80 percent; the cumulative share passes 90 percent by the third."
+pc_x = ff25.sub(ff3m.rf, axis=0).dropna()
+w_pc, v_pc = np.linalg.eigh(np.cov(pc_x.T.values))
+order = np.argsort(w_pc)[::-1]
+w_pc, v_pc = w_pc[order], v_pc[:, order]
+share = w_pc / w_pc.sum()
+cum = np.cumsum(share)
+pc1_corr = abs(np.corrcoef(pc_x.values @ v_pc[:, 0], ff3m.mkt_rf.loc[pc_x.index])[0, 1])
+
+fig, ax = plt.subplots(figsize=(11, 4.8))
+k = np.arange(1, 6)
+bars = ax.bar(k, share[:5], 0.6, color=blue)
+ax.bar_label(bars, labels=[pct(s) for s in share[:5]], padding=3, color=blue, fontweight="bold", fontsize=12)
+ax.plot(k, cum[:5], color=slate, marker="o", ms=7, lw=2)
+for i in range(1, 5):
+    ax.annotate(pct(cum[i]), (k[i], cum[i]), xytext=(0, 10), textcoords="offset points", ha="center",
+                color=slate, fontweight="bold", fontsize=12)
+ax.text(4.5, (cum[3] + cum[4]) / 2 - 0.08, "Cumulative", color=slate, fontweight="bold", ha="center")
+ax.set_xticks(k, [f"PC{i}" for i in k])
+ax.set_ylim(0, 1.08)
+ax.grid(axis="x", visible=False)
+pct_axis(ax)
+ax.set_ylabel("Share of variance")
+fig.tight_layout()
+```
+
+- PC1 (correlation with the market: `{python} num(pc1_corr)`) explains `{python} pct(share[0])`. Lectures 4, 15–16
+
+Source: Ken French, 25 size and book-to-market portfolios, `{python} pc_x.index.min().year`–`{python} ff_end`
+
+## Most Stocks Lose to Treasury Bills
+
+- Most US stocks since 1926: lifetime buy-and-hold return below one-month T-bills
+- The best-performing 4% of listed firms explain the net gain of the entire US market
+- The other 96%, together, just matched T-bills
+
+. . .
+
+- Why? Individual returns are very positively skewed, and compounding adds to it
+- Poorly diversified portfolios usually lag the market [@Bessembinder2018]
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# Bonds {visibility="uncounted"}
+
+## Forty Years Down, Then 2022
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Left: US zero-coupon yields at 1, 2, 5 and 10 years since 1961, rising to a peak in 1981, falling for four decades to near zero in 2020 and 2021, then jumping in 2022. Right: Brazil's Selic target since 1999, falling with large swings to 2 percent in 2020 and rising sharply from 2021."
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.8), gridspec_kw={"width_ratios": [2, 1]})
+mats = [(1, "1 year"), (2, "2 years"), (5, "5 years"), (10, "10 years")]
+cols4 = fgv_map(np.linspace(0.3, 1, 4))
+labels = []
+for (n, lab), c in zip(mats, cols4):
+    s = gsw[f"y{n:02d}"].dropna()
+    a1.plot(s, color=c, lw=1.5)
+    labels.append((s.index[-1], s.iloc[-1], lab, c))
+a1.set_xlim(gsw.index.min(), gsw.index.max())
+a1.set_ylim(0, None)
+pct_axis(a1)
+a1.set_title("United States: zero-coupon yields", loc="left", fontsize=13)
+selic = br.selic_target_pct.dropna().resample("ME").last() / 100
+a2.plot(selic, color=orange, lw=2)
+a2.set_xlim(selic.index.min(), selic.index.max())
+a2.set_ylim(0, None)
+pct_axis(a2)
+a2.xaxis.set_major_locator(mdates.YearLocator(10))
+a2.set_title("Brazil: Selic target", loc="left", fontsize=13)
+end_labels(a1, labels, gap=0.065)
+fig.tight_layout(w_pad=2)
+
+y10 = gsw.y10.dropna()
+y10_peak = y10.idxmax()
+y10_low = y10.loc[y10_peak:].idxmin()
+```
+
+- US 10-year yield: `{python} pct(y10.max())` in `{python} month(y10_peak)`, `{python} pct(y10.min())` in `{python} month(y10_low)`, `{python} pct(y10.iloc[-1])` in `{python} gsw_end`
+- $y_t^{(n)} = -\frac{1}{n}\log P_t^{(n)}$: the yield on a zero-coupon bond that pays \$1 in $n$ years
+
+Source: Federal Reserve [@GurkaynakSackWright2007] and BCB
+
+## The Yield Curve Changes Shape
+
+```{python}
+#| echo: false
+#| output: asis
+curve = gsw.dropna()
+ojs_json("gswd", {"label": [month(d) for d in curve.index], "y": curve.round(5).values.tolist(),
+                  "avg": curve.mean().round(5).tolist(), "ymax": float(curve.max().max())})
+slope_avg = num(100 * (curve.y10 - curve.y01).mean(), 1)
+inverted = pct(((curve.y10 - curve.y01) < 0).mean(), 0)
+```
+
+```{ojs}
+//| echo: false
+// A local play button: no imports, so the deck works offline
+viewof gi = {
+  const n = gswd.label.length
+  const input = html`<input type="range" min="0" max="${n - 1}" step="1" style="width: 640px">`
+  input.value = n - 1
+  const button = html`<button style="font-size: 18px; width: 110px; padding: 4px 0">▶ Play</button>`
+  const root = html`<div style="display: flex; justify-content: center; align-items: center; column-gap: 24px">${button}${input}</div>`
+  root.value = n - 1
+  let timer = null
+  const set = k => {
+    input.value = k
+    root.value = k
+    root.dispatchEvent(new Event("input", {bubbles: true}))
+  }
+  const stop = () => { clearInterval(timer); timer = null; button.textContent = "▶ Play" }
+  input.addEventListener("input", () => { root.value = +input.value })
+  button.onclick = () => {
+    if (timer) return stop()
+    if (+input.value >= n - 1) set(0)
+    button.textContent = "❚❚ Pause"
+    timer = setInterval(() => {
+      const k = +input.value + 1
+      if (k >= n) return stop()
+      set(k)
+    }, 100)
+  }
+  invalidation.then(stop)
+  return root
+}
+```
+
+```{ojs}
+//| echo: false
+gswCurve = gswd.y[gi].map((y, i) => ({m: i + 1, y}))
+gswAvg = gswd.avg.map((y, i) => ({m: i + 1, y}))
+
+html`<div style="text-align: center; font-size: 34px; font-weight: bold; color: #2D3E50; margin-top: 4px">${gswd.label[gi]}</div>
+${Plot.plot({
+  width: 1000, height: 370, marginLeft: 60, marginBottom: 50, marginRight: 30,
+  style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
+  x: {label: "Maturity (years)", labelAnchor: "center", labelArrow: "none", domain: [1, 10], ticks: 10},
+  y: {label: null, domain: [0, Math.ceil(gswd.ymax * 50) / 50], tickFormat: "%", ticks: 6},
+  grid: true,
+  marks: [
+    Plot.frame({stroke: "black"}),
+    Plot.line(gswAvg, {x: "m", y: "y", stroke: "#2D3E50", strokeWidth: 2, strokeDasharray: "6,4"}),
+    Plot.text(gswAvg.slice(-1), {x: "m", y: "y", text: () => "Average", dx: -4, dy: -14, textAnchor: "end", fill: "#2D3E50", fontWeight: "bold"}),
+    Plot.line(gswCurve, {x: "m", y: "y", stroke: "#0072BC", strokeWidth: 4}),
+    Plot.dot(gswCurve, {x: "m", y: "y", r: 5, fill: "#0072BC"})
+  ]
+})}`
+```
+
+- Average slope, 10-year minus 1-year: `{python} slope_avg` points. Inverted in `{python} inverted` of months
+
+Source: Federal Reserve [@GurkaynakSackWright2007]
+
+## Three Factors Explain Almost Everything
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Loadings of the first three principal components of US zero-coupon yields at maturities 1 to 10 years. The first is flat across maturities (level), the second rises with maturity (slope), the third is hump-shaped (curvature)."
+L = gsw.dropna()
+w_y, v_y = np.linalg.eigh(np.cov(L.T.values))
+order = np.argsort(w_y)[::-1]
+w_y, v_y = w_y[order], v_y[:, order]
+v_y[:, 0] *= np.sign(v_y[:, 0].sum())
+v_y[:, 1] *= np.sign(v_y[-1, 1] - v_y[0, 1])
+v_y[:, 2] *= np.sign(v_y[4, 2])
+share_y = w_y / w_y.sum()
+
+fig, ax = plt.subplots(figsize=(11, 5.4))
+mx = np.arange(1, 11)
+ax.axhline(0, color=slate, lw=1)
+items = []
+for k, (name, color) in enumerate([("Level", blue), ("Slope", orange), ("Curvature", green)]):
+    ax.plot(mx, v_y[:, k], color=color, lw=2.5, marker="o", ms=6)
+    sh = pct(share_y[k], 1 if share_y[k] > 0.01 else 2)
+    items.append((10, v_y[-1, k], f"{name} ({sh})", color))
+ax.set_xlim(1, 10)
+ax.set_xticks(mx)
+ax.set_xlabel("Maturity (years)")
+ax.set_ylabel("Loading")
+end_labels(ax, items, gap=0.08)
+fig.tight_layout()
+
+resid_y = f"{100 * (1 - share_y[:3].sum()):.1g}%"
+```
+
+- The other seven components together: `{python} resid_y` of the variance. Lectures 17–18
+
+Source: Federal Reserve, `{python} L.index.min().year`–`{python} gsw_end`
+
+## The Expectations Hypothesis Fails {.tightmath}
+
+$$
+y_{t+1}^{(n-1)} - y_t^{(n)} = \alpha_n + \beta_n \, \frac{y_t^{(n)} - y_t^{(1)}}{n-1} + \varepsilon_{t+1}, \qquad \text{EH: } \beta_n = 1
+$$
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Estimated slopes of Campbell-Shiller regressions for maturities 2 to 10 years with two-standard-error bars, against a dashed line at 1. All estimates are negative and fall with maturity, far from 1."
+cs = gsw.dropna()
+cs_rows = []
+for n in range(2, 11):
+    lhs = cs[f"y{n - 1:02d}"].shift(-12) - cs[f"y{n:02d}"]
+    rhs = (cs[f"y{n:02d}"] - cs["y01"]) / (n - 1)
+    d = pd.concat([lhs, rhs], axis=1, keys=["lhs", "rhs"]).dropna()
+    fit = sm.OLS(d.lhs, sm.add_constant(d.rhs)).fit(cov_type="HAC", cov_kwds={"maxlags": 18})
+    cs_rows.append((n, fit.params["rhs"], fit.bse["rhs"]))
+cs_res = pd.DataFrame(cs_rows, columns=["n", "beta", "se"])
+
+fig, ax = plt.subplots(figsize=(11, 4.1))
+ax.axhline(1, color=slate, ls="--", lw=2)
+ax.axhline(0, color=slate, lw=1)
+ax.errorbar(cs_res.n, cs_res.beta, yerr=2 * cs_res.se, fmt="o", color=blue, ms=9, capsize=5, lw=2)
+ax.text(10.4, 1, r"EH: $\beta_n = 1$", color=slate, va="center", fontweight="bold")
+ax.set_xticks(range(2, 11))
+ax.set_xlim(1.6, 10.4)
+ax.set_xlabel("Maturity n (years)")
+ax.set_ylabel(r"$\hat\beta_n$")
+fig.tight_layout()
+```
+
+- Every slope is negative, from `{python} num(cs_res.beta.iloc[0])` to `{python} num(cs_res.beta.iloc[-1])`: a high spread predicts _falling_ long yields
+
+Source: Federal Reserve. See @CampbellShiller1991; @FamaBliss1987
+
+## Bonds Stopped Hedging Stocks
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Rolling three-year correlation between daily US stock returns and daily bond returns since the mid-1960s. Positive until about 2000, negative for the following two decades, and back near or above zero since 2022."
+dgs10 = fred_d.dgs10.dropna()
+sb = pd.concat([us_d, -dgs10.diff()], axis=1, keys=["s", "b"]).dropna()
+rc = sb.s.rolling(756).corr(sb.b).dropna()
+rcw = rc.iloc[::5]
+
+fig, ax = plt.subplots(figsize=(11, 5.0))
+ax.fill_between(rcw.index, 0, rcw.values, where=rcw.values >= 0, color=orange, alpha=0.45, lw=0, interpolate=True)
+ax.fill_between(rcw.index, 0, rcw.values, where=rcw.values < 0, color=blue, alpha=0.45, lw=0, interpolate=True)
+ax.plot(rcw, color=slate, lw=0.9)
+ax.axhline(0, color=slate, lw=1.2)
+ax.set_xlim(rcw.index.min(), rcw.index.max())
+ax.set_ylim(-0.8, 0.8)
+ax.set_ylabel("Correlation, rolling 3 years")
+fig.tight_layout()
+
+
+def sb_corr(a, b):
+    d = sb.loc[a:b]
+    return num(d.s.corr(d.b))
+
+
+eras = [sb_corr(None, "1999"), sb_corr("2000", "2021"), sb_corr("2022", None)]
+```
+
+- Correlation of daily returns: `{python} eras[0]` in 1962–1999, `{python} eras[1]` in 2000–2021, `{python} eras[2]` since 2022
+
+Source: Ken French and FRED, through `{python} month(sb.index.max())`
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# Exchange Rates {visibility="uncounted"}
+
+## Exchange Rates Look Like Random Walks
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Two panels of daily exchange rates: reais per US dollar since 1995, wandering upward from below 1 to above 5, and dollars per euro since 1999, wandering between about 0.8 and 1.6."
+fx_br = fred_d.brl_usd.dropna()
+fx_eu = fred_d.usd_eur.dropna()
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.8))
+for ax, s, color, title in [(axes[0], fx_br, orange, "Reais per US dollar"),
+                            (axes[1], fx_eu, blue, "US dollars per euro")]:
+    ax.plot(s.index, s.values, color=color, lw=1.0, rasterized=True)
+    ax.set_xlim(s.index.min(), s.index.max())
+    ax.set_title(title, loc="left")
+fig.tight_layout(w_pad=3)
+
+ac_br = num(np.log(fx_br).diff().autocorr(), 3)
+ac_eu = num(np.log(fx_eu).diff().autocorr(), 3)
+```
+
+- Lag-1 autocorrelation of daily log changes: `{python} ac_br` (BRL), `{python} ac_eu` (EUR)
+- Forecasters rarely beat a random walk out of sample [@MeeseRogoff1983]
+
+Source: FRED, through `{python} fx_end`
+
+## But High Interest Rates Are Not Offset by Depreciation
+
+```{python}
+#| include: false
+fx = br.ptax.dropna().loc["1999-01-01":]
+prev_day = fx.index - pd.Timedelta(days=1)
+e_br = (1 + cdi).cumprod()                                       # after each business day's CDI
+dff = fred_d.dff.dropna() / 100 / 360
+dff = dff.reindex(pd.date_range(dff.index.min(), fx.index.max(), freq="D")).ffill()
+e_us = (1 + dff).cumprod()                                       # Fed funds accrue every calendar day
+B = pd.Series(e_br.reindex(prev_day, method="ffill").values, index=fx.index)
+C = pd.Series(e_us.reindex(prev_day, method="ffill").values, index=fx.index)
+g_br, g_us, g_fx = B / B.shift(1), C / C.shift(1), fx.shift(1) / fx
+carry_xr = (g_br * g_fx - g_us).dropna()
+w_carry = pd.concat([pd.Series({fx.index[0]: 1.0}), (1 + carry_xr).cumprod()])
+w_diff = pd.concat([pd.Series({fx.index[0]: 1.0}), (1 + (g_br - g_us).dropna()).cumprod()])
+w_fx = fx.iloc[0] / fx
+
+
+def carry_fig(step):
+    """Step 1: interest differential; 2: adds the exchange rate; 3: adds the carry trade.
+    Hidden lines are drawn transparent, so every step has the same axes."""
+    lines = [(w_diff, slate, 1.6, f"Interest differential: ×{w_diff.iloc[-1]:.1f}"),
+             (w_fx, orange, 1.6, f"Exchange rate: ×{w_fx.iloc[-1]:.2f}"),
+             (w_carry, blue, 2.2, f"Carry trade: ×{w_carry.iloc[-1]:.1f}")]
+    fig, ax = plt.subplots(figsize=(11, 2.75))
+    ax.axhline(1, color=slate, lw=1)
+    labels = []
+    for k, (s, color, lw, text) in enumerate(lines):
+        a = 1.0 if k < step else 0.0
+        ax.plot(s.index, s.values, color=color, lw=lw, alpha=a, rasterized=True)
+        labels.append((s.index[-1], s.iloc[-1], text, color, a))
+    ax.set_yscale("log")
+    ax.set_xlim(fx.index.min(), fx.index.max())
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.set_ylabel("Value of 1 (log scale)")
+    end_labels(ax, labels)
+    fig.tight_layout()
+```
+
+::: {.r-stack}
+```{python}
+#| fig-align: center
+#| fig-alt: "Log-scale cumulative value since January 1999 of the interest differential alone: borrowing dollars at the Fed funds rate and earning the Brazilian CDI grows many times over."
+carry_fig(1)
+```
+
+::: {.fragment fragment-index=1}
+```{python}
+#| fig-align: center
+#| fig-alt: "The same chart with the exchange rate added: the real loses most of its value against the dollar since January 1999."
+carry_fig(2)
+```
+:::
+
+::: {.fragment fragment-index=2}
+```{python}
+#| fig-align: center
+#| fig-alt: "The same chart with the carry trade added, the combination of the interest differential and the exchange rate. It still ends well above one."
+carry_fig(3)
+```
+:::
+:::
+
+::: {.fragment fragment-index=2}
+- Daily excess return of the carry trade, with $S_t$ in reais per dollar:
+
+$$
+R^e_t = (1 + i^{BR}_{t-1}) \frac{S_{t-1}}{S_t} - (1 + i^{US}_{t-1})
+$$
+
+- Uncovered interest parity says the blue line should be flat [@Fama1984]
+:::
+
+Source: BCB and FRED, through `{python} month(fx.index.max())`
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+## Taking Stock {.sc92}
+
+| Fact | Lecture |
+|:----------------------------------------------|:------|
+| A large equity premium, estimated very imprecisely | 5, 11 |
+| Smooth consumption and real rates, volatile stocks | 5, 7–10 |
+| Prices move more than dividends; D/P predicts returns, not dividends | 6 |
+| Short-horizon returns are close to unpredictable | 2 |
+| Volatility clusters, persists and rises in bad times; fat tails | 7–10 |
+| Implied volatility exceeds realized volatility | 8 |
+| Beta fails; characteristic sorts work, but shrink after publication | 11–14 |
+| A strong factor structure in returns | 4, 15–16 |
+| Yields: persistent, three factors, the expectations hypothesis fails | 17–18 |
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+## References {.scrollable visibility="uncounted"}
+
+::: {#refs}
+:::
