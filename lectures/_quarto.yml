@@ -39,7 +39,9 @@ format:
     background-transition: none
     incremental: false
     link-external-newwindow: true
-    html-math-method: mathjax
+    html-math-method:              # local copy, so math works offline (see _libs/README.md)
+      method: mathjax
+      url: "../_libs/mathjax/tex-chtml.js"
     fig-format: svg
     fig-align: center
     highlight-style: github

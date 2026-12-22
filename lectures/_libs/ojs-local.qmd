@@ -1,0 +1,16 @@
+```{ojs}
+//| echo: false
+//| output: false
+// Local copies of the OJS libraries, so widgets work offline (see _libs/README.md).
+// These cells shadow Quarto's built-ins, which would load the same files from a CDN.
+ojsLocal = require.alias({
+  "d3@7.8.5/dist/d3.min.js": "../_libs/ojs/d3-7.8.5.min.js",
+  "htl@0.3.1/dist/htl.min.js": "../_libs/ojs/htl-0.3.1.min.js"
+})
+d3 = ojsLocal("d3@7.8.5/dist/d3.min.js")
+htl = ojsLocal("htl@0.3.1/dist/htl.min.js")
+html = htl.html
+svg = htl.svg
+Plot = ojsLocal("../_libs/ojs/plot-0.6.11.umd.min.js")
+Inputs = ojsLocal("../_libs/ojs/inputs-0.10.6.min.js")
+```

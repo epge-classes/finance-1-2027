@@ -83,7 +83,8 @@ Revealjs output **silently discards** ```` ```{=latex} ```` blocks: there's no e
 - **Paths:** load data by relative path from the deck's folder (`pd.read_csv("LW_monthly.csv")`). Replace 2026 `pyprojroot` paths (they assumed the old repo root) with relative ones.
 - **Network data:** `yfinance` and similar downloads re-run on every render and can break or drift. Prefer saving a CSV next to the deck with a small download script, as Econometrics I does in lecture 8, and ask the user which way to go.
 - **Reproducible randomness:** keep or add `np.random.seed(...)` in any cell that simulates.
-- **Fonts:** set `plt.rcParams['font.family'] = 'Arial'` in figure cells so plots match the slides.
+- **Figure style:** follow the figure rules in AGENTS.md's style contract (Arial everywhere, full box, inward ticks, a plain `Source:` line instead of grey captions). Copy Lecture 1's `rcParams` block.
+- **Widgets:** follow AGENTS.md's "Offline decks" rules (`ojs-local.qmd`, no `ojs_define`).
 
 ## Fitting the slides
 

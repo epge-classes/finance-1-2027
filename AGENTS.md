@@ -30,8 +30,12 @@ lectures/                 Quarto project; its contents become the site root
     landing.scss          landing-page theme
     title-slide.html      title-slide template (title / presenter / affil / talkdate / venue)
     fonts.html            Google Fonts <link>: Arimo (Arial fallback) + Fira Mono
-    mathjax-font.html     forces the Computer Modern MathJax font (slides only)
+    mathjax-font.html     forces the Computer Modern MathJax font and points it at _libs (slides only)
     macros.html           shared math macros: \E \Var \Cov \Corr \Pr \R \N \plim \iid \symbf
+  _libs/                  local copies of MathJax and the OJS libraries, so decks work offline (see its README.md)
+    mathjax/              MathJax 4.1.3 + the mathjax-tex font; _quarto.yml loads it instead of the CDN
+    ojs/                  d3, Plot, Inputs, htl, as loaded by Quarto 1.11
+    ojs-local.qmd         include this in any deck with {ojs} cells
   asset_pricing_references.bib   citation source for every deck
   index.qmd               landing page (plain HTML): links + one row per lecture
   lectureNN/lectureNN.qmd one deck per folder, zero-padded 00..18
@@ -74,6 +78,16 @@ Page URLs follow the folders: `…/finance-1-2027/lecture03/lecture03.html`. Lin
 
 Pages must be set to "GitHub Actions" mode (Settings → Pages → Source). Don't switch it to branch mode.
 
+## Offline decks
+
+Decks must work with no internet connection, so every library comes from `lectures/_libs/`. The only remaining remote request is Google Fonts (Arimo), which matters only where Arial is missing.
+
+- **Math:** `_quarto.yml` loads MathJax from `../_libs/mathjax/tex-chtml.js`, and `mathjax-font.html` points its fonts there. Only the `mathjax-tex` font is stored; switching fonts means adding that font package first.
+- **OJS widgets:** add `{{< include ../_libs/ojs-local.qmd >}}` to the deck. It replaces Quarto's CDN copies of `d3`, `Plot`, `Inputs` and `html`.
+- **No `ojs_define`**, and no Jupyter HTML display output (`IPython.display.HTML`): either makes Quarto add RequireJS and jQuery from a CDN. Hand data to OJS as a `<script type="application/json">` printed from a cell with `output: asis` (see `ojs_json` in Lecture 1).
+- Built-ins such as `_` (lodash), `aq`, `vl`, `Plotly` or `DuckDB` still load from a CDN; store them in `_libs/` before using them.
+- **Check:** after rendering, `grep -c cdn.jsdelivr lectureNN/lectureNN.html` should print 0, and the browser's resource list should show no other host than Google Fonts.
+
 ## Slide writing (pedagogy)
 
 These rules come from the 2026 course and still apply.
@@ -98,6 +112,9 @@ These rules come from the 2026 course and still apply.
 - **Fonts:** Arial for text, with Arimo loading only where Arial is missing; Fira Mono for code; Computer Modern for math. Arial has only regular and bold, so weight 600 renders bold.
 - **Slides:** 1280×720, no transitions. Slide text is terse, with no trailing semicolons on bullets.
 - **Uncounted slides:** every "Questions?" standout slide and every "References" slide carries `visibility="uncounted"`, so they don't inflate the slide count (e.g. `## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}`, `## References {visibility="uncounted"}`).
+- **Figures (matplotlib):** MATLAB style. Arial for all text, math labels included (`mathtext.fontset: custom` with Arial); a full box (all four spines); ticks pointing inward on all four sides. Lecture 1's `rcParams` block is the reference. Observable Plot charts get `Plot.frame()` to match.
+- **Data sources:** a plain-text line below the figure, `Source: Ken French, through …`, with any citations in it. No small grey caption notes (`{.subcap}`), and no method notes such as "shaded: ±1.96/√T".
+- **Build-ups:** to reveal a line on a chart step by step, draw every step's figure with hidden lines at `alpha=0` (same axes and size) and stack them in `::: {.r-stack}` with `.fragment` layers (Lecture 1, slides 6 and 31).
 - **Exercises:** a problem posed to students on a slide reads `[Exercise: …]{.alert}`, so the whole prompt is bold orange.
 - **Landing page:** links to the repo, the syllabus, Topics.md and the two instruction files on GitHub; none of those get their own page.
 - **`[text]{.todo}`** renders as a loud "TODO:" box for facts still to confirm. Never publish a deck that still has one.
@@ -112,7 +129,8 @@ These rules come from the 2026 course and still apply.
 
 - **Google Fonts rejects the whole CSS URL (HTTP 400)** if you request a weight a family doesn't have. Arimo has no 300. Test a changed URL with `curl`.
 - **Font names containing a digit** (e.g. "Source Sans 3") must be written `unquote("\"Name\"")` in SCSS. Quarto's Sass strips the quotes, and the browser then drops the whole declaration.
-- **`mathjax-font.html` depends on Quarto internals** (tested on Quarto 1.10.18; this repo was set up on 1.11.9). After upgrading Quarto, check that math still renders.
+- **`mathjax-font.html` depends on Quarto internals** (tested on Quarto 1.10.18 and 1.11.10). After upgrading Quarto, check that math still renders and still loads from `_libs/` (the font path depends on decks sitting one folder below `lectures/`). The console error "Cannot read properties of undefined (reading 'Config')" from `math.js` is a known side effect and harmless.
+- **The local preview server lets the browser cache pages.** After a re-render, add a query string (`lecture01.html?v=2`) or hard-reload, or you may check a stale page.
 - **Reveal.js ignores `#/slide-id` inside an iframe.** It works in a normal tab.
 - **The repo lives in Dropbox, which leaves `* (… conflicted copy …)*` files.** This happens most often right after `rm -rf …_files` and an immediate re-render, and Dropbox can also restore stale figures from the deleted folder. So wait ~15 s after the `rm -rf` before rendering. Always delete conflicted copies (`find . -name "*conflicted copy*" -not -path "./.git/*" -delete`), and never rename, keep or commit them. Afterwards, check that every figure the HTML references exists. If one is missing, wait a few seconds and re-render that deck.
 - **Spacing across `. . .` pauses is already fixed** in `custom.scss` ("Stitch lists split by . . ."). Don't add per-slide spacing hacks.

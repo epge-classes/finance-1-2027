@@ -2,6 +2,8 @@
      Quarto's RevealMath plugin overwrites window.MathJax, so trap the
      first assignment, inject output.font, then step out of the way.
      Built against Quarto 1.10.18; re-check math rendering after upgrading Quarto.
+     MathJax itself is the local copy in _libs/mathjax (url in _quarto.yml);
+     only mathjax-tex is stored there, so another font must be added first.
      Alternatives: mathjax-newcm (MathJax 4 default, serif New CM),
      mathjax-fira (sans-serif math), mathjax-modern,
      mathjax-stix2, mathjax-pagella. -->
@@ -17,6 +19,11 @@
       delete cfg.messageStyle; delete cfg.tex2jax;
       delete cfg.skipStartupTypeset; delete cfg.config; delete cfg.mathjax;
       cfg.output = Object.assign({ font: FONT }, cfg.output);
+      // Fonts come from the repo's copy in _libs/mathjax/fonts (decks sit one folder down)
+      var loader = Object.assign({}, cfg.loader);
+      loader.paths = Object.assign({}, loader.paths,
+        { fonts: new URL('../_libs/mathjax/fonts', location.href).href });
+      cfg.loader = loader;
       Object.defineProperty(window, 'MathJax', {
         value: cfg, writable: true, configurable: true, enumerable: true
       });
