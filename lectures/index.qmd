@@ -34,7 +34,7 @@ format:
 
 ::: {.lectures}
 - [00]{.num} [Class Setup]{.ttl} [coming soon]{.soon}
-- [01]{.num} [Motivation + Stylized Facts]{.ttl} [coming soon]{.soon}
+- [01]{.num} [Stylized Facts in Asset Pricing]{.ttl} [[Slides](lecture01/lecture01.html){.pill} [PDF](lecture01/lecture01.html?print-pdf "Print-ready view: use your browser's Print → Save as PDF"){.pill}]{.links}
 - [02]{.num} [Welcome to Class, Mr. SDF]{.ttl} [coming soon]{.soon}
 - [03]{.num} [The Geometry of No-Arbitrage]{.ttl} [coming soon]{.soon}
 - [04]{.num} [Beta-Representation of Returns and Factor Models]{.ttl} [coming soon]{.soon}
