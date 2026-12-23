@@ -33,7 +33,7 @@ format:
 ## Lectures
 
 ::: {.lectures}
-- [00]{.num} [Class Setup]{.ttl} [coming soon]{.soon}
+- [00]{.num} [Class Setup]{.ttl} [[Slides](lecture00/lecture00.html){.pill} [PDF](lecture00/lecture00.html?print-pdf "Print-ready view: use your browser's Print → Save as PDF"){.pill}]{.links}
 - [01]{.num} [Stylized Facts in Asset Pricing]{.ttl} [[Slides](lecture01/lecture01.html){.pill} [PDF](lecture01/lecture01.html?print-pdf "Print-ready view: use your browser's Print → Save as PDF"){.pill}]{.links}
 - [02]{.num} [Welcome to Class, Mr. SDF]{.ttl} [coming soon]{.soon}
 - [03]{.num} [The Geometry of No-Arbitrage]{.ttl} [coming soon]{.soon}
