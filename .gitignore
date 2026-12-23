@@ -8,6 +8,10 @@ Evaluations/
 student_grades*
 *Graded*/
 
+# Lecture plans: working notes for agents (lectures/lectureNN/PLAN.md). Never commit.
+lectures/**/PLAN*.md
+lectures/**/plan*.md
+
 # Machine-specific Quarto settings (QUARTO_PYTHON path)
 _environment.local
 

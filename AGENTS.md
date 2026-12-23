@@ -40,6 +40,7 @@ lectures/                 Quarto project; its contents become the site root
   asset_pricing_references.bib   citation source for every deck
   index.qmd               landing page (plain HTML): links + one row per lecture
   lectureNN/lectureNN.qmd one deck per folder, zero-padded 00..18
+  lectureNN/PLAN.md       optional plan for building a deck: gitignored, never committed
 ```
 
 ## Python environment
@@ -140,6 +141,7 @@ These rules come from the 2026 course and still apply.
 ## Guardrails
 
 - Commit and push only when the user asks. Group commits by topic.
+- **Never commit lecture plans** (`lectures/lectureNN/PLAN.md` or any other plan file). They are working notes, and `.gitignore` covers `PLAN*.md` and `plan*.md` under `lectures/`. Never force-add one (`git add -f`).
 - The repo is **public**. Never commit grades, graded proposals or reviews, or any student data. The 2026 folder holds such files (`Evaluations/`, `*Graded/`, `student_grades.xlsx`): never copy them.
 - Preserve the user's own edits. Check `git status` and diffs before overwriting anything.
 - Prefer minimal, surgical edits. Don't reorder slides, rewrite content or restyle globally unless asked.
