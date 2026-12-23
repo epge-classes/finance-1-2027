@@ -1,0 +1,86 @@
+ticker,name,category,passive
+ACRNX,Columbia Acorn Inst,Mid-Cap Growth,False
+AGTHX,American Funds Growth Fd of Amer A,,False
+AIVSX,American Funds Invmt Co of Amer A,Large Blend,False
+AMAGX,Amana Growth Investor,,False
+AMCPX,American Funds AMCAP A,,False
+AMRMX,American Funds American Mutual A,Large Value,False
+ANCFX,American Funds Fundamental Invs A,Large Blend,False
+ARTMX,Artisan Mid Cap Investor,Mid-Cap Growth,False
+ARTSX,Artisan Small Cap Investor,Small Growth,False
+AUXFX,Auxier Focus Inv,Large Value,False
+AWSHX,American Funds Washington Mutual A,Large Value,False
+BARAX,Baron Asset Retail,Mid-Cap Growth,False
+BGRFX,Baron Generational Growth Retail,Mid-Cap Growth,False
+CHCGX,Chesapeake Growth,,False
+DODGX,Dodge & Cox Stock I,Large Value,False
+FBGRX,Fidelity Blue Chip Growth,,False
+FCNTX,Fidelity Contrafund,,False
+FCPVX,Fidelity Small Cap Value Fund,Small Value,False
+FDCAX,Fidelity Capital Appreciation,,False
+FDGRX,Fidelity Growth Company Fund,,False
+FDSSX,Fidelity Stock Selec,Large Blend,False
+FDSVX,Fidelity Growth Discovery,,False
+FDVLX,Fidelity Value,Mid-Cap Value,False
+FEQIX,Fidelity Equity-Income,Large Value,False
+FFIDX,Fidelity,,False
+FGRIX,Fidelity Growth & Income,Large Blend,False
+FLCSX,Fidelity Large Cap Stock,Large Blend,False
+FMAGX,Fidelity Magellan,,False
+FMCSX,Fidelity Mid-Cap Stock,Mid-Cap Blend,False
+FMILX,Fidelity New Millennium,Large Blend,False
+FOCPX,Fidelity OTC,,False
+FSLSX,Fidelity Value Strategies,Mid-Cap Value,False
+FSMVX,Fidelity Mid Cap Value,Mid-Cap Value,False
+FTQGX,Fidelity Focused Stock,,False
+GABAX,Gabelli Asset AAA,Large Blend,False
+HACAX,Harbor Capital Appreciation Instl,,False
+HRTVX,Heartland Value Investor,Small Value,False
+JAENX,Janus Henderson Enterprise T,Mid-Cap Growth,False
+JENSX,Jensen Quality Growth J,Large Blend,False
+LLPFX,Longleaf Partners,Mid-Cap Value,False
+MIGFX,MFS Massachusetts Inv Gr Stk A,,False
+MITTX,MFS Massachusetts Investors Tr A,Large Blend,False
+MPGFX,Mairs & Power Fund,Large Blend,False
+NBGNX,Neuberger Genesis Inv,Small Growth,False
+NICSX,Nicholas,,False
+NYVTX,Davis NY Venture A,Large Value,False
+OAKLX,Oakmark Select Investor,Large Value,False
+OAKMX,Oakmark Investor,Large Value,False
+OTCFX,T. Rowe Price Small-Cap Stock,Small Growth,False
+PARNX,Parnassus Mid Cap Growth Investor,Mid-Cap Growth,False
+POAGX,PRIMECAP Odyssey Aggressive Growth,Mid-Cap Growth,False
+POGRX,PRIMECAP Odyssey Growth,Large Blend,False
+POSKX,PRIMECAP Odyssey Stock,Large Blend,False
+PRBLX,Parnassus Core Equity Investor,Large Blend,False
+PRCOX,T. Rowe Price U.S. Equity Research,Large Blend,False
+PRDGX,T. Rowe Price Dividend Growth,Large Blend,False
+PRFDX,T. Rowe Price Equity Income,Large Value,False
+PRGFX,T. Rowe Price Growth Stock,,False
+PRNHX,T. Rowe Price New Horizons,Mid-Cap Growth,False
+PRSVX,T. Rowe Price Small-Cap Value,Small Blend,False
+PRWAX,T. Rowe Price All-Cap Opportunities Fund,Large Blend,False
+RPMGX,T. Rowe Price Mid-Cap Growth,Mid-Cap Growth,False
+RYPNX,Royce Small-Cap Opportunity Invmt,Small Value,False
+SSHFX,Sound Shore Investor,Large Value,False
+TILCX,T. Rowe Price Lrg Cp Va I,Large Value,False
+TRBCX,T. Rowe Price Blue Chip Growth,,False
+TRMCX,T. Rowe Price Mid-Cap Value,Mid-Cap Value,False
+TRVLX,T. Rowe Price Value,Large Value,False
+TWCGX,American Century Growth Inv,,False
+TWCUX,American Century Ultra Inv,,False
+TWEIX,American Century Equity Income Inv,Large Value,False
+TWVLX,American Century Value Inv,Large Value,False
+VEIPX,Vanguard Equity-Income Inv,Large Value,False
+VEXPX,Vanguard Explorer Inv,Small Growth,False
+VFINX,Vanguard 500 Index Investor,Large Blend,True
+VHCOX,Vanguard Capital Opportunity Inv,Large Blend,False
+VPCCX,Vanguard PRIMECAP Core Inv,Large Blend,False
+VPMCX,Vanguard PRIMECAP Inv,Large Blend,False
+VQNPX,Vanguard Growth & Income Inv,Large Blend,False
+VSEQX,Vanguard Strategic Equity Inv,Mid-Cap Blend,False
+VWNDX,Vanguard Windsor Investor Shares,Large Value,False
+VWNFX,Vanguard Windsor II Inv,Large Value,False
+VWUSX,Vanguard US Growth Investor,,False
+WVALX,Weitz Large Cap Equity-Investor Cl,Large Blend,False
+YACKX,AMG Yacktman I,Large Value,False

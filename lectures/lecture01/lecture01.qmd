@@ -102,6 +102,7 @@ beta_p, ff25, sorts = load("beta_deciles_monthly.csv"), load("ff25_monthly.csv")
 shiller = load("shiller_monthly.csv")
 fred_d, fred_m, fred_q = load("fred_daily.csv"), load("fred_monthly.csv"), load("fred_quarterly.csv")
 gsw, br = load("gsw_monthly.csv"), load("brazil_daily.csv")
+funds, funds_info = load("funds_monthly.csv"), pd.read_csv("data/funds_info.csv", index_col="ticker")
 
 shiller = shiller[shiller.D.notna()]
 ff_end = month(ff3m.index.max())
@@ -223,7 +224,8 @@ def wealth_fig(show_stocks):
         ], gap=0.09)
     axes[0].xaxis.set_major_locator(mdates.YearLocator(20))
     axes[1].xaxis.set_major_locator(mdates.YearLocator(10))
-    axes[0].set_ylabel("Value of 1 invested (log scale)")
+    for ax in axes:
+        ax.set_ylabel("Value of 1 invested (log scale)")
     fig.tight_layout(w_pad=4)
 ```
 
@@ -348,10 +350,10 @@ html`<div style="text-align: center; font-size: 21px; margin-top: 4px">
   True mean: ${(100 * eqp.mu).toFixed(1)}%
 </div>
 ${Plot.plot({
-  width: 1100, height: 380, marginLeft: 60, marginBottom: 45, marginRight: 20,
+  width: 1100, height: 380, marginLeft: 75, marginBottom: 45, marginRight: 20,
   style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
   x: {label: "Years of data", labelAnchor: "center", labelArrow: "none", domain: [0, 200]},
-  y: {label: null, domain: [-0.15, 0.35], tickFormat: "%", ticks: 6},
+  y: {label: "Average excess return, per year", labelAnchor: "center", labelArrow: "none", domain: [-0.15, 0.35], tickFormat: "%", ticks: 6},
   grid: true,
   clip: true,
   marks: [
@@ -389,6 +391,7 @@ ax.plot(c_years, real_bill, color=grey, lw=2.0)
 ax.plot(c_years, cons, color=orange, lw=2.4)
 ax.set_xlim(c_years.min(), c_years.max())
 pct_axis(ax)
+ax.set_ylabel("Real rate, per year")
 end_labels(ax, [
     (c_years[-1], real_stock.iloc[-1], "Real stock return", blue),
     (c_years[-1], cons.iloc[-1], "Consumption growth", orange),
@@ -401,7 +404,7 @@ corr_cs = num(cons.corr(real_stock))
 ```
 
 - Volatility: consumption `{python} vol_c`, real T-bill `{python} vol_b`, stocks `{python} vol_s`
-- Correlation of consumption and stocks: `{python} corr_cs`. So why is the premium so large? Lecture 5
+- Correlation of consumption and stocks: `{python} corr_cs`. So why is the premium so large?
 
 Source: FRED and Ken French, `{python} int(c_years.min())`–`{python} int(c_years.max())`
 
@@ -536,7 +539,7 @@ ax.text(0.02, 0.83, "Real dividend growth", color=orange, fontweight="bold", tra
 fig.tight_layout()
 ```
 
-- At 10 years, log D/P explains `{python} pct(r2_ret[-1], 0)` of returns and `{python} pct(r2_div[-1], 0)` of dividend growth. Lecture 6
+- At 10 years, log D/P explains `{python} pct(r2_ret[-1], 0)` of returns and `{python} pct(r2_div[-1], 0)` of dividend growth
 
 Source: Robert Shiller. See @cochrane_presidential_2011
 
@@ -595,6 +598,7 @@ for ax, r, color, title in [(axes[0], us_d, blue, "United States, since 1926"),
     ax.set_ylim(-lim, lim)
     ax.set_xlim(r.index.min(), r.index.max())
     pct_axis(ax)
+    ax.set_ylabel("Daily return")
     ax.set_title(title, loc="left", fontsize=13)
 fig.tight_layout(h_pad=1.5)
 ```
@@ -627,6 +631,7 @@ for ax, v, color, title in [(axes[0], rv_us, blue, "United States, since 1926"),
     ax.set_xlim(v.index.min(), v.index.max())
     ax.set_ylim(0, None)
     pct_axis(ax)
+    ax.set_ylabel("Volatility")
     ax.set_title(title, loc="left", fontsize=13)
 fig.tight_layout(h_pad=1.2)
 
@@ -770,15 +775,15 @@ ax.plot(vrp.vix, color=blue, lw=1.8)
 ax.set_xlim(vrp.index.min(), vrp.index.max())
 ax.set_ylim(0, None)
 ax.set_ylabel("Volatility, % per year")
-end_labels(ax, [(vrp.index[-1], vrp.vix.iloc[-1], "VIX", blue),
-                (vrp.index[-1], vrp.rv.iloc[-1], "Realized, next 21 days", orange)], gap=0.08)
+ax.text(0.02, 0.92, "VIX", color=blue, fontweight="bold", transform=ax.transAxes)
+ax.text(0.02, 0.83, "Realized volatility, next 21 days", color=orange, fontweight="bold", transform=ax.transAxes)
 fig.tight_layout()
 
 vrp_gap = num(vrp.vix.mean() - vrp.rv.mean(), 1)
 vrp_share = pct((vrp.vix > vrp.rv).mean(), 0)
 ```
 
-- VIX above future realized volatility: by `{python} vrp_gap` points on average, in `{python} vrp_share` of months. Lecture 8
+- VIX above future realized volatility: by `{python} vrp_gap` points on average, in `{python} vrp_share` of months
 
 Source: FRED and Ken French. See @CarrWu2009; @BollerslevTauchenZhou2009
 
@@ -843,7 +848,7 @@ sml_fig(show=True)
 :::
 
 ::: {.fragment fragment-index=1}
-- Fitted slope: `{python} pct(slope_b)` a year per unit of beta, against `{python} pct(mrp_b)` for the market. Lecture 11
+- Fitted slope: `{python} pct(slope_b)` a year per unit of beta, against `{python} pct(mrp_b)` for the market
 :::
 
 Source: Ken French, July 1963–`{python} ff_end`. See @BlackJensenScholes1972; @Frazzini2014
@@ -853,31 +858,37 @@ Source: Ken French, July 1963–`{python} ff_end`. See @BlackJensenScholes1972; 
 ```{python}
 #| fig-align: center
 #| fig-alt: "Four bar charts of average annual excess returns by decile. Returns rise from low to high book-to-market, from past losers to past winners, and from low to high profitability, and fall from small to large firms."
-sort_specs = [("bm", "Book-to-market"), ("mom", "Momentum"), ("op", "Profitability"), ("me", "Size")]
+sort_specs = [("bm", "Book-to-market", "Book over market equity"),
+              ("mom", "Momentum", "Return from t − 12 to t − 2"),
+              ("op", "Profitability", "Operating profit over book equity"),
+              ("me", "Size", "Market equity")]
 colors10 = fgv_map(np.linspace(0.2, 1, 10))
-fig, axes = plt.subplots(1, 4, figsize=(11, 4.8), sharey=True)
-spread = {}
-for ax, (p, title) in zip(axes, sort_specs):
+fig, axes = plt.subplots(1, 4, figsize=(13, 4.3), sharey=True)
+spread, since = {}, {}
+for ax, (p, title, defn) in zip(axes, sort_specs):
     s = sorts[[f"{p}_{k}" for k in range(1, 11)]].dropna()
     m = 12 * s.sub(ff3m.rf.loc[s.index], axis=0).mean()
     ax.bar(range(1, 11), m.values, color=colors10, width=0.75)
-    ax.set_title(f"{title}\nsince {s.index.min().year}", loc="left", fontsize=13)
+    ax.set_title(title, loc="left", fontsize=14, fontweight="bold", pad=24)
+    ax.text(0, 1.025, defn, transform=ax.transAxes, fontsize=12, color=slate)
     ax.set_xticks([1, 5, 10])
     ax.grid(axis="x", visible=False)
     spread[p] = m.iloc[-1] - m.iloc[0]
+    since[p] = s.index.min()
 pct_axis(axes[0])
 axes[0].set_ylabel("Average excess return, per year")
 fig.supxlabel("Decile (1 = low, 10 = high)", fontsize=13)
-fig.tight_layout()
+fig.tight_layout(w_pad=1.5)
 
 sp = {k: num(100 * v, 1) for k, v in spread.items()}
 sp_beta = num(100 * (means_b.iloc[-1] - means_b.iloc[0]), 1)
 ```
 
+- Each panel: stocks sorted into ten value-weighted portfolios on one characteristic
 - Decile 10 minus 1, points a year: B/M `{python} sp["bm"]`, momentum `{python} sp["mom"]`, profitability `{python} sp["op"]`, size `{python} sp["me"]`
 - Sorting on beta: `{python} sp_beta`
 
-Source: Ken French. See @FamaFrench1992; @JegadeeshTitman1993; @NovyMarx2013; @Banz1981
+Source: Ken French, from `{python} month(since["bm"])`; momentum from `{python} month(since["mom"])`, profitability from `{python} month(since["op"])`. See @FamaFrench1992; @JegadeeshTitman1993; @NovyMarx2013; @Banz1981
 
 ## Premia Shrink After Publication
 
@@ -914,7 +925,7 @@ avg_before = pct(pp[pp.when == "before"]["mean"].mean())
 avg_after = pct(pp[pp.when == "after"]["mean"].mean())
 ```
 
-- Average of the five: `{python} avg_before` a year before publication, `{python} avg_after` after. Lecture 14
+- Average of the five: `{python} avg_before` a year before publication, `{python} avg_after` after
 
 Source: Ken French. See @McLeanPontiff2016; @HarveyLiuZhu2016
 
@@ -948,7 +959,7 @@ ax.set_ylabel("Share of variance")
 fig.tight_layout()
 ```
 
-- PC1 (correlation with the market: `{python} num(pc1_corr)`) explains `{python} pct(share[0])`. Lectures 4, 15–16
+- PC1 (correlation with the market: `{python} num(pc1_corr)`) explains `{python} pct(share[0])` of the variance
 
 Source: Ken French, 25 size and book-to-market portfolios, `{python} pc_x.index.min().year`–`{python} ff_end`
 
@@ -962,6 +973,53 @@ Source: Ken French, 25 size and book-to-market portfolios, `{python} pc_x.index.
 
 - Why? Individual returns are very positively skewed, and compounding adds to it
 - Poorly diversified portfolios usually lag the market [@Bessembinder2018]
+
+## Most Fund Managers Don't Generate Alpha
+
+$$
+r_{i,t} - r^f_t = \alpha_i + \beta_i^\top f_t + \varepsilon_{i,t}, \qquad f_t = (\text{market, size, value, momentum})
+$$
+
+```{python}
+#| fig-align: center
+#| fig-alt: "Annual four-factor alphas of well-known active US stock mutual funds since 2002, sorted from lowest to highest, each with a 95 percent confidence interval. Most intervals include zero; only a handful of funds at either end are significantly negative or positive."
+car = pd.concat([ff3m, ff5.mom], axis=1).dropna()
+fa = []
+for t in funds.columns:
+    d = pd.concat([funds[t].rename("r"), car], axis=1, join="inner").dropna()
+    if len(d) >= 120:
+        fit = sm.OLS(d.r - d.rf, sm.add_constant(d[["mkt_rf", "smb", "hml", "mom"]])).fit()
+        fa.append((t, 12 * fit.params["const"], 12 * fit.bse["const"], fit.tvalues["const"], d.index.min(), d.index.max()))
+fa = pd.DataFrame(fa, columns=["t", "alpha", "se", "tstat", "start", "end"]).set_index("t")
+act = fa[~funds_info.passive.reindex(fa.index)].sort_values("alpha")
+n_act = len(act)
+up, down = act.tstat > 1.96, act.tstat < -1.96
+
+fig, ax = plt.subplots(figsize=(10, 3.1))
+pos = np.arange(1, n_act + 1)
+cols = np.where(up, green, np.where(down, red, blue))
+ax.axhline(0, color=slate, lw=1.2)
+ax.vlines(pos, act.alpha - 1.96 * act.se, act.alpha + 1.96 * act.se, colors=cols, lw=1.6, alpha=0.6)
+ax.scatter(pos, act.alpha, s=26, c=cols, zorder=3)
+ax.set_xlim(0, n_act + 1)
+ax.set_xticks([])
+ax.grid(axis="x", visible=False)
+pct_axis(ax)
+ax.set_xlabel("Funds, sorted by alpha")
+ax.set_ylabel("Alpha, per year")
+ax.text(0.02, 0.88, "Significantly positive", color=green, fontweight="bold", transform=ax.transAxes)
+ax.text(0.02, 0.76, "Significantly negative", color=red, fontweight="bold", transform=ax.transAxes)
+fig.tight_layout()
+
+fund_y0, fund_y1 = act.start.min().year, act.end.max().year
+n_up, n_down, n_luck = int(up.sum()), int(down.sum()), num(0.025 * n_act, 0)
+```
+
+- `{python} n_act` active US stock funds, `{python} fund_y0`–`{python} fund_y1`, net of fees. Median $\alpha$: `{python} pct(act.alpha.median())` a year
+- Significant at 5%: `{python} n_up` positive, `{python} n_down` negative; luck alone gives about `{python} n_luck` each
+- These funds survived and became famous: the sample flatters them
+
+Source: Yahoo Finance and Ken French, through `{python} month(act.end.max())`. See @Carhart1997; @Fama2010
 
 ## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
 
@@ -979,14 +1037,14 @@ Questions?
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.8), gridspec_kw={"width_ratios": [2, 1]})
 mats = [(1, "1 year"), (2, "2 years"), (5, "5 years"), (10, "10 years")]
 cols4 = fgv_map(np.linspace(0.3, 1, 4))
-labels = []
-for (n, lab), c in zip(mats, cols4):
+for k, ((n, lab), c) in enumerate(zip(mats, cols4)):
     s = gsw[f"y{n:02d}"].dropna()
     a1.plot(s, color=c, lw=1.5)
-    labels.append((s.index[-1], s.iloc[-1], lab, c))
+    a1.text(0.97, 0.92 - 0.09 * k, lab, color=c, fontweight="bold", ha="right", transform=a1.transAxes)
 a1.set_xlim(gsw.index.min(), gsw.index.max())
 a1.set_ylim(0, None)
 pct_axis(a1)
+a1.set_ylabel("Yield, per year")
 a1.set_title("United States: zero-coupon yields", loc="left", fontsize=13)
 selic = br.selic_target_pct.dropna().resample("ME").last() / 100
 a2.plot(selic, color=orange, lw=2)
@@ -994,8 +1052,8 @@ a2.set_xlim(selic.index.min(), selic.index.max())
 a2.set_ylim(0, None)
 pct_axis(a2)
 a2.xaxis.set_major_locator(mdates.YearLocator(10))
+a2.set_ylabel("Rate, per year")
 a2.set_title("Brazil: Selic target", loc="left", fontsize=13)
-end_labels(a1, labels, gap=0.065)
 fig.tight_layout(w_pad=2)
 
 y10 = gsw.y10.dropna()
@@ -1060,10 +1118,10 @@ gswAvg = gswd.avg.map((y, i) => ({m: i + 1, y}))
 
 html`<div style="text-align: center; font-size: 34px; font-weight: bold; color: #2D3E50; margin-top: 4px">${gswd.label[gi]}</div>
 ${Plot.plot({
-  width: 1000, height: 370, marginLeft: 60, marginBottom: 50, marginRight: 30,
+  width: 1180, height: 400, marginLeft: 75, marginBottom: 50, marginRight: 30,
   style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
   x: {label: "Maturity (years)", labelAnchor: "center", labelArrow: "none", domain: [1, 10], ticks: 10},
-  y: {label: null, domain: [0, Math.ceil(gswd.ymax * 50) / 50], tickFormat: "%", ticks: 6},
+  y: {label: "Yield", labelAnchor: "center", labelArrow: "none", domain: [0, Math.ceil(gswd.ymax * 50) / 50], tickFormat: "%", ticks: 6},
   grid: true,
   marks: [
     Plot.frame({stroke: "black"}),
@@ -1111,7 +1169,7 @@ fig.tight_layout()
 resid_y = f"{100 * (1 - share_y[:3].sum()):.1g}%"
 ```
 
-- The other seven components together: `{python} resid_y` of the variance. Lectures 17–18
+- The other seven components together: `{python} resid_y` of the variance
 
 Source: Federal Reserve, `{python} L.index.min().year`–`{python} gsw_end`
 
@@ -1199,10 +1257,11 @@ Questions?
 fx_br = fred_d.brl_usd.dropna()
 fx_eu = fred_d.usd_eur.dropna()
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.8))
-for ax, s, color, title in [(axes[0], fx_br, orange, "Reais per US dollar"),
-                            (axes[1], fx_eu, blue, "US dollars per euro")]:
+for ax, s, color, title, unit in [(axes[0], fx_br, orange, "Brazilian real", "Reais per US dollar"),
+                                  (axes[1], fx_eu, blue, "Euro", "US dollars per euro")]:
     ax.plot(s.index, s.values, color=color, lw=1.0, rasterized=True)
     ax.set_xlim(s.index.min(), s.index.max())
+    ax.set_ylabel(unit)
     ax.set_title(title, loc="left")
 fig.tight_layout(w_pad=3)
 
@@ -1279,13 +1338,13 @@ carry_fig(3)
 :::
 :::
 
-::: {.fragment fragment-index=2}
 - Daily excess return of the carry trade, with $S_t$ in reais per dollar:
 
 $$
 R^e_t = (1 + i^{BR}_{t-1}) \frac{S_{t-1}}{S_t} - (1 + i^{US}_{t-1})
 $$
 
+::: {.fragment fragment-index=2}
 - Uncovered interest parity says the blue line should be flat [@Fama1984]
 :::
 
@@ -1297,19 +1356,17 @@ Source: BCB and FRED, through `{python} month(fx.index.max())`
 Questions?
 :::
 
-## Taking Stock {.sc92}
+## Taking Stock
 
-| Fact | Lecture |
-|:----------------------------------------------|:------|
-| A large equity premium, estimated very imprecisely | 5, 11 |
-| Smooth consumption and real rates, volatile stocks | 5, 7–10 |
-| Prices move more than dividends; D/P predicts returns, not dividends | 6 |
-| Short-horizon returns are close to unpredictable | 2 |
-| Volatility clusters, persists and rises in bad times; fat tails | 7–10 |
-| Implied volatility exceeds realized volatility | 8 |
-| Beta fails; characteristic sorts work, but shrink after publication | 11–14 |
-| A strong factor structure in returns | 4, 15–16 |
-| Yields: persistent, three factors, the expectations hypothesis fails | 17–18 |
+- The equity premium is large, but a century of data barely pins it down
+- Consumption and real rates are smooth; stock prices are not
+- Prices move far more than dividends: dividend yields predict returns, not dividends
+- Short-horizon returns are nearly unpredictable, but volatility is persistent
+- Volatility rises in bad times, tails are fat, and volatility insurance is expensive
+- Beta does not explain average returns; characteristics do, less so after publication
+- Most stocks lag T-bills, and most fund managers show no alpha
+- Three factors describe the yield curve, and the expectations hypothesis fails
+- Bonds stopped hedging stocks, and high-interest currencies pay a premium
 
 ## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
 
