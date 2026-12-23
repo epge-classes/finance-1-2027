@@ -2,7 +2,6 @@
 
 Repository for *Finance I*, a quarter-long second-year Ph.D. class for students interested in Asset Pricing, taught at [FGV EPGE](https://x.com/FGV_EPGE) by [Raul Riva](https://rgriva.github.io/).
 
-<!-- TODO: confirm the 2027 schedule and office hours (copied from 2026). -->
 <table>
   <tr><td><b>Instructor</b></td><td>Raul Guarini Riva (<a href="mailto:raul.riva@fgv.br">raul.riva@fgv.br</a>)</td></tr>
   <tr><td><b>Classes</b></td><td>Mondays and Wednesdays, 15:30-17:30</td></tr>

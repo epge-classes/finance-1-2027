@@ -1,0 +1,148 @@
+---
+title: "Lecture 0: Class Setup"
+talkdate: "January 2027"
+---
+
+## Intro
+
+- Welcome to Finance I!
+- **Classes**: Mondays and Wednesdays, 15:30--17:30
+- **Office hours**: Fridays, 9:00--10:00, or by appointment
+- **Course website**: <https://epge-classes.github.io/finance-1-2027/>
+- **GitHub repository**: <https://github.com/epge-classes/finance-1-2027>
+
+. . .
+
+- This is the first class of a _sequence_
+- Finance II next quarter, from Felipe Iachan
+- If you ever want to be advised by me, you _have_ to take both classes
+
+## Course Website
+
+::: {.center}
+![](course_website_qrcode.svg){height="520px" fig-alt="QR code linking to the course website"}
+
+<https://epge-classes.github.io/finance-1-2027/>
+:::
+
+## What I _Think_ We Will Cover
+
+This is a **foundational** course in Asset Pricing. Topics include:
+
+- No-arbitrage and the stochastic discount factor
+- Linear factor models and beta-representation of asset returns
+- Consumption-based asset pricing and the Equity Premium Puzzle
+- Habit models, long-run risk models, and rare disasters
+- The cross-section of returns: CAPM tests, anomalies, and the factor zoo
+- A bit of Machine Learning in Asset Pricing
+- Interest rate models and their term structure
+
+## You Are Still Pioneers!
+
+:::: {.columns style="align-items: center;"}
+
+::: {.column width="38%"}
+![](buzz_student.jpg){width="350px" fig-alt="Buzz Lightyear as a stressed student, hands on his head, at a desk covered with finance textbooks"}
+:::
+
+::: {.column width="62%"}
+- This is my second time teaching this class
+- It is the first time with these slides
+- I have no idea of _your_ pace
+- I have no idea of what you like and what you don't
+- You **need** to give me **ongoing feedback**
+- We will adapt pace and the content as we go
+:::
+
+::::
+
+## Useful Info
+
+- Attendance is not mandatory, but highly recommended
+- Slides will be on the course website before class
+- The material will be scattered across books and papers -- I will cite everything
+- There are no exams, and no problem sets -- more on evaluation later
+
+## What to Expect
+
+- This class _can_ feel like a first-year class: we will use a lot of Micro and Macro tools
+- If you decide to work in Asset Pricing, taking a class on Stochastic Calculus is highly recommended
+
+. . .
+
+::: {.thm .takeaway}
+::: {.thmhead}
+My own view
+:::
+Data with no theory is a collection of fancy plots. Theory with no data has no discipline.
+:::
+
+## Evaluation
+
+No exams, and no problem sets. Your grade comes from three activities:
+
+| Activity | Weight | Format |
+|:-------------------|:------:|:------------------------------------------|
+| Research proposal | 50% | Individual, 5--10 pages |
+| Paper presentation | 35% | One paper related to your proposal |
+| Peer review | 15% | One classmate's proposal, 2 pages maximum |
+
+. . .
+
+::: {.center .vfill}
+[Check-in: email me your idea and your paper by the end of the week with lecture 10]{.alert}
+:::
+
+## Research Proposal (50%)
+
+- Individual assignment
+- 5--10 pages
+- Research question + motivation + contribution + feasibility
+- Check-in: two-paragraph summary by the end of the week with lecture 10
+- You should start reading what's published in top journals _now_
+- Due date: TBD
+
+::: {.btnbar}
+[Full instructions](https://github.com/epge-classes/finance-1-2027/blob/main/Instructions_Research_Proposal.md){.gotobtn}
+:::
+
+## Paper Presentation (35%)
+
+- Present one paper related to your proposal
+- Graded on delivery (50%), slides (35%), Q&A (15%)
+- Goal: make everyone understand why your proposal matters
+- Check-in: propose your paper by the end of the week with lecture 10
+
+::: {.btnbar}
+[Full instructions](https://github.com/epge-classes/finance-1-2027/blob/main/Instructions_Paper_Presentation.md){.gotobtn}
+:::
+
+## Peer Review (15%)
+
+- Review one classmate's proposal
+- 2 pages maximum
+- Due one week after the proposal deadline
+
+::: {.btnbar}
+[Full instructions](https://github.com/epge-classes/finance-1-2027/blob/main/Instructions_Research_Proposal.md#peer-review){.gotobtn}
+:::
+
+## Useful Books
+
+In no particular order. The codes are the ones [Topics.md](https://github.com/epge-classes/finance-1-2027/blob/main/Topics.md) uses.
+
+- **(C)** Cochrane (2005), [*Asset Pricing*](https://www.johnhcochrane.com/asset-pricing), revised edition
+- **(Camp)** Campbell (2018), [*Financial Decisions and Markets: A Course in Asset Pricing*](https://press.princeton.edu/books/hardcover/9780691160801/financial-decisions-and-markets)
+- **(CLK)** Campbell, Lo and MacKinlay (1997), [*The Econometrics of Financial Markets*](https://press.princeton.edu/books/hardcover/9780691043012/the-econometrics-of-financial-markets)
+- **(B)** Back (2017), [*Asset Pricing and Portfolio Choice Theory*](https://www.amazon.com/Portfolio-Financial-Management-Association-Synthesis/dp/0190241144)
+- **(D)** Duffie (2001), [*Dynamic Asset Pricing Theory*](https://www.amazon.com.br/Dynamic-Asset-Pricing-Theory-Third/dp/069109022X)
+- **(TS)** Tuckman and Serrat (2022), [*Fixed Income Securities: Tools for Today's Markets*](https://www.amazon.com.br/Fixed-Income-Securities-Todays-Markets/dp/1119835550)
+- **(S)** Singleton (2006), [*Empirical Dynamic Asset Pricing*](https://press.princeton.edu/books/hardcover/9780691122977/empirical-dynamic-asset-pricing)
+- **(V)** Veronesi (2010), [*Fixed Income Securities*](https://www.wiley.com/en-us/Fixed+Income+Securities%3A+Valuation%2C+Risk%2C+and+Risk+Management%2C+1st+Edition-p-9780470586891)
+- **(H)** Hull (2021), [*Options, Futures, and Other Derivatives*](https://www.amazon.com/Options-Futures-Other-Derivatives-Global/dp/1292410655)
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
