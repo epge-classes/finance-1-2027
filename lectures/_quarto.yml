@@ -22,6 +22,10 @@ venue: "Finance I"
 # Citations: decks that cite add `bibliography: ../asset_pricing_references.bib`.
 link-citations: true
 
+# A paragraph starting with "Source:" gets class .source (small, black). See the filter.
+filters:
+  - _theme/source-line.lua
+
 format:
   revealjs:
     theme: [default, _theme/custom.scss]

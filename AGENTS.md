@@ -29,6 +29,7 @@ lectures/                 Quarto project; its contents become the site root
     custom.scss           slide theme (colors, .thm, .signlist, .gotobtn, list spacing, ...)
     landing.scss          landing-page theme
     title-slide.html      title-slide template (title / presenter / affil / talkdate / venue)
+    source-line.lua       filter: a paragraph starting "Source:" gets class .source (small, black)
     fonts.html            Google Fonts <link>: Arimo (Arial fallback) + Fira Mono
     mathjax-font.html     forces the Computer Modern MathJax font and points it at _libs (slides only)
     macros.html           shared math macros: \E \Var \Cov \Corr \Pr \R \N \plim \iid \symbf
@@ -99,6 +100,7 @@ These rules come from the 2026 course and still apply.
 - **Notation:** never introduce new notation when existing notation covers it. If following a paper, match its notation exactly. Keep notation consistent across slides and lectures.
 - **Voice:** keep the local tone (rhetorical questions, exercises, direct phrasing, occasional humor). Don't inject jokes where there are none nearby.
 - **Flow patterns:** `# Section {visibility="uncounted"}` dividers, `## Intro` / `## Flight Plan` / `## Our Agenda` openers, `# Part I` … sections, standout question slides, `## Takeaways` / `## Taking Stock` closers, and a final `## References` slide.
+- **Closers recap, they don't point ahead:** a Takeaways / Taking Stock slide restates what the lecture showed, as plain bullets. No "Lecture N" pointers there or at the end of bullets elsewhere.
 
 ## Citations
 
@@ -112,9 +114,9 @@ These rules come from the 2026 course and still apply.
 - **Fonts:** Arial for text, with Arimo loading only where Arial is missing; Fira Mono for code; Computer Modern for math. Arial has only regular and bold, so weight 600 renders bold.
 - **Slides:** 1280×720, no transitions. Slide text is terse, with no trailing semicolons on bullets.
 - **Uncounted slides:** every "Questions?" standout slide and every "References" slide carries `visibility="uncounted"`, so they don't inflate the slide count (e.g. `## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}`, `## References {visibility="uncounted"}`).
-- **Figures (matplotlib):** MATLAB style. Arial for all text, math labels included (`mathtext.fontset: custom` with Arial); a full box (all four spines); ticks pointing inward on all four sides. Lecture 1's `rcParams` block is the reference. Observable Plot charts get `Plot.frame()` to match.
-- **Data sources:** a plain-text line below the figure, `Source: Ken French, through …`, with any citations in it. No small grey caption notes (`{.subcap}`), and no method notes such as "shaded: ±1.96/√T".
-- **Build-ups:** to reveal a line on a chart step by step, draw every step's figure with hidden lines at `alpha=0` (same axes and size) and stack them in `::: {.r-stack}` with `.fragment` layers (Lecture 1, slides 6 and 31).
+- **Figures (matplotlib):** MATLAB style. Arial for all text, math labels included (`mathtext.fontset: custom` with Arial); a full box (all four spines); ticks pointing inward on all four sides. Lecture 1's `rcParams` block is the reference. Every chart has a y-axis title. Label lines with colored text inside the plot area, in an empty corner, not past its right edge. Observable Plot charts get `Plot.frame()` and a `y.label` to match; the theme centers them.
+- **Data sources:** a plain-text line below the figure, `Source: Ken French, through …`, with any citations in it. `_theme/source-line.lua` styles it small and black, citation links included; nothing to add by hand. No small grey caption notes (`{.subcap}`), and no method notes such as "shaded: ±1.96/√T".
+- **Build-ups:** to reveal a line on a chart step by step, draw every step's figure with hidden lines at `alpha=0` (same axes and size) and stack them in `::: {.r-stack}` with `.fragment` layers (Lecture 1, slides 6 and 32).
 - **Exercises:** a problem posed to students on a slide reads `[Exercise: …]{.alert}`, so the whole prompt is bold orange.
 - **Landing page:** links to the repo, the syllabus, Topics.md and the two instruction files on GitHub; none of those get their own page.
 - **`[text]{.todo}`** renders as a loud "TODO:" box for facts still to confirm. Never publish a deck that still has one.
@@ -130,7 +132,7 @@ These rules come from the 2026 course and still apply.
 - **Google Fonts rejects the whole CSS URL (HTTP 400)** if you request a weight a family doesn't have. Arimo has no 300. Test a changed URL with `curl`.
 - **Font names containing a digit** (e.g. "Source Sans 3") must be written `unquote("\"Name\"")` in SCSS. Quarto's Sass strips the quotes, and the browser then drops the whole declaration.
 - **`mathjax-font.html` depends on Quarto internals** (tested on Quarto 1.10.18 and 1.11.10). After upgrading Quarto, check that math still renders and still loads from `_libs/` (the font path depends on decks sitting one folder below `lectures/`). The console error "Cannot read properties of undefined (reading 'Config')" from `math.js` is a known side effect and harmless.
-- **The local preview server lets the browser cache pages.** After a re-render, add a query string (`lecture01.html?v=2`) or hard-reload, or you may check a stale page.
+- **The local preview server lets the browser cache pages.** After a re-render, add a query string (`lecture01.html?v=2`) or hard-reload, or you may check a stale page. A query string refreshes only the HTML: figures are named by cell order (`cell-25-output-1.svg`), so after adding a slide a cached image can show up on the wrong slide. Refetch them too, e.g. `fetch(img.src, {cache: "reload"})` for every image, then reload.
 - **Reveal.js ignores `#/slide-id` inside an iframe.** It works in a normal tab.
 - **The repo lives in Dropbox, which leaves `* (… conflicted copy …)*` files.** This happens most often right after `rm -rf …_files` and an immediate re-render, and Dropbox can also restore stale figures from the deleted folder. So wait ~15 s after the `rm -rf` before rendering. Always delete conflicted copies (`find . -name "*conflicted copy*" -not -path "./.git/*" -delete`), and never rename, keep or commit them. Afterwards, check that every figure the HTML references exists. If one is missing, wait a few seconds and re-render that deck.
 - **Spacing across `. . .` pauses is already fixed** in `custom.scss` ("Stitch lists split by . . ."). Don't add per-slide spacing hacks.

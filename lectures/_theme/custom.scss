@@ -314,6 +314,33 @@ $padx: 40px;
   font-style: italic;
 }
 
+// Data-source lines: _theme/source-line.lua wraps every paragraph that starts
+// with "Source:" in div.source. Small and black, citation links included.
+// Space it with padding, not margins: reveal.js sizes an r-stretch figure from
+// its siblings' heights and ignores their margins, so a margin would overflow.
+.reveal .source {
+  padding: 0.25em 0 0.35em 0;
+}
+
+.reveal .source p {
+  font-size: 0.62em;
+  color: $ink;
+  margin: 0;
+}
+
+.reveal .source a,
+.reveal .source .citation a {
+  color: $ink;
+}
+
+// Observable Plot charts ({ojs} cells): centered, like the matplotlib figures.
+.reveal svg[class^="plot-"],
+.reveal figure[class^="plot-"] {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 // Wrap a display equation that is too wide for the frame in ::: {.eqfit}.
 // Tune the size here; a full-width equation fills the frame near 1.0em.
 .reveal .eqfit mjx-container {
