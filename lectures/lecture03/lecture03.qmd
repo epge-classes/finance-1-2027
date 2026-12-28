@@ -1,0 +1,1057 @@
+---
+title: "Lecture 3: The Geometry of No-Arbitrage"
+talkdate: "January 2027"
+bibliography: ../asset_pricing_references.bib
+jupyter: python3
+---
+
+```{python}
+#| include: false
+# Data: this deck only reads the CSVs that Lecture 1's download_*.py scripts saved
+# in ../lecture01/data. It never touches the network.
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from matplotlib.patches import Polygon
+
+blue, orange, slate, green, red, grey = "#0072BC", "#EB811B", "#2D3E50", "#2E7D32", "#C62828", "#9AA5B1"
+
+plt.rcParams.update({
+    "font.family": "Arial", "font.size": 13, "axes.labelsize": 13, "axes.titlesize": 14,
+    "axes.titlecolor": slate, "xtick.labelsize": 12, "ytick.labelsize": 12,
+    "legend.fontsize": 12, "legend.frameon": False,
+    "axes.spines.top": True, "axes.spines.right": True, "axes.linewidth": 0.9,
+    "xtick.direction": "in", "ytick.direction": "in", "xtick.top": True, "ytick.right": True,
+    "xtick.major.pad": 7,
+    "mathtext.fontset": "custom", "mathtext.rm": "Arial", "mathtext.it": "Arial:italic",
+    "mathtext.bf": "Arial:bold", "mathtext.sf": "Arial",
+    "axes.grid": True, "grid.alpha": 0.25, "axes.axisbelow": True,
+    "lines.linewidth": 2.0, "figure.dpi": 200,
+})
+
+
+def load(name):
+    return pd.read_csv(f"../lecture01/data/{name}", parse_dates=["date"], index_col="date")
+
+
+def pct(x, d=1):
+    return f"{100 * x:.{d}f}%".replace("-", "−")
+
+
+def num(x, d=2):
+    return f"{x:.{d}f}".replace("-", "−")
+
+
+# ---- Data: the same definitions as Lecture 1, so the numbers match its slides ----
+ff3m, ff25, br = load("ff3_monthly.csv"), load("ff25_monthly.csv"), load("brazil_daily.csv")
+fred_m, fred_q = load("fred_monthly.csv"), load("fred_quarterly.csv")
+
+# US: annual returns over full calendar years
+us_m = ff3m.mkt_rf + ff3m.rf
+full_years = ff3m.groupby(ff3m.index.year).size().loc[lambda n: n == 12].index
+us_ann = (1 + us_m).groupby(us_m.index.year).prod().loc[full_years] - 1
+rf_ann = (1 + ff3m.rf).groupby(ff3m.index.year).prod().loc[full_years] - 1
+ff25_ann = (1 + ff25).groupby(ff25.index.year).prod().loc[full_years] - 1
+us_xs = us_ann - rf_ann
+us_y0, us_y1 = int(full_years.min()), int(full_years.max())
+
+# Brazil: Ibovespa (a total-return index) and the CDI, from the end of 1994
+ibov = br.ibov.dropna()
+cdi = (br.cdi_daily_pct / 100).dropna()
+br_years = range(1995, min(ibov.index.max().year, cdi.index.max().year))
+br_ann = ibov.groupby(ibov.index.year).last().pct_change().loc[br_years]
+cdi_ann = ((1 + cdi).groupby(cdi.index.year).prod() - 1).loc[br_years]
+br_xs = br_ann - cdi_ann
+br_y1 = max(br_years)
+
+# US consumption growth, fourth quarter to fourth quarter, over the years Lecture 1 uses
+pce = fred_q.real_pce_pc.dropna()
+cons_g = np.log(pce[pce.index.month == 10]).diff()
+cons_g.index = cons_g.index.year
+cpi_dec = fred_m.cpi.dropna()
+infl = np.log(cpi_dec[cpi_dec.index.month == 12]).diff()
+infl.index = infl.index.year
+c_years = cons_g.dropna().index.intersection(infl.dropna().index).intersection(us_ann.index)
+
+us_sr = num(us_xs.mean() / us_xs.std())
+br_sr = num(br_xs.mean() / br_xs.std())
+vol_c = pct(cons_g.loc[c_years].std())
+# 95% interval for Brazil's Sharpe ratio: Lecture 1's interval for the mean, over the volatility
+br_lo, br_hi = (num(br_xs.mean() / br_xs.std() + z / np.sqrt(len(br_xs))) for z in (-1.96, 1.96))
+br_T = len(br_xs)
+
+
+# ---- Hansen-Jagannathan frontier: annual nominal gross returns, full sample ----
+def hj_frontier(R, v):
+    """Lower bound on sigma(m) for each E[m] in v. R holds gross returns, one column per asset."""
+    E = R.mean().values
+    Si = np.linalg.inv(np.cov(R.values, rowvar=False, ddof=1))
+    d = 1 - np.outer(v, E)
+    return np.sqrt(np.einsum("ij,jk,ik->i", d, Si, d))
+
+
+v_grid = np.linspace(0.80, 1.02, 2201)
+hj_sets = {
+    "us_mkt": pd.concat([1 + us_ann, 1 + rf_ann], axis=1),
+    "us_25": pd.concat([1 + ff25_ann, 1 + rf_ann], axis=1),
+    "br": pd.concat([1 + br_ann, 1 + cdi_ann], axis=1),
+}
+cups = {k: hj_frontier(R, v_grid) for k, R in hj_sets.items()}
+cup_min = {k: (v_grid[f.argmin()], f.min()) for k, f in cups.items()}
+us_mkt_min, us_25_min, br_min = (num(cup_min[k][1]) for k in ["us_mkt", "us_25", "br"])
+br_v = num(cup_min["br"][0])
+n_25, t_us = hj_sets["us_25"].shape[1], hj_sets["us_25"].shape[0]
+cdi_mean = pct(cdi_ann.mean(), 0)
+
+
+# ---- Figures ----
+def cone_fig(show_normal):
+    """One state, one asset. M = {(-q theta, d theta)} against K, the positive quadrant."""
+    a = 1.0 if show_normal else 0.0
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.0))
+    L = 2.0
+    for ax, q, title in [(axes[0], 0.96, "Costs 0.96, pays 1: no arbitrage"),
+                         (axes[1], -0.30, "Costs −0.30, pays 1: arbitrage")]:
+        ax.add_patch(Polygon([(0, 0), (L, 0), (L, L), (0, L)], closed=True, facecolor=blue, alpha=0.14, lw=0))
+        ax.axhline(0, color=slate, lw=0.8)
+        ax.axvline(0, color=slate, lw=0.8)
+        th = np.array([-3.0, 3.0])
+        ax.plot(-q * th, th, color=slate, lw=2.6)
+        ax.text(1.55, 1.62, "$K$", color=blue, fontsize=20, fontweight="bold", ha="center")
+        ax.set_xlim(-L, L)
+        ax.set_ylim(-L, L)
+        ax.set_aspect("equal")
+        ax.grid(False)
+        ax.set_xticks([-2, -1, 0, 1, 2])
+        ax.set_yticks([-2, -1, 0, 1, 2])
+        ax.set_xlabel(r"Cash today, $-q\theta$")
+        ax.set_ylabel(r"Payoff tomorrow, $d\theta$")
+        ax.set_title(title, loc="left")
+    axes[0].text(-0.95, 1.45, "$M$", color=slate, fontsize=20, fontweight="bold", ha="center")
+    axes[0].annotate("", xy=(1.0, 0.96), xytext=(0, 0),
+                     arrowprops=dict(arrowstyle="-|>", color=orange, lw=2.6, alpha=a, mutation_scale=20))
+    axes[0].text(1.05, 0.62, r"$(\alpha, \beta)$", color=orange, fontsize=16, fontweight="bold", alpha=a)
+    axes[0].text(-1.85, -1.62, r"$\psi = \beta / \alpha = 0.96$", color=orange, fontsize=15, fontweight="bold", alpha=a)
+    axes[1].plot([0, 0.30 * 3], [0, 3], color=red, lw=4.0, solid_capstyle="butt")
+    axes[1].text(-0.95, 1.30, "$M$", color=slate, fontsize=20, fontweight="bold", ha="center")
+    axes[1].text(0.32, 0.42, "Free lunches", color=red, fontsize=13, fontweight="bold")
+    fig.tight_layout(w_pad=3)
+
+
+def triangle_fig(step):
+    """Three states. The bond alone leaves a triangle of state prices; the stock cuts a segment."""
+    a = 1.0 if step >= 1 else 0.0
+    fig, ax = plt.subplots(figsize=(6.2, 5.0))
+    ax.add_patch(Polygon([(0, 0), (0.96, 0), (0, 0.96)], closed=True, facecolor=grey, alpha=0.30, lw=0))
+    ax.plot([0.96, 0], [0, 0.96], color=grey, lw=1.6)
+    ax.text(0.26, 0.05, "Bond alone: any point in the triangle", color=slate, fontsize=12.5, ha="left", va="bottom")
+    x = np.array([0.16, 0.36])
+    ax.plot([0.10, 0.48], [3 * 0.10 - 0.48, 3 * 0.48 - 0.48], color=blue, lw=1.2, ls=(0, (4, 3)), alpha=a)
+    ax.plot(x, 3 * x - 0.48, color=blue, lw=4.0, alpha=a, solid_capstyle="round")
+    ax.plot(x, 3 * x - 0.48, "o", color="white", mec=blue, mew=2.0, ms=8, alpha=a, clip_on=False, zorder=5)
+    ax.plot([0.24], [0.24], "o", color=orange, ms=9, alpha=a, zorder=6)
+    ax.text(0.265, 0.215, "Last class", color=orange, fontsize=12.5, fontweight="bold", alpha=a, va="center")
+    ax.text(0.02, 0.44, "Bond and stock:\na segment", color=blue, fontsize=12.5, fontweight="bold", alpha=a, ha="left", va="center")
+    ax.text(0.60, 0.40, r"$\psi_1 + \psi_3 = 0.96$", color=slate, fontsize=13, ha="left", va="bottom")
+    ax.text(0.50, 0.90, r"$\psi_3 = 3\psi_1 - 0.48$", color=blue, fontsize=13, alpha=a, ha="left", va="center")
+    ax.set_xlim(0, 1.0)
+    ax.set_ylim(0, 1.0)
+    ax.set_xlabel(r"State price of the recession, $\psi_1$")
+    ax.set_ylabel(r"State price of the boom, $\psi_3$")
+    fig.tight_layout()
+
+
+def cup_fig(step):
+    """Hansen-Jagannathan frontiers. step 0: US market; 1: plus 25 portfolios; 2: plus Brazil."""
+    series = [("us_mkt", blue, 1.0, "US, market and bills", 2.28, -0.20),
+              ("us_25", slate, 1.0 if step >= 1 else 0.0, "US, 25 portfolios and bills", 2.06, -0.20),
+              ("br", orange, 1.0 if step >= 2 else 0.0, "Brazil, Ibovespa and CDI", 1.84, 0.14)]
+    fig, ax = plt.subplots(figsize=(11, 3.8))
+    for key, color, a, name, y_name, dy in series:
+        x0, y0 = cup_min[key]
+        ax.plot(v_grid, cups[key], color=color, lw=2.4, alpha=a)
+        ax.plot(x0, y0, "o", color=color, ms=7, alpha=a)
+        ax.text(0.806, y_name, name, color=color, fontweight="bold", fontsize=13, alpha=a)
+        ax.text(x0, y0 + dy, num(y0), color=color, fontweight="bold", fontsize=13, ha="center", va="center", alpha=a)
+    ax.set_xlim(0.80, 1.02)
+    ax.set_ylim(0, 2.5)
+    ax.set_xlabel(r"$E[m]$")
+    ax.set_ylabel(r"Lower bound on $\sigma(m)$")
+    fig.tight_layout()
+```
+
+## Intro
+
+- Last class: $P_t = \E_t[m_{t+1}\, x_{t+1}]$, with $m$ from marginal utility or state prices
+- We _assumed_ positive state prices and the Law of One Price
+- Do we really need utility functions and notions of equilibrium to have an SDF?
+
+. . .
+
+- The answer is a sharp **No**
+- The cornerstone assumption is **No Arbitrage**
+- It guarantees at least one strictly positive SDF that prices all assets correctly
+- Uniqueness will be more subtle
+
+## Our Agenda
+
+- **No Arbitrage implies state prices exist**, under very weak assumptions
+- **Uniqueness of SDFs depends on market completeness**
+- **Hansen-Jagannathan bound**: observable Sharpe ratios constrain SDF volatility
+- **Minimum-variance SDF** and its role in asset pricing
+
+# No Arbitrage and State Prices {visibility="uncounted"}
+
+## Setup
+
+- There are only two dates and $S$ states of nature, with probabilities $\pi_s > 0$
+- There are $N$ assets. Asset $i$ costs $q_i$ today and pays $d_{is}$ in state $s$
+- Collect the prices in $q \in \R^N$ and the payoffs in an $N \times S$ matrix $\mathbf{D}$
+- Last class: one asset, with price $P$ and payoff $x_s$. Now: a vector and a matrix
+
+. . .
+
+::: {.thm}
+::: {.thmhead}
+Definition (Portfolio)
+:::
+A _portfolio_ is a vector $\theta \in \R^N$ with the number of units held of each asset. It costs ${q^\top \theta \in \R}$ and pays $\mathbf{D}^\top \theta \in \R^S$.
+:::
+
+- Short sales are allowed: $\theta_i$ can be negative
+
+## Arbitrage
+
+::: {.thm}
+::: {.thmhead}
+Definition (Arbitrage)
+:::
+An _arbitrage_ is a portfolio $\theta$ such that one of the two conditions holds:
+
+1. $q^\top \theta < 0$ and $\mathbf{D}^\top \theta \geq 0$
+2. $q^\top \theta \leq 0$ and $\mathbf{D}^\top \theta > 0$
+
+If no such portfolio exists, the market satisfies _No Arbitrage_ (NA).
+:::
+
+- ${y \geq 0}$: every $y_s \geq 0$. $\ {y > 0}$: also $y \neq 0$. $\ {y \gg 0}$: every $y_s > 0$
+
+. . .
+
+- First kind: get paid today and never pay later
+- Second kind: pay nothing, ever, and get paid in at least one state
+- You cannot get money and never pay anything
+
+## The Law of One Price
+
+::: {.thm}
+::: {.thmhead}
+Definition (Law of One Price)
+:::
+The _Law of One Price_ holds if two portfolios with the same payoff have the same cost: $\mathbf{D}^\top \theta = \mathbf{D}^\top \theta' \implies q^\top \theta = q^\top \theta'$.
+:::
+
+- Last class we assumed it, to price any asset from the contingent claims
+
+. . .
+
+- No Arbitrage is stronger: NA $\implies$ Law of One Price
+- [Exercise: prove it. Tip: if $\mathbf{D}^\top \theta = 0$ and $q^\top \theta \neq 0$, look at $\theta$ and $-\theta$]{.alert}
+
+. . .
+
+- The converse fails: a lottery ticket with a negative price breaks no Law of One Price
+
+## State Prices
+
+::: {.thm}
+::: {.thmhead}
+Definition (State-Price Vector)
+:::
+A _state-price vector_ is a vector $\psi \in \R^S_{++}$ with $q = \mathbf{D} \psi$.
+:::
+
+- Asset by asset: $q_i = \sum_{s=1}^S \psi_s\, d_{is}$. This is last class's $P = \sum_s \psi_s\, x_s$
+- $\R^S_{++}$: every $\psi_s$ is strictly positive
+
+. . .
+
+- The Law of One Price alone gives some $\psi \in \R^S$ with $q = \mathbf{D} \psi$, of any sign
+- [Exercise: prove it, and its converse. Tip: ${q^\top \theta = 0}$ whenever ${\mathbf{D}^\top \theta = 0}$]{.alert}
+
+. . .
+
+- No Arbitrage will give us more: $\psi \gg 0$
+
+## Two States, Two Lines
+
+{{< include ../_libs/ojs-local.qmd >}}
+
+Bond: pays (100, 100), costs 96. Stock: pays (55, 105). Each is a line, ${q_i = d_{i1}\, \psi_1 + d_{i2}\, \psi_2}$
+
+```{ojs}
+//| echo: false
+viewof w1 = Inputs.form({
+  qS: Inputs.range([40, 112], {value: 88.8, step: 0.8, label: "Price of the stock"})
+}, {template: ({qS}) => {
+  qS.style.setProperty("--input-width", "380px")
+  qS.style.setProperty("--label-width", "200px")
+  qS.style.maxWidth = "none"
+  return html`<div style="display: flex; justify-content: center">${qS}</div>`
+}})
+```
+
+```{ojs}
+//| echo: false
+// Bond: pays (100, 100), costs 96. Stock: pays (55, 105), costs qS.
+// The two pricing equations give one state price per state, of any sign.
+w1Now = {
+  const qS = w1.qS
+  const psiR = (100.8 - qS) / 50, psiB = (qS - 52.8) / 50
+  const tooDear = psiR <= 1e-9, tooCheap = psiB <= 1e-9
+  return {
+    qS, psiR, psiB, na: !tooDear && !tooCheap,
+    trade: tooDear ? "Sell 1 stock, buy 1.05 bonds" : "Buy 1 stock, sell 0.55 bonds",
+    today: tooDear ? qS - 100.8 : 52.8 - qS,
+    tomorrow: tooDear ? "+50 in the recession, 0 in the boom" : "0 in the recession, +50 in the boom"
+  }
+}
+
+// Fixed decimals, with a true minus sign and no "−0.00"
+w1Fmt = (x, k) => (Math.abs(x) < 0.5 * 10 ** -k ? 0 : x).toFixed(k).replace("-", "−")
+
+w1Good = t => html`<b style="color: #2E7D32">${t}</b>`
+w1Bad = t => html`<b style="color: #C62828">${t}</b>`
+w1Psi = x => x > 1e-9 ? w1Fmt(x, 2) : w1Bad(w1Fmt(x, 2))
+
+w1Stock = [-0.4, 1.4].map(p => ({x: p, y: (w1Now.qS - 55 * p) / 105}))
+
+html`<div style="display: flex; justify-content: center; column-gap: 28px; align-items: center">
+<div>${Plot.plot({
+  width: 470, height: 390, marginLeft: 70, marginBottom: 50, marginRight: 10, marginTop: 10,
+  style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
+  x: {label: "State price of the recession", labelAnchor: "center", labelArrow: "none", domain: [-0.4, 1.4], ticks: [-0.4, 0, 0.4, 0.8, 1.2], tickFormat: v => w1Fmt(v, 1)},
+  y: {label: "State price of the boom", labelAnchor: "center", labelArrow: "none", domain: [-0.4, 1.4], ticks: [-0.4, 0, 0.4, 0.8, 1.2], tickFormat: v => w1Fmt(v, 1)},
+  clip: true,
+  marks: [
+    Plot.rect([0], {x1: 0, x2: 1.4, y1: 0, y2: 1.4, fill: "#0072BC", fillOpacity: 0.10}),
+    Plot.ruleX([0], {stroke: "#2D3E50", strokeWidth: 1}),
+    Plot.ruleY([0], {stroke: "#2D3E50", strokeWidth: 1}),
+    Plot.line([[-0.4, 1.36], [1.36, -0.4]], {stroke: "#2D3E50", strokeWidth: 3}),
+    Plot.line(w1Stock, {x: "x", y: "y", stroke: "#0072BC", strokeWidth: 3}),
+    Plot.text(["Bond"], {x: 0.05, y: 1.14, textAnchor: "start", text: d => d, fill: "#2D3E50", fontWeight: "bold"}),
+    Plot.text([w1Stock[0]], {x: "x", y: "y", dx: 8, dy: 50, textAnchor: "start", text: () => "Stock", fill: "#0072BC", fontWeight: "bold"}),
+    Plot.frame({stroke: "black"}),
+    Plot.dot([w1Now], {x: "psiR", y: "psiB", r: 10, fill: w1Now.na ? "#EB811B" : "#C62828", stroke: "white", strokeWidth: 2})
+  ]
+})}</div>
+<div style="width: 520px; min-height: 230px; font-size: 22px; line-height: 1.7; text-align: left">
+  <div>Law of One Price: ${w1Good("holds")}</div>
+  <div>No Arbitrage: ${w1Now.na ? w1Good("holds") : w1Bad("fails")}</div>
+  <div>State prices: recession ${w1Psi(w1Now.psiR)}, boom ${w1Psi(w1Now.psiB)}</div>
+  ${w1Now.na ? "" : html`<div>${w1Now.trade}</div>
+  <div>Today: ${w1Now.today > 0.05 ? "+" : ""}${w1Fmt(w1Now.today, 1)}</div>
+  <div>Tomorrow: ${w1Now.tomorrow}</div>`}
+</div>
+</div>`
+```
+
+- The lines always cross. No Arbitrage: they cross strictly inside the positive quadrant
+
+## No Arbitrage Is Equivalent to State Prices
+
+::: {.thm}
+::: {.thmhead}
+Theorem
+:::
+The market satisfies No Arbitrage if, and only if, there exists a state-price vector.
+:::
+
+. . .
+
+- No utility function and no equilibrium. Not even probabilities: $\pi$ appears nowhere
+- Also holds with many periods or continuous time [@Ross1978; @HarrisonKreps1979]
+- With infinitely many states, No Arbitrage must be strengthened a bit
+
+. . .
+
+- General tools: Hahn-Banach, separating hyperplanes, Riesz representation
+- In Hilbert-space language, with conditioning information: @Hansen1987
+- Here: we will need a Separating Hyperplane Theorem for cones
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# Main Proof {visibility="uncounted"}
+
+## A Useful Theorem
+
+::: {.thm}
+::: {.thmhead}
+Definition (Cone)
+:::
+A set $C \subseteq \R^k$ is a _cone_ if, for any $x \in C$ and any $\lambda \geq 0$, we have that $\lambda x \in C$.
+:::
+
+- Is every cone convex?
+- Is every cone open? Is every cone closed?
+
+. . .
+
+::: {.thm}
+::: {.thmhead}
+Theorem (Separating Hyperplane Theorem for Cones)
+:::
+Suppose $M$ and $K$ are closed convex cones in $\R^k$ with $M \cap K = \{0\}$. If $K$ does not contain a linear subspace other than $\{0\}$, then there is a nonzero linear functional $F$ such that $F(x) < F(y)$ for each $x \in M$ and each nonzero $y \in K$.
+:::
+
+## The Proof in One Picture
+
+One state, and one asset that costs $q$ and pays 1
+
+:::: {.r-stack}
+```{python}
+#| fig-align: center
+#| fig-alt: "Two panels in the plane of cash today against payoff tomorrow. K is the shaded positive quadrant. Left: the asset costs 0.96, and the line M of achievable positions goes through the origin without entering K. Right: the asset costs minus 0.30, and M runs through the interior of K."
+cone_fig(False)
+```
+
+::: {.fragment fragment-index=1}
+```{python}
+#| fig-align: center
+#| fig-alt: "Same two panels. In the left panel an arrow from the origin, normal to M, points into K. It is labelled alpha, beta, and the state price is beta over alpha, equal to 0.96."
+cone_fig(True)
+```
+:::
+::::
+
+- $M$: what trading can achieve. $K$: what an arbitrage would deliver
+
+::: {.fragment fragment-index=1}
+- No Arbitrage: $M$ and $K$ only meet at the origin. The normal $(\alpha, \beta)$ gives the state price
+:::
+
+## Proof of the Main Theorem
+
+To prove: No Arbitrage holds if, and only if, there exists a state-price vector
+
+. . .
+
+Define the following sets:
+
+- $M = \{(-q^\top \theta,\ \mathbf{D}^\top \theta) : \theta \in \R^N\}$, a linear subspace of $\R \times \R^S$
+- $K = \R_+ \times \R^S_+$
+
+. . .
+
+- Notice that $K$ and $M$ are closed convex cones
+- Moreover, notice that $K$ does not contain any linear subspace other than $\{0\}$
+
+. . .
+
+- No Arbitrage is **equivalent** to $M \cap K = \{0\}$. Why?
+
+## Proof: The Easy Direction
+
+Let's start easy. Assume there exists a state-price vector $\psi$
+
+- Then, the cost of any portfolio $\theta$ is given by $q^\top \theta = \psi^\top \mathbf{D}^\top \theta$
+
+. . .
+
+- If $\mathbf{D}^\top \theta \geq 0$, then $q^\top \theta \geq 0$: non-negative payoffs cannot have a negative cost
+- So there is no arbitrage of the first kind
+
+. . .
+
+- If $\mathbf{D}^\top \theta > 0$, then $q^\top \theta > 0$, because $\psi \gg 0$
+- So there is no arbitrage of the second kind. Thus, No Arbitrage
+
+. . .
+
+- Where exactly did we need $\psi_s > 0$ in _every_ state?
+
+## Proof: The Hard Direction
+
+Now, assume No Arbitrage holds. Then $M \cap K = \{0\}$
+
+- By the theorem, some linear $F \neq 0$ has $F(x) < F(y)$ for all $x \in M$ and nonzero $y \in K$
+
+. . .
+
+- Claim: $F(x) = 0$ for all $x \in M$
+- Suppose $F(x) \neq 0$ for some $x \in M$. $M$ is a subspace, so $\lambda x \in M$ for every $\lambda \in \R$
+- Then $F(\lambda x) = \lambda F(x)$ is unbounded and cannot stay below $F(y)$. Contradiction
+
+. . .
+
+- Since $0 \in M$, we also get $F(y) > F(0) = 0$ for each nonzero $y \in K$
+
+## Proof: Finding the State Prices
+
+Since we are working in $\R^{S+1}$, for any $(z_0, z) \in \R \times \R^S$ we can write:
+
+$$
+F(z_0, z) = \alpha \cdot z_0 + \beta^\top z, \qquad \text{for some } \alpha \in \R,\ \beta \in \R^S
+$$
+
+. . .
+
+- $F = 0$ on $M$: $\ {-\alpha}\, q^\top \theta + \beta^\top \mathbf{D}^\top \theta = 0$ for all $\theta$. So $\alpha\, q = \mathbf{D} \beta$
+
+. . .
+
+- $F > 0$ on the nonzero points of $K$. Since $(1, 0, \ldots, 0) \in K$, $\alpha > 0$
+- Same with $z_0 = 0$ and $z = e_s$, the $s$-th unit vector: $\beta_s > 0$ in every state
+
+. . .
+
+- Define $\psi \equiv \frac{\beta}{\alpha} \in \R^S_{++}$. Then $q = \mathbf{D} \psi$. We are done!
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# Complete and Incomplete Markets {visibility="uncounted"}
+
+## The Theorem in Last Class's Language
+
+- SDF: $m_s = \frac{\psi_s}{\pi_s}$. Since $\pi_s > 0$, state prices are strictly positive exactly when $m$ is
+- Risk-neutral probabilities: $\pi^*_s = \frac{\psi_s}{\sum_{j=1}^S \psi_j}$. For asset $i$, with payoff $d_i$:
+
+$$
+q_i = \Big(\sum_{j=1}^S \psi_j\Big)\, \E^*[d_i] = \frac{\E^*[d_i]}{R_f} \quad \text{if a risk-free asset is traded}
+$$
+
+. . .
+
+::: {.thm .takeaway}
+::: {.thmhead}
+The Fundamental Theorem of Asset Pricing
+:::
+No Arbitrage $\iff$ strictly positive state prices $\iff$ a strictly positive SDF $\iff$ a risk-neutral measure that gives positive probability to every state.
+:::
+
+## Uniqueness of State-Price Vectors
+
+- No Arbitrage gives us a state-price vector. What if there are several?
+
+::: {.thm}
+::: {.thmhead}
+Definition (Complete Markets)
+:::
+Markets are _complete_ if every payoff can be replicated: $\{\mathbf{D}^\top \theta : \theta \in \R^N\} = \R^S$. Equivalently, $\operatorname{rank}(\mathbf{D}) = S$.
+:::
+
+- This requires at least $S$ assets with linearly independent payoffs
+
+. . .
+
+- Two state-price vectors satisfy $\mathbf{D}(\psi - \psi') = 0$. If $\operatorname{rank}(\mathbf{D}) = S$, then $\psi = \psi'$:
+
+$$
+\psi = \left(\mathbf{D}^\top \mathbf{D}\right)^{-1} \mathbf{D}^\top q, \qquad \text{or just } \psi = \mathbf{D}^{-1} q \text{ when } N = S
+$$
+
+. . .
+
+- [Exercise: show that incomplete markets have many $\psi \gg 0$. Tip: perturb one]{.alert}
+
+## Three States, Two Assets
+
+Last class's boom is now two states: normal times and a boom
+
+|                        | Recession | Normal   | Boom     | Price |
+|:-----------------------|:---------:|:--------:|:--------:|:-----:|
+| Probability $\pi_s$    | 0.10      | 0.60     | 0.30     |       |
+| State price            | $\psi_1$  | $\psi_2$ | $\psi_3$ |       |
+| Bond payoff            | 100       | 100      | 100      | 96.0  |
+| Stock payoff           | 55        | 100      | 115      | 88.8  |
+
+- The bond: ${100\, \psi_1 + 100\, \psi_2 + 100\, \psi_3 = 96}$, so ${\psi_2 = 0.96 - \psi_1 - \psi_3}$
+- Since $\psi_2 > 0$, we need ${\psi_1 + \psi_3 < 0.96}$
+
+. . .
+
+- The stock: ${55\, \psi_1 + 100\, \psi_2 + 115\, \psi_3 = 88.8}$
+- Plug in $\psi_2$ from the bond: ${96 - 45\, \psi_1 + 15\, \psi_3 = 88.8}$, so ${\psi_3 = 3\, \psi_1 - 0.48}$
+
+. . .
+
+- $\psi_3 > 0$ needs $\psi_1 > 0.16$. And ${\psi_2 = 1.44 - 4\, \psi_1 > 0}$ needs $\psi_1 < 0.36$
+
+## A Segment of State Prices
+
+:::::: {.columns}
+
+::::: {.column width="46%"}
+- Bond: a triangle, ${\psi_1 + \psi_3 < 0.96}$
+
+::: {.fragment fragment-index=1}
+- Stock: a line, ${\psi_3 = 3\, \psi_1 - 0.48}$
+- Any point on the segment works
+:::
+
+::: {.fragment fragment-index=2}
+- Crash insurance: 100 in the recession
+- Its price, $100\, \psi_1$: from 16 to 36
+:::
+:::::
+
+::::: {.column width="54%"}
+:::: {.r-stack}
+```{python}
+#| fig-align: center
+#| fig-alt: "State price of the recession against state price of the boom. The bond alone allows any point in a shaded triangle with corners at the origin, 0.96 on one axis and 0.96 on the other."
+triangle_fig(0)
+```
+
+::: {.fragment fragment-index=1}
+```{python}
+#| fig-align: center
+#| fig-alt: "Same triangle. The stock adds a line that crosses it from 0.16 on the recession axis to the point 0.36, 0.60 on the opposite edge. That segment is highlighted, and a dot on it at 0.24, 0.24 marks last class's state prices."
+triangle_fig(1)
+```
+:::
+::::
+:::::
+
+::::::
+
+## Comments on Incomplete Markets
+
+- We need at least $S$ linearly independent assets to span the state space
+- With incomplete markets, there are many SDFs that price assets correctly
+- They _will_ disagree about the payoffs we do not trade
+- That makes sense: how would we price by no-arbitrage something we cannot _replicate_?
+
+. . .
+
+- No Arbitrage is very weak: there is no utility function, no equilibrium notion...
+- Good and bad: generality vs lack of discipline
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# The Hansen-Jagannathan Bound {visibility="uncounted"}
+
+## What Do Returns Say About the SDF? {.tightmath}
+
+- The SDF is not observable, and the incomplete market case is the realistic scenario
+- Are there any restrictions on the SDF we can learn from observed asset returns?
+- From now on: gross returns $R$ and a traded risk-free asset. We observe ${R_f = \frac{1}{\E[m]}}$
+
+. . .
+
+- Recall that, for any return $R$, we can write:
+
+$$
+\E[m(R - R_f)] = 0 \implies \E[R - R_f] = -\frac{\Cov(m, R)}{\E[m]}
+$$
+
+. . .
+
+- Let $\rho(m, R - R_f)$ be the correlation between $m$ and $R - R_f$. Then:
+
+$$
+\E[R - R_f] = -\rho(m, R - R_f) \cdot \sigma(m) \cdot \sigma(R - R_f) \cdot \frac{1}{\E[m]}
+$$
+
+## The Hansen-Jagannathan Bound
+
+- Rearranging, we get:
+
+$$
+\frac{\E[R - R_f]}{\sigma(R - R_f)} = -\rho(m, R - R_f) \cdot \sigma(m) \cdot \frac{1}{\E[m]}
+$$
+
+. . .
+
+- Using that $|\rho(\cdot, \cdot)| \leq 1$, we get the **Hansen-Jagannathan** bound:
+
+$$
+\underbrace{\left| \frac{\E[R - R_f]}{\sigma(R - R_f)} \right|}_{\text{absolute Sharpe ratio}} \leq \frac{\sigma(m)}{\E[m]} \qquad \text{for every return } R \text{ and every SDF } m
+$$
+
+- Stare at it again and reflect how powerful this is
+- First derived in @Hansen1991
+
+## Maximal Sharpe Ratio Portfolio
+
+- Take the $\sup$ over traded returns $R$ and the $\inf$ over SDFs $m$ that price them:
+
+$$
+\sup_{R} \left| \frac{\E[R - R_f]}{\sigma(R - R_f)} \right| \leq \inf_{m} \left[\frac{\sigma(m)}{\E[m]}\right]
+$$
+
+. . .
+
+- The maximum Sharpe ratio attained by a portfolio is bounded by the volatility of the SDF
+- This is very general: we only used the pricing equation!
+- To mimic the high Sharpe ratios in the data, the SDF must be very volatile
+
+. . .
+
+- Equality needs $\rho(m, R - R_f) = \pm 1$, that is, $R - R_f = a + b \cdot m$
+- What's the intuition?
+
+## The Bound in Last Class's Example
+
+Two states, with $m = (2.4,\ 0.8)$ and $\pi = (0.10,\ 0.90)$: $\ \frac{\sigma(m)}{\E[m]} = \frac{0.48}{0.96} = 0.50$
+
+|           | $\E[R] - R_f$ | $\sigma(R)$ | Sharpe ratio |
+|:----------|:-------------:|:-----------:|:------------:|
+| Stock     | 8.4%   | 16.9% | 0.50  |
+| Insurance | −13.6% | 27.2% | −0.50 |
+
+- Both assets hit the bound. A coincidence?
+
+. . .
+
+- With two states, every payoff is affine in $m$. So $|\rho| = 1$ for every risky asset
+- [Exercise: prove it]{.alert}
+- A third state breaks this
+
+## The Bound in the Data
+
+```{python}
+#| output: asis
+def premium_row(name, x):
+    return {"Annual excess returns": name, "Mean": pct(x.mean()), "Volatility": pct(x.std()),
+            "Sharpe ratio": num(x.mean() / x.std())}
+
+
+prem = pd.DataFrame([
+    premium_row(f"US, {us_y0}–{us_y1}", us_xs),
+    premium_row(f"Brazil, 1995–{br_y1}", br_xs),
+])
+print(prem.to_markdown(index=False, disable_numparse=True, colalign=["left"] + ["right"] * 3))
+```
+
+- US: every valid SDF has $\sigma(m) / \E[m]$ of at least `{python} us_sr`
+- $m$ is marginal utility growth, but consumption has a volatility of only `{python} vol_c`
+- How can marginal utility move that much?
+
+. . .
+
+- Brazil: the bound is only `{python} br_sr`, but its 95% interval goes from `{python} br_lo` to `{python} br_hi`
+- Conclusion: `{python} br_T` years of returns say almost nothing about Brazil's SDF
+- A low bound does not mean a smooth SDF
+
+::: {.btnbar}
+[Last class's figure](../lecture01/lecture01.html#/consumption-is-smooth-stocks-are-not){.gotobtn target="_blank"}
+:::
+
+Source: Ken French; B3 and BCB; FRED
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# The Minimum-Variance SDF {visibility="uncounted"}
+
+## What's the Least Volatile SDF?
+
+- Consider $N$ risky assets with returns $R = (R_1, \ldots, R_N)^\top$ and a risk-free rate $R_f$
+- Consider finding the SDF with the smallest variance that prices these assets correctly
+- This is _the_ SDF that _attains_ the HJ bound
+
+. . .
+
+- Let $\mathcal{R}$ be the linear span of $(1, R_1, \ldots, R_N)$. For any SDF $m$:
+
+$$
+m = \text{Proj}(m \mid \mathcal{R}) + e, \qquad \text{where } e \text{ is orthogonal to } \mathcal{R}
+$$
+
+. . .
+
+- $\text{Proj}(m \mid \mathcal{R})$ prices every asset just as $m$ does, so it is an SDF too
+- $\sigma^2(m) = \sigma^2(\text{Proj}(m \mid \mathcal{R})) + \sigma^2(e) \geq \sigma^2(\text{Proj}(m \mid \mathcal{R}))$
+
+. . .
+
+- Crucial question: can we find an SDF in $\mathcal{R}$?
+
+## An SDF in the Span of Returns
+
+- Any element of $\mathcal{R}$ can be written as:
+
+$$
+m(a, b) \equiv a + b^\top \left(R - R_f \mathbf{1} - \mu\right), \qquad \mu \equiv \E[R - R_f \mathbf{1}]
+$$
+
+. . .
+
+- Any candidate needs $\E[m(a, b)] = \frac{1}{R_f}$ and $\E[m(a, b)\, R_i] = 1$ for every $i$
+- Great news! This is a system of $N + 1$ equations with $N + 1$ unknowns $(a, b)$!
+
+. . .
+
+- [Exercise: show that the solution is given by $a^* = \frac{1}{R_f}$ and $b^* = -\frac{1}{R_f}\, \Sigma^{-1} \mu$]{.alert}
+- $\Sigma$ is the covariance matrix of excess returns, assumed invertible
+
+## The Hansen-Jagannathan SDF
+
+- The smallest-variance SDF that prices the $N$ risky assets and the risk-free rate:
+
+$$
+m^* = \frac{1}{R_f} - \frac{1}{R_f} \cdot \mu^\top \Sigma^{-1} \left(R - R_f \mathbf{1} - \mu\right)
+$$
+
+. . .
+
+- Very important lesson: only $\text{Proj}(m \mid \mathcal{R})$ matters for pricing these assets
+- Every SDF has the same projection: $m = m^* + e$, with $e$ orthogonal to $\mathcal{R}$
+- SDFs only differ in a part that no traded payoff can detect
+
+. . .
+
+- [Exercise: show that $\frac{\sigma(m^*)}{\E[m^*]} = \sqrt{\mu^\top \Sigma^{-1} \mu}$, the highest Sharpe ratio available]{.alert}
+
+## The Best Portfolio in Disguise {.tightmath}
+
+- Hold $\Sigma^{-1} \mu$ units of the risky assets, financed at $R_f$. Excess return: ${\mu^\top \Sigma^{-1} (R - R_f \mathbf{1})}$
+- Its Sharpe ratio is $\sqrt{\mu^\top \Sigma^{-1} \mu}$: the maximum
+
+. . .
+
+- Now rewrite the minimum-variance SDF:
+
+$$
+m^* = \frac{1}{R_f} \left(1 + \mu^\top \Sigma^{-1} \mu - \mu^\top \Sigma^{-1} (R - R_f \mathbf{1})\right)
+$$
+
+- $m^*$ is affine in the return on the maximum-Sharpe portfolio, with $\rho = -1$
+
+. . .
+
+::: {.thm .takeaway}
+::: {.thmhead}
+One problem, two faces
+:::
+The least volatile SDF and the highest Sharpe ratio are the same problem.
+:::
+
+- What if that portfolio were the market portfolio?
+
+## Why Does the Minimum-Variance SDF Matter?
+
+- It is what all SDFs agree on: $m = m^* + e$, and no traded price depends on $e$
+- We can build it from returns alone: no preferences, no consumption data
+
+. . .
+
+- It is a yardstick: a model with $\sigma(m) < \sigma(m^*)$ must misprice some traded asset
+- It turns pricing $N$ assets into finding _one_ portfolio: the highest-Sharpe one
+
+. . .
+
+::: {.thm .takeaway}
+::: {.thmhead}
+What a model has to explain
+:::
+Any model that prices these assets projects onto $m^*$. It must explain why $m^*$ moves.
+:::
+
+## Many SDFs, One Bound
+
+Three states again. Each admissible price of crash insurance picks one SDF
+
+```{ojs}
+//| echo: false
+viewof w2 = Inputs.form({
+  cI: Inputs.range([16.4, 35.6], {value: 24, step: 0.4, label: "Price of crash insurance"})
+}, {template: ({cI}) => {
+  cI.style.setProperty("--input-width", "380px")
+  cI.style.setProperty("--label-width", "260px")
+  cI.style.maxWidth = "none"
+  return html`<div style="display: flex; justify-content: center">${cI}</div>`
+}})
+```
+
+```{ojs}
+//| echo: false
+// Three states, probabilities (0.10, 0.60, 0.30). The price c of crash insurance indexes
+// every SDF that prices the bond at 96 and the stock at 88.8.
+w2Ratio = c => Math.sqrt(0.192 + (200 / 3) * (0.216 - c / 100) ** 2) / 0.96
+w2Sharpe = 7.5 / Math.sqrt(270)
+
+w2Now = ({c: w2.cI, ratio: w2Ratio(w2.cI)})
+
+w2Bars = [
+  {state: "Recession", x: 1, m: 0.1 * w2.cI, star: 2.16},
+  {state: "Normal", x: 2, m: 2.4 - w2.cI / 15, star: 0.96},
+  {state: "Boom", x: 3, m: 0.1 * w2.cI - 1.6, star: 0.56}
+]
+
+w2Curve = d3.range(0, 101).map(i => ({c: 16 + i / 5, ratio: w2Ratio(16 + i / 5)}))
+
+w2Anchors = [
+  {name: "m*", c: 21.6, dx: 0, dy: -20, anchor: "middle"},
+  {name: "Last class", c: 24, dx: 0, dy: -36, anchor: "middle"}
+].map(d => ({...d, ratio: w2Ratio(d.c)}))
+
+html`<div style="text-align: center; font-size: 21px; margin: 4px 0 8px 0">
+  σ(m) / E[m] = <span style="color: #EB811B; font-weight: bold">${w2Now.ratio.toFixed(2)}</span>
+  &nbsp;·&nbsp; Stock's Sharpe ratio: 0.46
+  &nbsp;·&nbsp; Bond 96.0 and stock 88.8, for every one of these SDFs
+</div>
+<div style="display: flex; justify-content: center; column-gap: 20px">
+${Plot.plot({
+  width: 420, height: 380, marginLeft: 60, marginBottom: 50, marginRight: 10,
+  style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
+  x: {label: null, domain: [0.45, 3.55], ticks: [1, 2, 3], tickSize: 0, tickFormat: v => w2Bars[v - 1].state},
+  y: {label: "SDF m", labelAnchor: "center", labelArrow: "none", domain: [0, 4.1], ticks: [0, 1, 2, 3, 4], tickFormat: "d"},
+  marks: [
+    Plot.frame({stroke: "black"}),
+    Plot.rectY(w2Bars, {x1: d => d.x - 0.36, x2: d => d.x + 0.36, y: "m", fill: "#2D3E50"}),
+    Plot.link(w2Bars, {x1: d => d.x - 0.44, x2: d => d.x + 0.44, y1: "star", y2: "star", stroke: "#EB811B", strokeWidth: 4}),
+    Plot.text(w2Bars, {x: "x", y: d => Math.max(d.m, d.m > d.star - 0.35 ? d.star : 0), dy: -14, text: d => d.m.toFixed(2), fill: "#2D3E50", fontWeight: "bold"}),
+    Plot.text([w2Bars[0]], {x: 1.48, y: "star", textAnchor: "start", text: () => "m*", fill: "#EB811B", fontWeight: "bold"})
+  ]
+})}
+${Plot.plot({
+  width: 700, height: 380, marginLeft: 70, marginBottom: 50, marginRight: 15,
+  style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
+  x: {label: "Price of crash insurance", labelAnchor: "center", labelArrow: "none", domain: [16, 36], ticks: d3.range(16, 37, 4)},
+  y: {label: "σ(m) / E[m]", labelAnchor: "center", labelArrow: "none", domain: [0, 1.4], ticks: 7, tickFormat: ".1f"},
+  grid: true,
+  clip: true,
+  marks: [
+    Plot.frame({stroke: "black"}),
+    Plot.ruleY([w2Sharpe], {stroke: "#2D3E50", strokeDasharray: "6,4", strokeWidth: 2}),
+    Plot.text([w2Sharpe], {x: 35.7, y: d => d, dy: 18, textAnchor: "end", text: () => "Stock's Sharpe ratio", fill: "#2D3E50"}),
+    Plot.line(w2Curve, {x: "c", y: "ratio", stroke: "#0072BC", strokeWidth: 3}),
+    Plot.dot(w2Anchors, {x: "c", y: "ratio", r: 6, fill: "#2D3E50"}),
+    w2Anchors.map(a => Plot.text([a], {x: "c", y: "ratio", text: "name", dx: a.dx, dy: a.dy, textAnchor: a.anchor, fill: "#2D3E50", fontWeight: "bold"})),
+    Plot.dot([w2Now], {x: "c", y: "ratio", r: 10, fill: "#EB811B", stroke: "white", strokeWidth: 2, clip: false})
+  ]
+})}
+</div>`
+```
+
+- All of them price the bond and the stock. Only $m^*$ sits on the bound and in $\mathcal{R}$
+
+## Without a Risk-Free Asset
+
+- With no risk-free asset, returns do not pin down $\E[m]$
+- Fix a candidate $\E[m] = v$ and repeat the projection argument:
+
+$$
+\sigma^2(m) \geq \left(\mathbf{1} - v\, \E[R]\right)^\top \Sigma^{-1} \left(\mathbf{1} - v\, \E[R]\right)
+$$
+
+. . .
+
+- Here $R$ stacks all the returns, and $\Sigma$ is their covariance matrix
+- One bound for each $v$: the Hansen-Jagannathan _frontier_ [@Hansen1991]
+- In the data, T-bills are one more asset: their return moves over time
+
+. . .
+
+- [Exercise: derive it. Tip: project $m$ on a constant and $R$, and use $\E[m R] = \mathbf{1}$]{.alert}
+
+## The Hansen-Jagannathan Frontier in the Data
+
+:::: {.r-stack}
+```{python}
+#| fig-align: center
+#| fig-alt: "Lower bound on the volatility of the SDF against its mean, from annual nominal returns. With the US market and Treasury bills, the frontier is a narrow cup with its minimum near 0.43, where the mean of the SDF is about 0.97."
+cup_fig(0)
+```
+
+::: {.fragment fragment-index=1}
+```{python}
+#| fig-align: center
+#| fig-alt: "Same chart with a second frontier, from 25 size and book-to-market portfolios and bills. It lies above the first, with a minimum near 1.00."
+cup_fig(1)
+```
+:::
+
+::: {.fragment fragment-index=2}
+```{python}
+#| fig-align: center
+#| fig-alt: "Same chart with a third frontier, from the Ibovespa and the CDI in Brazil. Its minimum is near 0.06 and sits far to the left, where the mean of the SDF is about 0.87."
+cup_fig(2)
+```
+:::
+::::
+
+::: {.fragment fragment-index=1}
+- With 25 size and value portfolios, the bound rises from `{python} us_mkt_min` to `{python} us_25_min`
+- But that is `{python} n_25` assets and `{python} t_us` years: the bound is biased up. Why?
+:::
+
+::: {.fragment fragment-index=2}
+- Brazil: almost no restriction, with $\E[m]$ near `{python} br_v`. The CDI averaged `{python} cdi_mean`
+:::
+
+Source: Ken French, `{python} us_y0`–`{python} us_y1`; B3 and BCB, 1995–`{python} br_y1`
+
+## What Do We Learn from the Frontier?
+
+- A model is one point, $(\E[m],\ \sigma(m))$. It must land on or above the curve
+- It must match interest rates, through $\E[m]$, _and_ risk premia, through $\sigma(m)$
+
+. . .
+
+- US: low rates and large premia need $\E[m]$ near 1 _and_ a volatile $m$
+- An SDF as smooth as consumption (`{python} vol_c`) is nowhere near the curve
+
+. . .
+
+- More assets, higher bound: some portfolios beat the market's Sharpe ratio
+
+. . .
+
+- Brazil: high interest rates push the curve left, a small premium keeps it low
+
+## Comments on the Minimum-Variance SDF
+
+- This SDF prices all included assets _perfectly_
+- But it made no promises on pricing _other_ assets
+- It needs $\mu$ and $\Sigma^{-1}$, which are hard to estimate with many assets
+
+. . .
+
+- Does it need to be positive? No: $m^* < 0$ when the best portfolio does very well
+- Is that an arbitrage? No. NA promises _one_ positive SDF, not that all are positive
+- Requiring $m > 0$ can only tighten the bound [@Hansen1991]
+
+. . .
+
+- Please read @Hansen1991!
+
+## Takeaways
+
+- The Law of One Price gives an SDF. No Arbitrage gives a strictly positive one
+- No Arbitrage $\iff$ strictly positive state prices $\iff$ a risk-neutral measure
+- State prices are unique $\iff$ markets are complete
+- Hansen-Jagannathan bound: $\left| \frac{\E[R - R_f]}{\sigma(R - R_f)} \right| \leq \frac{\sigma(m)}{\E[m]}$
+- High Sharpe ratios need a volatile SDF: above 40% a year in US data
+- The least volatile SDF, $m^*$, is in the span of returns. Every SDF projects onto it
+- $m^*$ is affine in the return on the maximum-Sharpe portfolio
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+## References {.scrollable visibility="uncounted"}
+
+**Readings:** (C), chapters 1, 4 and 5; (D), chapter 1
+
+::: {#refs}
+:::
