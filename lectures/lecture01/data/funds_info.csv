@@ -1,86 +1,1527 @@
-ticker,name,category,passive
-ACRNX,Columbia Acorn Inst,Mid-Cap Growth,False
-AGTHX,American Funds Growth Fd of Amer A,,False
-AIVSX,American Funds Invmt Co of Amer A,Large Blend,False
-AMAGX,Amana Growth Investor,,False
-AMCPX,American Funds AMCAP A,,False
-AMRMX,American Funds American Mutual A,Large Value,False
-ANCFX,American Funds Fundamental Invs A,Large Blend,False
-ARTMX,Artisan Mid Cap Investor,Mid-Cap Growth,False
-ARTSX,Artisan Small Cap Investor,Small Growth,False
-AUXFX,Auxier Focus Inv,Large Value,False
-AWSHX,American Funds Washington Mutual A,Large Value,False
-BARAX,Baron Asset Retail,Mid-Cap Growth,False
-BGRFX,Baron Generational Growth Retail,Mid-Cap Growth,False
-CHCGX,Chesapeake Growth,,False
-DODGX,Dodge & Cox Stock I,Large Value,False
-FBGRX,Fidelity Blue Chip Growth,,False
-FCNTX,Fidelity Contrafund,,False
-FCPVX,Fidelity Small Cap Value Fund,Small Value,False
-FDCAX,Fidelity Capital Appreciation,,False
-FDGRX,Fidelity Growth Company Fund,,False
-FDSSX,Fidelity Stock Selec,Large Blend,False
-FDSVX,Fidelity Growth Discovery,,False
-FDVLX,Fidelity Value,Mid-Cap Value,False
-FEQIX,Fidelity Equity-Income,Large Value,False
-FFIDX,Fidelity,,False
-FGRIX,Fidelity Growth & Income,Large Blend,False
-FLCSX,Fidelity Large Cap Stock,Large Blend,False
-FMAGX,Fidelity Magellan,,False
-FMCSX,Fidelity Mid-Cap Stock,Mid-Cap Blend,False
-FMILX,Fidelity New Millennium,Large Blend,False
-FOCPX,Fidelity OTC,,False
-FSLSX,Fidelity Value Strategies,Mid-Cap Value,False
-FSMVX,Fidelity Mid Cap Value,Mid-Cap Value,False
-FTQGX,Fidelity Focused Stock,,False
-GABAX,Gabelli Asset AAA,Large Blend,False
-HACAX,Harbor Capital Appreciation Instl,,False
-HRTVX,Heartland Value Investor,Small Value,False
-JAENX,Janus Henderson Enterprise T,Mid-Cap Growth,False
-JENSX,Jensen Quality Growth J,Large Blend,False
-LLPFX,Longleaf Partners,Mid-Cap Value,False
-MIGFX,MFS Massachusetts Inv Gr Stk A,,False
-MITTX,MFS Massachusetts Investors Tr A,Large Blend,False
-MPGFX,Mairs & Power Fund,Large Blend,False
-NBGNX,Neuberger Genesis Inv,Small Growth,False
-NICSX,Nicholas,,False
-NYVTX,Davis NY Venture A,Large Value,False
-OAKLX,Oakmark Select Investor,Large Value,False
-OAKMX,Oakmark Investor,Large Value,False
-OTCFX,T. Rowe Price Small-Cap Stock,Small Growth,False
-PARNX,Parnassus Mid Cap Growth Investor,Mid-Cap Growth,False
-POAGX,PRIMECAP Odyssey Aggressive Growth,Mid-Cap Growth,False
-POGRX,PRIMECAP Odyssey Growth,Large Blend,False
-POSKX,PRIMECAP Odyssey Stock,Large Blend,False
-PRBLX,Parnassus Core Equity Investor,Large Blend,False
-PRCOX,T. Rowe Price U.S. Equity Research,Large Blend,False
-PRDGX,T. Rowe Price Dividend Growth,Large Blend,False
-PRFDX,T. Rowe Price Equity Income,Large Value,False
-PRGFX,T. Rowe Price Growth Stock,,False
-PRNHX,T. Rowe Price New Horizons,Mid-Cap Growth,False
-PRSVX,T. Rowe Price Small-Cap Value,Small Blend,False
-PRWAX,T. Rowe Price All-Cap Opportunities Fund,Large Blend,False
-RPMGX,T. Rowe Price Mid-Cap Growth,Mid-Cap Growth,False
-RYPNX,Royce Small-Cap Opportunity Invmt,Small Value,False
-SSHFX,Sound Shore Investor,Large Value,False
-TILCX,T. Rowe Price Lrg Cp Va I,Large Value,False
-TRBCX,T. Rowe Price Blue Chip Growth,,False
-TRMCX,T. Rowe Price Mid-Cap Value,Mid-Cap Value,False
-TRVLX,T. Rowe Price Value,Large Value,False
-TWCGX,American Century Growth Inv,,False
-TWCUX,American Century Ultra Inv,,False
-TWEIX,American Century Equity Income Inv,Large Value,False
-TWVLX,American Century Value Inv,Large Value,False
-VEIPX,Vanguard Equity-Income Inv,Large Value,False
-VEXPX,Vanguard Explorer Inv,Small Growth,False
-VFINX,Vanguard 500 Index Investor,Large Blend,True
-VHCOX,Vanguard Capital Opportunity Inv,Large Blend,False
-VPCCX,Vanguard PRIMECAP Core Inv,Large Blend,False
-VPMCX,Vanguard PRIMECAP Inv,Large Blend,False
-VQNPX,Vanguard Growth & Income Inv,Large Blend,False
-VSEQX,Vanguard Strategic Equity Inv,Mid-Cap Blend,False
-VWNDX,Vanguard Windsor Investor Shares,Large Value,False
-VWNFX,Vanguard Windsor II Inv,Large Value,False
-VWUSX,Vanguard US Growth Investor,,False
-WVALX,Weitz Large Cap Equity-Investor Cl,Large Blend,False
-YACKX,AMG Yacktman I,Large Value,False
+ticker,name,category,first_price,expense_ratio,status,fund,max_gap
+AAAGX,Thrivent Large Cap Growth A,Large Growth,1999-10-29,0.99,bad data,268,0.02047
+AADEX,American Beacon Large Cap Value R5,Large Value,1987-07-20,0.67,bad data,0,0.01877
+AAGOX,Alger Large Cap Growth I-2,Large Growth,1989-01-10,0.85,kept,269,0.00934
+AAGPX,American Beacon Large Cap Value Inv,Large Value,1994-07-29,0.98,bad data,0,0.01654
+AASCX,Thrivent Mid Cap Stock A,Mid-Cap Blend,1996-06-20,0.97,kept,436,0.00974
+AASMX,Thrivent Small Cap Stock A,Small Blend,1996-06-28,1.0,bad data,579,0.06704
+AASOX,Alger Small Cap Growth I-2,Small Growth,1988-09-23,0.97,kept,650,0.00991
+AAUTX,Thrivent Large Cap Value A,Large Value,1996-06-20,0.83,bad data,1,0.01158
+ABASX,AB Discovery Value A,Small Value,2001-03-29,1.09,other class,527,0.05104
+ABCSX,AB Discovery Value C,Small Value,2001-03-29,1.84,other class,527,0.3129
+ABVAX,AB Large Cap Value A,Large Value,2001-03-28,0.85,other class,2,0.00153
+ABVCX,AB Large Cap Value C,Large Value,2001-03-29,1.6,other class,2,0.00138
+ABVYX,AB Large Cap Value Advisor,Large Value,2001-04-02,0.6,kept,2,0.00319
+ABYSX,AB Discovery Value Advisor,Small Value,2001-03-29,0.84,kept,527,0.00271
+ACAAX,Alger Capital Appreciation A,Large Growth,1996-12-31,1.28,other class,270,0.00588
+ACGCX,American Century Disciplined Value C,Large Value,2001-06-28,1.66,other class,3,0.00518
+ACGIX,Invesco Value Income A,Large Value,1973-05-03,0.78,kept,4,0.00681
+ACGKX,Invesco Value Income C,Large Value,1996-06-20,1.52,other class,4,0.01915
+ACIIX,American Century Equity Income I,Large Value,1998-07-08,0.75,other class,5,0.01145
+ACLCX,American Century Value C,Large Value,2001-06-04,1.94,other class,6,0.0142
+ACRNX,Columbia Acorn Inst,Mid-Cap Growth,1980-01-02,0.83,kept,466,0.00569
+ACSCX,American Century Small Cap Value A,Small Value,1999-12-31,1.35,other class,528,0.00671
+ACSTX,Invesco Comstock A,Large Value,1973-05-03,0.79,other class,7,0.0115
+ACSYX,Invesco Comstock C,Large Value,1993-10-26,1.53,kept,7,0.00204
+ACUIX,Columbia Dividend Opportunity C,Large Value,2000-06-26,1.75,bad data,8,0.01504
+ACVIX,American Century Small Cap Value I,Small Value,1998-10-26,0.9,other class,528,0.03953
+ADECX,Columbia Intrinsic Value C,Large Value,2000-06-26,1.72,other class,9,0.00645
+ADGAX,AB Core Opportunities A,Large Blend,1999-12-22,1.15,kept,132,0.00366
+ADGCX,AB Core Opportunities C,Large Blend,1999-12-22,1.9,other class,132,0.7241
+ADJEX,Azzad Ethical,Mid-Cap Growth,2000-12-22,0.99,bad data,467,0.0744
+AEYCX,American Century Disciplined Core Eq C,Large Blend,2001-07-18,1.66,other class,133,0.00679
+AEYIX,American Century Equity Income C,Large Value,2001-07-13,1.95,other class,5,0.01358
+AFICX,American Funds Fundamental Invs C,Large Blend,2001-03-15,1.33,other class,134,0.00297
+AFIFX,American Funds Fundamental Invs F-1,Large Blend,2001-03-15,0.64,other class,134,0.00303
+AGRCX,AB Growth C,Large Growth,1993-07-30,1.85,other class,271,27.85786
+AGRFX,AB Growth A,Large Growth,1990-08-31,1.1,other class,271,0.00332
+AGRYX,AB Growth Advisor,Large Growth,1996-10-01,0.85,kept,271,0.00292
+AGSCX,Alger Small Cap Growth C,Small Growth,1997-07-31,2.12,other class,650,0.00504
+AGTHX,American Funds Growth Fd of Amer A,Large Growth,1980-01-02,0.58,kept,272,0.00408
+AHGCX,American Century Heritage C,Mid-Cap Growth,2001-06-26,2.0,other class,468,0.00808
+AICCX,American Funds Invmt Co of Amer C,Large Blend,2001-03-15,1.31,other class,135,0.00112
+AICFX,American Funds Invmt Co of Amer F-1,Large Blend,2001-03-15,0.62,other class,135,0.00116
+AIGOX,Alger Growth & Income I-2,Large Blend,1980-01-02,0.76,other class,136,0.01729
+AIVSX,American Funds Invmt Co of Amer A,Large Blend,1986-01-02,0.55,kept,135,0.00206
+ALARX,Alger Capital Appreciation Instl I,Large Growth,1993-11-08,1.25,other class,270,0.00485
+ALBAX,Alger Growth & Income A,Large Blend,1996-12-31,0.93,kept,136,0.00172
+ALBCX,Alger Growth & Income C,Large Blend,1997-07-31,1.68,other class,136,0.00096
+ALCCX,Alger Capital Appreciation C,Large Growth,1997-07-31,2.05,other class,270,0.00968
+ALFAX,Lord Abbett Alpha Strategy A,Small Growth,1997-12-29,1.47,kept,651,0.00337
+ALFCX,Lord Abbett Alpha Strategy C,Small Growth,1997-12-29,2.22,other class,651,0.00324
+ALGRX,Alger Focus Equity I,Large Growth,1993-11-08,0.95,kept,273,0.00378
+ALMRX,Alger Mid Cap Growth Institutional I,Mid-Cap Growth,1993-11-08,1.27,other class,469,0.01747
+ALPAX,American Century Focused Lg Cap Val A,Large Value,2000-10-26,1.08,other class,10,0.00466
+ALPCX,American Century Focused Lg Cap Val C,Large Value,2001-11-07,1.83,other class,10,0.004
+ALSAX,Alger Small Cap Growth A,Small Growth,1996-12-31,1.32,other class,650,0.00399
+ALSRX,Alger Small Cap Growth Institutional I,Small Growth,1993-11-08,1.39,other class,650,0.00765
+ALVIX,American Century Focused Lg Cap Val Inv,Large Value,1999-07-23,0.83,other class,10,0.01293
+ALVOX,Alger Capital Appreciation Ptfl I-2,Large Growth,1995-01-26,0.94,kept,270,0.0066
+ALVSX,American Century Focused Lg Cap Val I,Large Value,2001-08-10,0.63,kept,10,0.0074
+AMADX,American Century Disciplined Value A,Large Value,1997-12-15,0.91,other class,3,0.0052
+AMAGX,Amana Growth Investor,Large Growth,1994-02-03,0.86,bad data,274,0.0259
+AMANX,Amana Income Investor,Large Blend,1986-06-23,0.99,bad data,137,0.01187
+AMCGX,Alger Mid Cap Growth B,Mid-Cap Growth,1996-06-20,1.94,other class,469,0.01493
+AMCPX,American Funds AMCAP A,Large Growth,1986-01-02,0.64,kept,275,0.00413
+AMEIX,American Century Disciplined Core Eq I,Large Blend,1997-12-31,0.46,kept,133,0.00676
+AMFCX,American Funds American Mutual C,Large Value,2001-03-15,1.33,other class,11,0.00171
+AMFFX,American Funds American Mutual F-1,Large Value,2001-03-15,0.64,other class,11,0.00181
+AMGAX,Alger Mid Cap Growth A,Mid-Cap Growth,1996-12-31,1.22,kept,469,0.00924
+AMGCX,Alger Mid Cap Growth C,Mid-Cap Growth,1997-07-31,2.04,other class,469,0.01519
+AMGIX,American Century Disciplined Value I,Large Value,1998-01-28,0.46,kept,3,0.00541
+AMGOX,Alger Mid Cap Growth I-2,Mid-Cap Growth,1993-05-04,0.92,other class,469,0.17726
+AMPCX,American Funds AMCAP C,Large Growth,2001-03-15,1.4,other class,275,0.0058
+AMPFX,American Funds AMCAP F-1,Large Growth,2001-03-15,0.71,other class,275,0.00561
+AMRAX,"American Growth Fund, Inc. - American Growth Fund Series One",Large Growth,1996-07-24,,bad data,276,
+AMRBX,"American Growth Fund, Inc. - American Growth Fund Series One",Large Growth,1996-11-19,,bad data,276,
+AMRCX,"American Growth Fund, Inc. - American Growth Fund Series One",Large Growth,1999-04-14,,bad data,276,
+AMRGX,"American Growth Fund, Inc. - American Growth Fund Series One",Large Growth,1996-06-20,,bad data,276,
+AMRMX,American Funds American Mutual A,Large Value,1986-01-02,0.57,kept,11,0.00182
+ANCFX,American Funds Fundamental Invs A,Large Blend,1980-01-02,0.57,kept,134,0.00303
+ANOIX,American Century Small Cap Growth Inv,Small Growth,2001-05-31,1.13,kept,652,0.00696
+ANVIX,Virtus NFJ Large-Cap Value Fund Inst,Large Value,2000-05-08,0.75,bad data,12,0.04299
+APGAX,AB Large Cap Growth A,Large Growth,1992-09-29,0.82,other class,277,0.00629
+APGCX,AB Large Cap Growth C,Large Growth,1993-04-30,1.56,other class,277,0.96373
+APGYX,AB Large Cap Growth Advisor,Large Growth,1996-10-01,0.56,kept,277,0.00601
+APHMX,Artisan Mid Cap Institutional,Mid-Cap Growth,2000-07-03,0.98,other class,470,0.19299
+AQEIX,LKCM Aquinas Catholic Equity,Large Blend,1996-06-20,1.0,bad data,138,
+ARGFX,Ariel Fund Investor,Small Value,1986-09-29,1.01,kept,529,0.00238
+ARSTX,Nuveen Small Cap Select I,Small Blend,1992-04-30,0.95,kept,580,0.00421
+ARTMX,Artisan Mid Cap Investor,Mid-Cap Growth,1997-06-27,1.21,kept,470,0.00286
+ARTSX,Artisan Small Cap Investor,Small Growth,1996-02-29,1.25,bad data,653,0.02167
+ASCQX,American Century Small Company I,Small Blend,1999-09-30,0.66,kept,581,0.00728
+ASQAX,American Century Small Company A,Small Blend,2000-09-07,1.11,other class,581,0.00708
+ASQIX,American Century Small Company Inv,Small Blend,1998-07-31,0.86,other class,581,0.0069
+ASVIX,American Century Small Cap Value Inv,Small Value,1998-07-30,1.1,kept,528,0.00684
+ATGAX,Cantor Fitzgerald Equity Opp A,Mid-Cap Blend,1994-07-25,1.42,other class,437,0.00465
+ATGYX,Cantor Fitzgerald Equity Opp Inst,Mid-Cap Blend,1996-04-17,1.17,kept,437,0.00413
+ATHAX,American Century Heritage A,Mid-Cap Growth,1997-07-11,1.25,other class,468,0.00489
+ATHIX,American Century Heritage I,Mid-Cap Growth,1997-06-16,0.8,kept,468,0.00371
+AUIYX,"AB Equity Income Fund, Inc.- AB Equity Income Fund",Large Value,1996-10-01,,bad data,13,
+AUXFX,Auxier Focus Inv,Large Value,1999-07-09,0.92,bad data,14,0.12732
+AVEMX,Ave Maria Value,Mid-Cap Blend,2001-04-30,0.92,kept,438,0.00914
+AVERX,Ave Maria Value Focused,Mid-Cap Blend,1983-12-30,1.05,kept,439,0.00921
+AVFIX,American Beacon Small Cp Val R5,Small Value,1998-12-31,0.82,bad data,530,0.03885
+AVLIX,American Century Value I,Large Value,1997-07-31,0.74,kept,6,0.00488
+AVPAX,American Beacon Small Cp Val Inv,Small Value,1999-02-26,1.16,bad data,530,0.03926
+AWSHX,American Funds Washington Mutual A,Large Value,1980-01-02,0.55,kept,15,0.00365
+BARAX,Baron Asset Retail,Mid-Cap Growth,1987-06-12,1.31,kept,471,0.00183
+BCIFX,Blue Chip Investor,Large Value,2001-12-31,1.0,bad data,16,0.02604
+BCSIX,Brown Capital Mgmt Small Co Inv,Small Growth,1992-07-23,1.44,bad data,654,0.01021
+BEQAX,American Century Disciplined Core Eq A,Large Blend,1997-09-30,0.91,other class,133,0.00674
+BEQGX,American Century Disciplined Core Eq Inv,Large Blend,1991-05-03,0.66,other class,133,0.00671
+BFGBX,BlackRock Capital Appreciation K,Large Growth,1997-12-31,0.62,kept,278,0.00426
+BGFIX,William Blair Growth I,Large Growth,1999-09-30,0.91,bad data,279,0.03442
+BGRFX,Baron Generational Growth Retail,Mid-Cap Growth,1995-08-07,1.6,kept,472,0.00132
+BGRWX,Barrett Growth Retail,Large Growth,1998-12-29,0.99,kept,280,0.00215
+BHBFX,Madison Dividend Income Y,Large Value,1996-06-20,0.91,kept,17,0.00184
+BIAGX,Brown Advisory Growth Equity Inv,Large Growth,1999-06-28,0.88,bad data,281,0.01053
+BIASX,Brown Advisory Small-Cap Growth Inv,Small Growth,1999-06-28,1.12,kept,655,0.00306
+BIGRX,American Century Disciplined Value Inv,Large Value,1990-12-17,0.66,other class,3,0.00523
+BIOPX,Baron Opportunity Retail,Large Growth,2000-02-29,1.31,kept,282,0.00141
+BMCAX,BlackRock Advantage Large Cap Gr Inv A,Large Growth,1986-08-25,0.87,bad data,283,0.02899
+BMCCX,BlackRock Advantage Large Cap Gr Inv C,Large Growth,1993-05-28,1.62,bad data,283,0.02879
+BMDIX,Baird Mid Cap Growth Institutional,Mid-Cap Growth,2000-12-29,0.85,kept,473,0.00395
+BMDSX,Baird Mid Cap Growth Investor,Mid-Cap Growth,2000-12-29,1.1,other class,473,0.00434
+BMGAX,BlackRock Mid-Cap Growth Equity Inv A,Mid-Cap Growth,1996-12-27,1.05,other class,474,0.00565
+BMGCX,BlackRock Mid-Cap Growth Equity Inv C,Mid-Cap Growth,1996-12-27,1.8,other class,474,0.00648
+BOGIX,SGI Small Cap Core Fund I Shares,Small Blend,1999-09-30,1.23,bad data,582,0.01339
+BOYAX,Boyar Capital Appreciation,Large Value,1998-05-05,1.75,bad data,18,0.01463
+BPSCX,Boston Partners Small Cap Value II Inv,Small Value,1998-06-30,1.24,other class,531,0.00323
+BPSIX,Boston Partners Small Cap Value II I,Small Value,1998-06-30,0.99,kept,531,0.00303
+BPTRX,Baron Partners Retail,Large Growth,1992-01-31,1.91,bad data,284,
+BRGIX,Bridges Investment Fund,Large Blend,1980-01-02,0.71,bad data,139,0.01087
+BRUSX,Bridgeway Ultra-Small Company,Small Value,1994-08-05,1.21,bad data,532,0.12486
+BSCFX,Baron Small Cap Retail,Small Growth,1997-09-30,1.32,kept,656,0.00203
+BTIEX,DWS Equity 500 Index S,Large Blend,1996-06-20,0.25,index,,
+BTIIX,DWS Equity 500 Index Inst,Large Blend,1996-06-20,0.2,index,,
+BUFBX,Buffalo Flexible Allocation,Large Value,1994-08-12,1.0,bad data,19,0.02603
+BUFEX,Buffalo Blue Chip Growth,Large Growth,1995-05-19,0.91,bad data,285,0.0154
+BUFGX,Buffalo Growth,Large Growth,1995-05-19,0.9,kept,286,0.0067
+BUFMX,Buffalo Mid Cap Growth,Mid-Cap Growth,2001-12-14,1.03,kept,475,0.00699
+BUFSX,Buffalo Small Cap Growth,Small Growth,1998-04-14,0.99,bad data,657,0.01244
+BUFTX,Buffalo Mid Cap Discovery,Mid-Cap Growth,2001-04-16,1.02,kept,476,0.00347
+BVAOX,Madison Small Cap Y,Small Blend,1996-12-16,1.1,bad data,583,0.76194
+CAAPX,Ariel Appreciation Investor,Mid-Cap Value,1989-11-30,1.15,bad data,398,0.01036
+CABDX,AB Relative Value A,Large Value,1980-01-02,0.91,other class,20,0.00351
+CAMOX,Cambiar Opportunity Inv,Large Value,1998-06-30,0.85,kept,21,0.00196
+CAPEX,Eaton Vance Tx-Mgd Growth 1.0,Large Blend,1996-06-20,,other class,140,0.02199
+CBBCX,AB Relative Value C,Large Value,1993-04-30,1.66,other class,20,0.00268
+CBBYX,AB Relative Value Advisor,Large Value,1996-10-01,0.66,kept,20,0.00387
+CEYIX,Calvert Equity I,Large Blend,1999-10-29,0.66,kept,141,0.00251
+CFAGX,Commerce MidCap Growth,Mid-Cap Growth,1996-06-20,0.64,kept,477,0.00205
+CFGRX,Commerce Growth,Large Growth,1996-06-20,0.63,kept,287,0.00792
+CFIMX,Clipper,Large Value,1984-02-29,0.68,bad data,22,1.14692
+CFLGX,ClearBridge Tactical Dividend Income A,Large Value,1990-10-19,1.36,kept,23,0.00316
+CFVLX,Commerce Value,Large Value,1997-02-28,0.64,bad data,24,0.11424
+CGRCX,Invesco Comstock Select C,Large Value,1996-04-30,1.68,other class,25,0.00212
+CGRIX,Calamos Growth I,Large Growth,1997-09-18,1.03,kept,288,0.00525
+CGRNX,Invesco Comstock Select R,Large Value,2001-02-28,1.18,other class,25,0.00202
+CGRWX,Invesco Comstock Select A,Large Value,1986-01-02,0.92,other class,25,0.00572
+CGRYX,Invesco Comstock Select Y,Large Value,1996-12-16,0.68,kept,25,0.00195
+CHASX,Chase Growth N,Large Growth,1997-12-02,1.15,bad data,289,0.01395
+CHCCX,AB Discovery Growth C,Mid-Cap Growth,1993-04-30,1.69,other class,478,7.27534
+CHCGX,Chesapeake Growth,Large Growth,1997-09-29,1.71,kept,290,0.00273
+CHCLX,AB Discovery Growth A,Mid-Cap Growth,1986-01-02,0.92,kept,478,0.00799
+CHCYX,AB Discovery Growth Advisor,Mid-Cap Growth,1996-10-01,0.69,other class,478,0.01246
+CHTCX,Invesco Charter C,Large Blend,1997-08-04,1.76,other class,142,0.00245
+CHTRX,Invesco Charter A,Large Blend,1980-01-02,1.01,other class,142,0.00246
+CHTTX,AMG River Road Mid Cap Value N,Mid-Cap Value,1994-09-19,1.11,bad data,399,0.04935
+CHTVX,Invesco Charter R5,Large Blend,1991-07-30,0.75,kept,142,0.00255
+CIAOX,Capital Advisors Growth Investor,Large Blend,1999-12-30,0.96,kept,143,0.00092
+CISIX,Calvert US Large Cap Core Rspnb Idx I,Large Blend,2000-06-30,0.24,index,,
+CLSPX,Columbia Select Mid Cap Gro Fd I,Mid-Cap Growth,1985-11-20,0.87,kept,479,0.00302
+CMGIX,BlackRock Mid-Cap Growth Equity Instl,Mid-Cap Growth,1996-12-27,0.8,kept,474,0.00522
+CMGSX,BlackRock Mid-Cap Growth Equity Svc,Mid-Cap Growth,1996-12-27,1.05,other class,474,0.00528
+CMNWX,Principal Capital Appreciation A,Large Blend,1996-06-20,0.73,kept,144,0.00598
+CMSCX,Columbia Small Cap Growth Inst,Small Growth,1996-09-30,0.97,bad data,658,0.0118
+CMUAX,Columbia Select Mid Cap Value A,Mid-Cap Value,2001-11-21,1.13,other class,400,0.09167
+CMUCX,Columbia Select Mid Cap Value C,Mid-Cap Value,2001-11-21,1.88,other class,400,0.09149
+CMVIX,BlackRock Advantage Large Cap Gr Instl,Large Growth,1993-05-28,0.62,bad data,283,0.03114
+COPLX,Copley Fund,Large Value,1996-06-20,1.15,kept,26,0.00313
+CPOAX,Morgan Stanley Insight A,Mid-Cap Growth,1997-07-28,1.16,other class,480,0.01456
+CPOCX,Morgan Stanley Insight L,Mid-Cap Growth,1997-07-28,1.67,other class,480,0.00984
+CPODX,Morgan Stanley Insight I,Mid-Cap Growth,1997-07-28,0.89,kept,480,0.0052
+CRIMX,CRM Mid Cap Value Instl,Mid-Cap Blend,1997-12-31,1.01,kept,440,0.00422
+CRISX,CRM Small Cap Value Instl,Small Blend,1997-12-31,1.08,other class,584,0.02971
+CRMMX,CRM Mid Cap Value Inv,Mid-Cap Blend,2000-09-19,1.22,other class,440,0.00423
+CRMSX,CRM Small Cap Value Inv,Small Blend,1995-09-29,1.31,kept,584,0.00373
+CSCZX,Columbia Small Cap Value Discv Inst,Small Value,1995-07-28,0.95,bad data,533,0.13296
+CSECX,Calvert Equity C,Large Blend,1994-02-28,1.66,other class,141,0.01096
+CSGEX,BlackRock Advantage Small Cap Gr Inv A,Small Growth,1993-09-15,0.76,other class,659,0.00951
+CSIEX,Calvert Equity A,Large Blend,1987-08-24,0.91,other class,141,0.00312
+CSMCX,Congress Small Cap Growth Institutional,Small Growth,1999-12-09,1.01,kept,660,0.00308
+CSMIX,Columbia Small Cap Value Discv A,Small Value,1986-07-25,1.2,bad data,533,0.13526
+CSMVX,Congress Small Cap Growth Retail,Small Growth,2000-02-24,1.26,other class,660,0.00317
+CSSCX,Columbia Small Cap Value Discv C,Small Value,1996-01-15,1.95,bad data,533,0.14187
+CSXAX,Calvert US Large Cap Core Rspnb Idx A,Large Blend,2000-06-30,0.49,index,,
+CSXCX,Calvert US Large Cap Core Rspnb Idx C,Large Blend,2000-06-30,1.24,index,,
+CVAAX,Calamos Select Fund A,Large Blend,2001-12-31,1.15,bad data,145,
+CVACX,Calamos Select Fund C,Large Blend,2001-12-31,1.9,bad data,145,
+CVFCX,Victory Pioneer Disciplined Value A,Large Value,2001-07-24,0.8,bad data,27,
+CVGCX,Calamos Growth C,Large Growth,1996-08-30,2.03,other class,288,0.00788
+CVGRX,Calamos Growth A,Large Growth,1990-08-31,1.28,other class,288,0.00627
+DAGVX,BNY Mellon Dynamic Value Fund A,Large Value,1995-09-29,0.93,other class,28,0.00236
+DALCX,Dean Mid Cap Value,Mid-Cap Value,1997-05-28,0.85,kept,401,0.0048
+DASCX,Dean Small Cap Value,Small Value,1997-05-28,1.16,bad data,534,0.08075
+DAVPX,Davenport Core Leaders Fund,Large Blend,1998-01-02,0.85,kept,146,0.0049
+DCCAX,Nomura Small Cap Core A,Small Blend,1998-12-28,1.04,bad data,585,0.34475
+DCCIX,Nomura Small Cap Core I,Small Blend,1998-12-28,0.79,bad data,585,0.34475
+DCGVX,BNY Mellon Dynamic Value Fund C,Large Value,2001-05-31,1.68,other class,28,0.0023
+DDVAX,Nomura Value A,Large Value,1998-09-14,0.95,other class,29,0.00828
+DDVIX,Nomura Value Institutional,Large Value,1998-09-14,0.7,kept,29,0.00992
+DEVCX,Nomura Small Cap Value C,Small Value,1995-11-29,1.84,other class,535,0.00709
+DEVIX,Nomura Small Cap Value Institutional,Small Value,1992-11-09,0.84,kept,535,0.00156
+DEVLX,Nomura Small Cap Value A,Small Value,1987-06-24,1.09,other class,535,0.00164
+DFDPX,DF Dent Premier Growth Investor,Large Growth,2001-07-16,0.99,bad data,291,0.01071
+DFELX,DFA Enhanced US Large Company I,Large Blend,1996-07-02,0.15,bad data,147,0.05962
+DFFVX,DFA U.S. Targeted Value I,Small Value,2000-02-23,0.26,bad data,536,0.06945
+DFLVX,DFA US Large Cap Value I,Large Value,1993-02-18,0.22,kept,30,0.00214
+DFSCX,DFA US Micro Cap I,Small Blend,1986-01-02,0.41,kept,586,0.002
+DFSTX,DFA U.S. Small Cap I,Small Blend,1992-03-19,0.25,kept,587,0.00108
+DFSVX,DFA U.S. Small Cap Value I,Small Value,1993-02-26,0.27,kept,537,0.00171
+DFUSX,DFA US Large Company I,Large Blend,1999-09-23,0.06,index,148,
+DFUVX,DFA US Large Cap Value III,Large Value,1996-06-20,0.14,other class,30,0.04616
+DGAGX,BNY Mellon Appreciation Investor,Large Blend,1986-01-02,0.88,kept,149,0.00334
+DGOCX,Davis Opportunity C,Large Value,1997-08-15,1.76,other class,31,0.00238
+DGOYX,Davis Opportunity Y,Large Value,1997-09-18,0.69,kept,31,0.00292
+DHLAX,Diamond Hill Large Cap Inv,Large Value,2001-06-29,0.98,bad data,32,0.01033
+DHSCX,Diamond Hill Small Cap Inv,Small Value,2000-12-29,1.29,bad data,538,0.02008
+DIEQX,Domini Equity Institutional,Large Growth,1997-02-26,0.72,bad data,292,
+DISSX,BNY Mellon Small Cap Stock Index Inv,Small Blend,1997-06-30,0.5,index,,
+DLBMX,MassMutual Small Cap Opps A,Small Blend,1998-07-13,1.15,bad data,588,0.35518
+DLQAX,BNY Mellon Large Cap Equity A,Large Blend,1996-06-20,1.0,bad data,150,0.054
+DLQIX,BNY Mellon Large Cap Equity I,Large Blend,1997-03-31,0.75,bad data,150,0.06789
+DMCVX,BNY Mellon Midcap Value Fund A,Mid-Cap Blend,1995-09-29,1.16,bad data,441,0.01548
+DNLDX,BNY Mellon Active MidCap A,Mid-Cap Blend,1985-01-29,1.0,kept,442,0.00161
+DNVYX,Davis NY Venture Y,Large Value,1996-10-02,0.67,kept,33,0.00143
+DODGX,Dodge & Cox Stock I,Large Value,1980-01-02,0.51,kept,34,0.00187
+DREQX,BNY Mellon Research Growth Z,Large Growth,1980-01-02,0.8,kept,293,0.00357
+DREVX,BNY Mellon Large Cap Securities Inc,Large Growth,1980-01-02,0.69,kept,294,0.00454
+DRGVX,BNY Mellon Dynamic Value Fund I,Large Value,2001-05-31,0.68,kept,28,0.00241
+DRIPX,The MP 63,Large Value,1999-02-26,0.74,bad data,35,0.01981
+DRMCX,Virtus Silvant Mid-Cap Growth Inst,Mid-Cap Growth,1996-12-17,0.76,bad data,481,0.01632
+DRTCX,BNY Mellon Sust US Equity I,Large Blend,1999-08-31,0.7,kept,151,0.00259
+DRTHX,BNY Mellon Sustainable US Eq Fd Z,Large Blend,1980-01-02,0.75,other class,151,0.0026
+DSEFX,Domini Equity Investor,Large Growth,1991-05-31,1.01,bad data,292,0.04941
+DSPIX,BNY Mellon Instl S&P 500 Stk Idx I,Large Blend,1993-09-30,0.21,index,,
+DTCAX,BNY Mellon Sust US Equity A,Large Blend,1999-08-31,0.95,other class,151,0.00262
+DTCCX,BNY Mellon Sust US Equity C,Large Blend,1999-08-31,1.7,other class,151,0.00285
+DTLGX,Wilshire Large Company Growth Invmt,Large Growth,1992-09-30,1.3,bad data,295,0.02903
+DTLVX,Wilshire Large Company Value Invmt,Large Value,1992-09-30,1.3,bad data,36,0.02161
+DTSGX,Wilshire Small Company Growth Invmt,Small Growth,1992-09-30,1.35,bad data,661,0.01069
+DTSVX,Wilshire Small Company Value Invmt,Small Value,1992-09-30,1.35,bad data,539,0.01826
+EACPX,Eaton Vance Tax-Managed Multi-Cap Gr A,Large Growth,2000-07-05,1.23,kept,296,0.00147
+EAERX,Eaton Vance Stock A,Large Blend,2001-11-02,0.98,kept,152,0.0021
+EATVX,Eaton Vance Tx-Mgd Value A,Large Value,1999-12-27,1.15,kept,37,0.00045
+ECCPX,Eaton Vance Tax-Managed Multi-Cap Gr C,Large Growth,2000-07-11,1.98,other class,296,0.00217
+ECMGX,Eaton Vance Tx-Mgd Small-Cap C,Small Growth,1997-09-29,1.89,other class,662,0.00129
+ECSTX,Eaton Vance Large-Cap Value C,Large Value,1994-10-31,1.77,other class,38,0.00274
+ECTGX,Eaton Vance Tx-Mgd Growth 1.1 C,Large Blend,1997-11-06,1.47,other class,140,0.0003
+ECTMX,Eaton Vance Dividend Builder C,Large Value,1993-10-29,1.75,other class,39,0.00277
+ECTVX,Eaton Vance Tx-Mgd Value C,Large Value,2000-01-21,1.9,other class,37,0.00139
+EHSTX,Eaton Vance Large-Cap Value A,Large Value,1980-01-02,1.02,kept,38,0.0062
+EITGX,Eaton Vance Tx-Mgd Growth 1.2 I,Large Blend,2001-03-07,0.62,kept,140,0.00112
+EKJAX,Allspring Premier Large Co Gr A,Large Growth,1998-01-20,1.08,other class,297,0.01646
+EKJYX,Allspring Premier Large Co Gr Inst,Large Growth,1999-06-30,0.7,kept,297,0.00497
+ELFNX,Elfun Trusts,Large Blend,1980-01-02,0.17,kept,153,0.00179
+EMCAX,Empiric Class A,Small Growth,1995-11-06,2.24,kept,663,0.00484
+EMGRX,Nuveen Small Cap Select A,Small Blend,1992-05-01,1.2,other class,580,0.04239
+EPGAX,Fidelity Advisor Equity Growth A,Large Growth,1993-12-31,0.91,other class,298,0.00412
+EPGCX,Fidelity Advisor Equity Growth C,Large Growth,1993-12-31,1.66,other class,298,0.00485
+EQPGX,Fidelity Advisor Equity Growth I,Large Growth,1983-11-22,0.66,kept,298,0.00371
+ESPAX,Allspring Special Small Cap Value A,Small Value,1993-05-10,1.26,bad data,540,0.02435
+ESPIX,Allspring Special Small Cap Value Adm,Small Value,1996-07-22,1.2,bad data,540,0.02407
+ETEGX,Eaton Vance Small-Cap A,Small Growth,1996-12-31,1.21,kept,664,0.0032
+ETMGX,Eaton Vance Tx-Mgd Small-Cap A,Small Growth,1997-09-25,1.14,kept,662,0.00203
+ETTGX,Eaton Vance Tx-Mgd Growth 1.1 A,Large Blend,1996-03-28,0.72,other class,140,0.03423
+EVSAX,Allspring Disciplined US Core A,Large Blend,1990-02-28,0.81,other class,154,0.01093
+EVSTX,Allspring Disciplined US Core C,Large Blend,1999-06-30,1.56,kept,154,0.00346
+EVTMX,Eaton Vance Dividend Builder A,Large Value,1981-12-18,1.0,kept,39,0.00572
+EWMCX,Evercore Equity,Large Blend,1980-01-02,0.9,kept,155,0.00415
+EXEYX,Manning & Napier Equity Series S,Large Growth,1998-05-01,1.05,bad data,299,0.02266
+EXTGX,Eaton Vance Tx-Mgd Growth 1.2 A,Large Blend,2001-02-28,0.87,other class,140,0.00113
+EZTGX,Eaton Vance Tx-Mgd Growth 1.2 C,Large Blend,2001-02-28,1.62,other class,140,0.00019
+FACGX,Fidelity Advisor Growth Opps C,Large Growth,1993-12-31,1.71,other class,300,0.00916
+FACSX,Nuveen Mid Cap Value Opportunities C,Mid-Cap Value,1999-01-29,1.88,other class,402,0.00091
+FAEGX,Fidelity Advisor Equity Growth M,Large Growth,1992-09-10,1.16,other class,298,0.00414
+FAGAX,Fidelity Advisor Growth Opps A,Large Growth,1993-12-31,0.96,other class,300,0.00789
+FAGCX,Fidelity Advisor Growth Opps I,Large Growth,1993-12-31,0.71,kept,300,0.00731
+FAGOX,Fidelity Advisor Growth Opps M,Large Growth,1987-11-18,1.21,other class,300,0.00794
+FAMEX,FAM Dividend Focus Fund Investor,Mid-Cap Blend,1996-03-29,1.22,bad data,443,0.0237
+FAMVX,FAM Value Investor,Mid-Cap Blend,1986-12-31,1.18,bad data,444,0.02971
+FAQIX,Nuveen Dividend Value I,Large Value,1994-08-02,0.7,kept,40,0.00175
+FASEX,Nuveen Mid Cap Value Opportunities A,Mid-Cap Value,1987-12-22,1.13,other class,402,0.00086
+FASOX,Fidelity Advisor Value Strategies I,Mid-Cap Value,1993-12-31,0.71,other class,403,0.00573
+FASPX,Fidelity Advisor Value Strategies M,Mid-Cap Value,1983-12-30,1.21,other class,403,0.00571
+FBGRX,Fidelity Blue Chip Growth,Large Growth,1987-12-31,0.72,kept,301,0.00183
+FBSAX,Franklin Mutual U.S. Mid Cap Value Adv,Mid-Cap Value,2001-02-28,0.66,bad data,404,0.04201
+FBSRX,Franklin Mutual U.S. Mid Cap Value R,Mid-Cap Value,2001-12-31,1.16,bad data,404,
+FCBSX,Franklin Mutual U.S. Mid Cap Value C,Mid-Cap Value,2001-02-28,1.66,bad data,404,0.04191
+FCGAX,Franklin Growth Adv,Large Growth,1996-12-31,0.52,kept,302,0.00231
+FCIGX,Fidelity Advisor Small Cap Growth I,Small Growth,2001-11-02,0.9,bad data,665,
+FCNTX,Fidelity Contrafund,Large Growth,1980-01-02,0.74,bad data,303,0.05057
+FCSGX,Franklin Small Cap Growth C,Small Growth,2000-04-28,1.82,other class,666,0.00772
+FDCAX,Fidelity Capital Appreciation,Large Growth,1986-11-26,0.66,kept,304,0.00381
+FDEGX,Fidelity Growth Strategies,Mid-Cap Growth,1990-12-28,0.69,kept,482,0.00234
+FDEQX,Fidelity Disciplined Equity,Large Growth,1988-12-28,0.66,kept,305,0.0031
+FDESX,Fidelity Advisor Diversified Stock O,Large Blend,1980-01-02,0.41,kept,156,0.00314
+FDETX,Fidelity Advisor Capital Development O,Large Blend,1985-12-30,0.53,kept,157,0.00315
+FDGFX,Fidelity Dividend Growth,Large Blend,1995-07-14,0.87,kept,158,0.00142
+FDGRX,Fidelity Growth Company Fund,Large Growth,1983-01-17,0.69,kept,306,0.00384
+FDSCX,Fidelity Stock Selector Small Cap,Small Blend,1995-12-14,0.85,kept,589,0.00533
+FDSSX,Fidelity Stock Selec,Large Blend,1990-09-28,0.59,kept,159,0.00422
+FDSVX,Fidelity Growth Discovery,Large Growth,1998-03-31,0.53,kept,307,0.00334
+FDTOX,Fidelity Advisor Diversified Stock A,Large Blend,1993-12-31,0.76,other class,156,0.01215
+FDTTX,Fidelity Advisor Capital Development A,Large Blend,1993-12-31,0.82,other class,157,0.00323
+FDVLX,Fidelity Value,Mid-Cap Value,1980-01-02,0.68,kept,405,0.00233
+FDYNX,Franklin DynaTech C,Large Growth,1996-09-16,1.52,other class,308,0.00464
+FEAMX,First Eagle Rising Dividend Fund C,Large Value,1998-03-02,1.65,other class,41,0.00436
+FEFAX,First Eagle Rising Dividend Fund A,Large Value,1998-11-19,0.9,kept,41,0.0026
+FEQIX,Fidelity Equity-Income,Large Value,1980-01-02,0.52,kept,42,0.0012
+FEQTX,Fidelity Equity Dividend Income,Large Value,1990-08-21,0.53,kept,43,0.0083
+FFECX,Nuveen Dividend Value C,Large Value,1999-01-29,1.7,other class,40,0.00158
+FFEIX,Nuveen Dividend Value A,Large Value,1992-12-18,0.95,other class,40,0.00296
+FFIDX,Fidelity,Large Growth,1980-01-02,0.42,kept,309,0.00461
+FGINX,Nomura Growth and Income A,Large Value,1993-10-04,1.02,bad data,44,0.04216
+FGRAX,Franklin Growth Opportunities A,Large Growth,1999-06-23,0.89,other class,310,0.00367
+FGRIX,Fidelity Growth & Income,Large Blend,1985-12-30,0.51,kept,160,0.00352
+FGRTX,Fidelity Mega Cap Stock,Large Blend,1998-12-28,0.58,kept,161,0.00446
+FGSAX,Federated Hermes MDT Mid Cap Growth A,Mid-Cap Growth,1984-08-23,1.15,kept,483,0.00313
+FGSCX,Federated Hermes MDT Mid Cap Growth C,Mid-Cap Growth,1995-08-15,1.95,other class,483,0.00369
+FGSRX,Franklin Growth R,Large Growth,2001-12-31,1.03,other class,302,
+FICEX,Frost Growth Equity Inst,Large Growth,2001-01-03,0.64,bad data,311,
+FICGX,Cantor Fitzgerald Large Cap Fcs Cl A,Large Growth,1996-10-30,1.18,bad data,312,0.01556
+FIMPX,Nuveen Small Cap Growth Opp I,Small Growth,1995-07-31,0.95,kept,667,0.00404
+FISEX,Franklin Equity Income A,Large Value,1988-03-15,0.8,kept,45,0.00505
+FISGX,Nuveen Small/Mid Cap Growth Opp I,Mid-Cap Growth,1989-12-28,0.88,kept,484,0.00458
+FISPX,Federated Hermes Max-Cap Index IS,Large Blend,1990-07-02,0.37,index,,
+FIUSX,Nomura Opportunity A,Mid-Cap Value,1992-08-24,1.11,bad data,406,0.03216
+FKACX,Franklin Growth Opportunities C,Large Growth,1999-06-23,1.64,other class,310,0.00431
+FKARX,Franklin Growth Opportunities R,Large Growth,2001-12-31,1.14,other class,310,
+FKDNX,Franklin DynaTech A,Large Growth,1980-01-02,0.77,kept,308,0.00566
+FKGRX,Franklin Growth A,Large Growth,1980-01-02,0.78,other class,302,0.00232
+FLCSX,Fidelity Large Cap Stock,Large Blend,1995-06-22,0.73,kept,162,0.00229
+FLMVX,JPMorgan Mid Cap Value L,Mid-Cap Value,1997-11-13,0.75,bad data,407,0.04971
+FLVCX,Fidelity Leveraged Company Stock,Large Blend,2000-12-19,0.67,kept,163,0.00261
+FMAGX,Fidelity Magellan,Large Growth,1980-01-02,0.64,kept,313,0.00224
+FMCAX,Fidelity Advisor Stock Selec Mid Cp M,Mid-Cap Blend,1996-02-20,1.22,other class,445,0.00882
+FMCCX,Fidelity Advisor Stock Selec Mid Cp I,Mid-Cap Blend,1996-02-20,0.72,kept,445,0.00871
+FMCDX,Fidelity Advisor Stock Selec Mid Cp A,Mid-Cap Blend,1996-02-29,0.97,other class,445,0.00906
+FMCEX,Fidelity Advisor Stock Selec Mid Cp C,Mid-Cap Blend,1996-02-29,1.72,other class,445,0.00953
+FMCSX,Fidelity Mid-Cap Stock,Mid-Cap Blend,1994-03-29,0.62,kept,446,0.00129
+FMDCX,Federated Hermes Mid-Cap Index Svc,Mid-Cap Blend,1992-11-05,0.57,index,,
+FMIHX,FMI Large Cap Investor,Large Value,2001-12-31,0.84,bad data,46,0.01246
+FMILX,Fidelity New Millennium,Large Blend,1992-12-28,0.76,bad data,164,0.02556
+FMIMX,FMI Common Stock Investor,Small Blend,1981-12-18,0.96,bad data,590,0.03737
+FMXSX,Federated Hermes Max-Cap Index Svc,Large Blend,1993-09-07,0.67,index,,
+FOCPX,Fidelity OTC,Large Growth,1984-12-31,0.78,kept,314,0.00096
+FOSCX,Tributary Small Company Instl,Small Blend,1996-06-10,1.17,bad data,591,0.12885
+FRAAX,Franklin Growth Opportunities Adv,Large Growth,1999-06-23,0.64,kept,310,0.0034
+FRBSX,Franklin Mutual U.S. Mid Cap Value A,Mid-Cap Value,1990-03-30,0.91,bad data,404,0.0419
+FRDPX,Franklin Rising Dividends A,Large Blend,1987-01-14,0.83,kept,165,0.00532
+FRDRX,Franklin Rising Dividends R,Large Blend,2001-12-31,1.08,other class,165,
+FRDTX,Franklin Rising Dividends C,Large Blend,1995-04-28,1.58,other class,165,0.00093
+FRETX,Franklin Equity Income C,Large Value,1995-09-29,1.55,other class,45,0.00113
+FRGSX,Franklin Growth C,Large Growth,1995-04-28,1.53,other class,302,0.00268
+FRMCX,Franklin Mutual Small-Mid Cap Val A,Small Value,1995-12-12,1.16,kept,541,0.00491
+FRMPX,Nuveen Small Cap Growth Opp A,Small Growth,1995-07-31,1.2,other class,667,0.00497
+FRSGX,Franklin Small-Mid Cap Growth A,Mid-Cap Growth,1992-02-14,0.85,other class,485,0.00343
+FRSIX,Franklin Small-Mid Cap Growth C,Mid-Cap Growth,1995-09-29,1.6,other class,485,0.00635
+FRSLX,Nuveen Small/Mid Cap Growth Opp A,Mid-Cap Growth,1995-01-09,1.13,other class,484,0.00703
+FRVFX,Franklin Small Cap Value C,Small Value,1996-08-30,1.72,other class,542,0.00255
+FRVLX,Franklin Small Cap Value A,Small Value,1996-03-11,0.97,other class,542,0.0024
+FSCAX,Nuveen Small Cap Value A,Small Value,1994-07-29,1.2,other class,543,0.003
+FSCCX,Nuveen Small Cap Value I,Small Value,1994-07-29,0.95,kept,543,0.0029
+FSCDX,Fidelity Advisor Small Cap A,Small Blend,1998-09-09,1.2,bad data,592,0.01689
+FSCEX,Fidelity Advisor Small Cap C,Small Blend,1998-09-09,1.95,bad data,592,0.02506
+FSCIX,Fidelity Advisor Small Cap I,Small Blend,1998-09-09,0.95,bad data,592,0.01551
+FSCRX,Fidelity Small Cap Discovery,Small Blend,2000-09-26,0.66,bad data,593,0.01737
+FSCTX,Fidelity Advisor Small Cap M,Small Blend,1998-09-09,1.45,bad data,592,0.01889
+FSCVX,Nuveen Small Cap Value C,Small Value,1999-01-29,1.95,other class,543,0.00571
+FSEIX,Nuveen Mid Cap Value Opportunities I,Mid-Cap Value,1994-02-04,0.88,kept,402,0.00085
+FSGAX,Franklin Small-Mid Cap Growth Adv,Mid-Cap Growth,1996-12-31,0.6,kept,485,0.00313
+FSGRX,Franklin Small Cap Growth A,Small Growth,2000-04-28,1.07,other class,666,0.01189
+FSLCX,Fidelity Small Cap Stock,Small Blend,1998-03-12,0.86,bad data,594,0.01817
+FSLSX,Fidelity Value Strategies,Mid-Cap Value,1983-12-30,0.66,kept,403,0.00535
+FSLVX,Fidelity Stk Selec Lg Cp Val,Large Value,2001-11-15,0.81,kept,47,0.00462
+FSMRX,Franklin Small-Mid Cap Growth R,Mid-Cap Growth,2001-12-31,1.1,other class,485,0.00375
+FSMVX,Fidelity Mid Cap Value,Mid-Cap Value,2001-11-15,0.84,kept,408,0.00144
+FSOAX,Fidelity Advisor Value Strategies A,Mid-Cap Value,1993-12-31,0.96,other class,403,0.00627
+FSSAX,Franklin Small Cap Growth Adv,Small Growth,2000-04-28,0.82,kept,666,0.00605
+FSSRX,Franklin Small Cap Growth R,Small Growth,2001-12-31,1.32,other class,666,
+FSTKX,Federated Hermes MDT Large Cap Value Svc,Large Value,1982-03-31,0.99,kept,48,0.00464
+FSTUX,Invesco Dividend Income Investor,Large Value,1986-05-30,0.92,kept,49,0.00177
+FTQGX,Fidelity Focused Stock,Large Growth,1996-11-12,0.69,kept,315,0.0042
+FTRNX,Fidelity Trend,Large Growth,1980-01-02,0.74,bad data,316,0.01491
+FVADX,Franklin Small Cap Value Adv,Small Value,1996-12-31,0.72,kept,542,0.00232
+FVALX,Forester Value N,Large Value,1999-09-10,1.27,kept,50,0.00119
+FVCSX,Fidelity Advisor Value Strategies C,Mid-Cap Value,1993-12-31,1.71,other class,403,0.00683
+GABAX,Gabelli Asset AAA,Large Blend,1986-02-28,1.35,kept,166,0.00364
+GABBX,Gabelli Dividend Growth AAA,Large Value,1999-08-26,1.94,bad data,51,0.01015
+GABEX,Gabelli Equity Income AAA,Large Value,1991-12-31,1.41,bad data,52,0.04169
+GABGX,Gabelli Growth AAA,Large Growth,1987-04-10,1.33,kept,317,0.00481
+GABSX,Gabelli Small Cap Growth AAA,Small Blend,1991-10-22,1.38,kept,595,0.00972
+GABVX,Gabelli Value 25 A,Mid-Cap Value,1989-09-29,1.47,kept,409,0.00287
+GCEQX,Green Century Equity Individual Investor,Large Blend,1995-09-13,1.2,kept,167,0.00017
+GCGIX,Goldman Sachs Large Cap Gr Insghts Instl,Large Growth,1997-05-01,0.54,kept,318,0.00712
+GCLSX,Goldman Sachs Large Cp Val Insghts Svc,Large Value,1998-12-31,1.06,bad data,53,0.02244
+GCMAX,Goldman Sachs Mid Cap Value A,Mid-Cap Blend,1997-08-15,1.19,bad data,447,0.01156
+GCMCX,Goldman Sachs Mid Cap Value C,Mid-Cap Blend,1997-08-15,1.94,bad data,447,0.08615
+GCSAX,Goldman Sachs Small Cap Eq Insghts A,Small Blend,1997-08-15,1.21,bad data,596,0.058
+GCSCX,Goldman Sachs Small Cap Eq Insghts C,Small Blend,1997-08-15,1.96,bad data,596,0.06085
+GCSIX,Goldman Sachs Small Cap Eq Insghts Instl,Small Blend,1997-08-15,0.85,bad data,596,0.05685
+GCSSX,Goldman Sachs Small Cap Eq Insghts Svc,Small Blend,1997-08-15,1.35,bad data,596,0.05845
+GCTAX,Goldman Sachs US Tax-Managed Eq A,Large Blend,2000-03-31,1.01,other class,168,0.00445
+GCTCX,Goldman Sachs US Tax-Managed Eq C,Large Blend,2000-03-31,1.76,other class,168,0.0044
+GCTIX,Goldman Sachs US Tax-Managed Eq Instl,Large Blend,2000-03-31,0.69,kept,168,0.00468
+GCTSX,Goldman Sachs US Tax-Managed Eq Svc,Large Blend,2000-03-31,1.19,other class,168,0.00442
+GCVAX,Goldman Sachs Large Cp Val Insghts A,Large Value,1998-12-31,0.92,bad data,53,0.02472
+GCVCX,Goldman Sachs Large Cp Val Insghts C,Large Value,1998-12-31,1.67,bad data,53,0.0247
+GCVIX,Goldman Sachs Large Cp Val Insghts Instl,Large Value,1998-12-31,0.56,bad data,53,0.02485
+GEGTX,Columbia Cornerstone Growth Inst,Large Growth,1990-12-14,0.71,kept,319,0.00347
+GEQYX,GuideStone Funds Equity Index Instl,Large Blend,2001-08-27,0.12,index,,
+GEQZX,GuideStone Funds Equity Index Investor,Large Blend,2001-08-27,0.39,index,,
+GETGX,Victory Sycamore Established Value R,Mid-Cap Value,1983-08-16,1.08,other class,410,0.00112
+GFACX,American Funds Growth Fd of Amer C,Large Growth,2001-03-15,1.33,other class,272,0.00451
+GFAFX,American Funds Growth Fd of Amer F-1,Large Growth,2001-03-15,0.65,other class,272,0.00409
+GGEYX,GuideStone Funds Growth Equity Instl,Large Growth,2001-08-27,0.64,bad data,320,0.09581
+GGEZX,GuideStone Funds Growth Equity Investor,Large Growth,2001-08-27,0.89,bad data,320,0.01807
+GGOAX,Goldman Sachs Mid Cap Growth A,Mid-Cap Growth,1999-05-24,1.15,other class,486,0.00795
+GGOCX,Goldman Sachs Mid Cap Growth C,Mid-Cap Growth,1999-05-24,1.9,other class,486,16.70283
+GGOIX,Goldman Sachs Mid Cap Growth Instl,Mid-Cap Growth,1999-05-24,0.85,kept,486,0.008
+GGOSX,Goldman Sachs Mid Cap Growth Svc,Mid-Cap Growth,1999-05-24,1.35,other class,486,0.00837
+GILAX,Lord Abbett Fundamental Equity C,Large Value,1993-12-31,1.68,other class,54,0.00171
+GLCCX,Goldman Sachs Large Cap Gr Insghts C,Large Growth,1997-08-15,1.65,other class,318,0.00941
+GLCGX,Goldman Sachs Large Cap Gr Insghts A,Large Growth,1997-04-30,0.9,other class,318,0.00746
+GMLGX,GuideMark Large Cap Core Service,Large Blend,2001-06-29,0.88,kept,169,0.0084
+GMRAX,Nationwide Small Cap Index A,Small Blend,1999-12-29,0.67,index,,
+GMRIX,Nationwide Small Cap Index R6,Small Blend,1999-12-29,0.26,index,,
+GMSMX,GuideMark Small/Mid Cap Core Service,Small Blend,2001-06-29,1.15,kept,597,0.00165
+GMUEX,GMO US Equity III,Large Value,1985-09-18,0.49,kept,55,0.00325
+GMXAX,Nationwide Mid Cap Market Idx A,Mid-Cap Blend,1999-12-29,0.65,index,,
+GMXIX,Nationwide Mid Cap Market Idx R6,Mid-Cap Blend,1999-12-29,0.25,index,,
+GOGFX,Victory Sycamore Small Company Opp R,Small Value,1983-08-16,1.44,other class,544,0.00212
+GPAFX,Victory RS Large Cap Alpha A,Large Value,1980-01-02,0.89,kept,56,0.00318
+GRINX,Victory Diversified Stock R,Large Blend,1996-06-28,1.33,other class,170,0.00326
+GRISX,Nationwide S&P 500 Index Instl Svc,Large Blend,1998-10-30,0.43,index,,
+GRMAX,Nationwide S&P 500 Index A,Large Blend,1999-12-29,0.57,index,,
+GRMIX,Nationwide S&P 500 Index R6,Large Blend,1999-12-30,0.18,index,,
+GRMSX,Nationwide S&P 500 Index Svc,Large Blend,1998-10-30,0.58,index,,
+GRSPX,Cromwell Greenspring Mid Cap Instl,Mid-Cap Blend,1986-01-02,1.13,bad data,448,0.02154
+GSCGX,Goldman Sachs Large Cap Equity A,Large Blend,1990-04-20,1.0,other class,171,0.00497
+GSCLX,Goldman Sachs Large Cap Gr Insghts Svc,Large Growth,1997-04-30,1.04,other class,318,0.00771
+GSCYX,GuideStone Funds Small Cap Equity Instl,Small Blend,2001-08-27,0.87,bad data,598,0.3757
+GSCZX,GuideStone Funds Small Cap Equity Inv,Small Blend,2001-08-27,1.15,bad data,598,0.11654
+GSELX,Goldman Sachs US Equity Insights Instl,Large Blend,1995-06-15,0.56,kept,172,0.00518
+GSESX,Goldman Sachs US Equity Insights Svc,Large Blend,1991-05-24,1.06,other class,172,0.00523
+GSFTX,Columbia Dividend Income Inst,Large Value,1998-03-04,0.64,kept,57,0.00806
+GSGCX,Goldman Sachs Equity Income C,Large Value,1997-08-15,1.74,other class,58,0.00252
+GSGRX,Goldman Sachs Equity Income A,Large Value,1993-02-04,0.99,other class,58,0.00451
+GSGSX,Goldman Sachs Equity Income Svc,Large Value,1993-02-05,1.19,other class,58,0.00415
+GSIIX,Goldman Sachs Equity Income Instl,Large Value,1996-05-31,0.69,kept,58,0.00726
+GSLAX,Goldman Sachs Large Cap Value A,Large Value,1999-12-15,1.0,kept,59,0.00792
+GSLIX,Goldman Sachs Large Cap Value Instl,Large Value,1999-12-15,0.7,other class,59,0.11437
+GSMCX,Goldman Sachs Mid Cap Value Instl,Mid-Cap Blend,1995-07-31,0.84,bad data,447,0.08473
+GSMSX,Goldman Sachs Mid Cap Value Svc,Mid-Cap Blend,1997-07-18,1.34,bad data,447,0.08521
+GSPCX,Goldman Sachs Large Cap Equity C,Large Blend,1997-08-15,1.75,other class,171,0.00629
+GSPIX,Goldman Sachs Large Cap Equity Instl,Large Blend,1997-08-15,0.7,kept,171,0.00484
+GSPSX,Goldman Sachs Large Cap Equity Svc,Large Blend,1997-08-15,1.2,other class,171,0.00532
+GSSCX,Goldman Sachs Small Cap Value C,Small Value,1997-08-15,2.01,bad data,545,0.01931
+GSSIX,Goldman Sachs Small Cap Value Inst,Small Value,1997-08-15,0.97,bad data,545,0.01594
+GSSMX,Goldman Sachs Small Cap Value A,Small Value,1995-10-26,1.26,bad data,545,0.07428
+GSSQX,Goldman Sachs US Equity Insights A,Large Blend,1991-05-24,0.92,other class,172,0.00541
+GSSSX,Goldman Sachs Small Cap Value Svc,Small Value,1997-08-15,1.47,bad data,545,0.01679
+GSUSX,Goldman Sachs US Equity Insights C,Large Blend,1997-08-15,1.67,other class,172,0.00563
+GSVCX,Goldman Sachs Large Cap Value C,Large Value,1999-12-15,1.75,other class,59,0.0081
+GSVSX,Goldman Sachs Large Cap Value Svc,Large Value,1999-12-15,1.2,other class,59,0.11669
+GSXAX,abrdn US Small Cap Equity A,Small Blend,1998-10-30,1.35,bad data,599,0.19867
+GSXCX,abrdn US Small Cap Equity C,Small Blend,2001-02-28,1.95,bad data,599,0.20984
+GSXIX,abrdn US Small Cap Equity Inst Svc,Small Blend,1998-10-30,1.11,bad data,599,0.19511
+GTCSX,Glenmede Small Cap Equity Adv,Small Blend,1991-02-28,0.92,other class,600,0.00401
+GTSAX,Invesco Small Cap Growth A,Small Growth,1995-10-18,1.17,bad data,668,0.01619
+GTSCX,Glenmede Small Cap Equity Instl,Small Blend,1997-12-31,0.72,kept,600,0.00397
+GTSDX,Invesco Small Cap Growth C,Small Growth,1999-04-30,1.88,bad data,668,0.0461
+GVCCX,Gabelli Value 25 C,Mid-Cap Value,2000-02-29,2.22,other class,409,0.07108
+GVEQX,Government Street Equity,Large Blend,1991-05-31,0.88,kept,173,0.00133
+GVEYX,GuideStone Funds Value Equity Instl,Large Value,2001-08-27,0.66,bad data,60,0.17344
+GVEZX,GuideStone Funds Value Equity Investor,Large Value,2001-08-27,0.93,bad data,60,0.10591
+GWETX,AMG GW&K Small Cap Core N,Small Blend,1996-12-11,1.3,bad data,601,0.1204
+GXXAX,abrdn US Sustainable Leaders A,Large Growth,2000-06-30,1.19,bad data,321,0.17625
+HACAX,Harbor Capital Appreciation Instl,Large Growth,1987-12-29,0.67,kept,322,0.00308
+HAGAX,Carillon Eagle Mid Cap Growth A,Mid-Cap Growth,1998-08-20,1.05,bad data,487,0.01159
+HAGCX,Carillon Eagle Mid Cap Growth C,Mid-Cap Growth,1998-08-20,1.75,bad data,487,0.0168
+HAIAX,Hartford Core Equity A,Large Blend,1998-04-30,0.7,other class,174,0.0013
+HASCX,Harbor Small Cap Value Instl,Small Blend,2001-12-14,0.88,kept,602,0.00196
+HASGX,Harbor Small Cap Growth Instl,Small Growth,2000-10-31,0.88,kept,669,0.00634
+HAVLX,Harbor Large Cap Value Instl,Large Value,1987-12-29,0.69,kept,61,0.00188
+HBGIX,Hartford Disciplined Equity HLS IB,Large Blend,1998-05-29,0.85,bad data,175,0.05689
+HBMCX,Hartford MidCap HLS IB,Mid-Cap Growth,1999-11-09,1.01,bad data,488,0.17321
+HCACX,Hartford Capital Appreciation C,Large Blend,1998-07-31,1.86,other class,176,0.00598
+HCAYX,Hartford Capital Appreciation Y,Large Blend,1996-07-22,0.81,kept,176,0.00454
+HCMAX,Hillman Value,Large Value,2001-01-31,0.95,bad data,62,0.082
+HDGBX,Hartford Dividend and Growth HLS IB,Large Value,1998-03-31,0.91,bad data,63,0.75655
+HDGCX,Hartford Dividend and Growth C,Large Value,1998-07-31,1.74,other class,64,0.00193
+HDGYX,Hartford Dividend and Growth Y,Large Value,1996-07-22,0.74,kept,64,0.00595
+HDMBX,Hartford Small Company HLS IB,Small Growth,1998-03-31,1.06,bad data,670,0.19498
+HDPMX,Hodges Investor,Mid-Cap Blend,1992-10-09,1.19,kept,449,0.00206
+HEQFX,Monteagle Opportunity Equity Inv,Mid-Cap Blend,1998-06-10,1.81,kept,450,0.00986
+HFCGX,Hennessy Cornerstone Growth Investor,Small Blend,1996-11-01,1.32,bad data,603,0.01047
+HFCSX,Hennessy Focus Investor,Mid-Cap Blend,1996-12-31,1.48,bad data,451,0.10876
+HFCVX,Hennessy Cornerstone Value Investor,Large Value,1996-11-01,1.21,kept,65,0.00161
+HFMCX,Hartford MidCap A,Mid-Cap Growth,1997-12-31,1.13,other class,489,0.00357
+HGICX,Hartford Core Equity C,Large Blend,1998-07-31,1.46,other class,174,0.00107
+HGIYX,Hartford Core Equity Y,Large Blend,1998-04-30,0.45,kept,174,0.00085
+HIACX,Hartford Capital Appreciation HLS IA,Large Blend,1984-03-30,0.68,bad data,177,0.18639
+HIADX,Hartford Dividend and Growth HLS IA,Large Value,1994-03-09,0.66,bad data,63,0.08624
+HIAGX,Hartford Disciplined Equity HLS IA,Large Blend,1998-05-29,0.6,bad data,175,0.05584
+HIASX,Hartford Small Company HLS IA,Small Growth,1996-08-09,0.81,bad data,670,0.188
+HIBCX,Hartford Capital Appreciation HLS IB,Large Blend,1998-03-31,0.93,bad data,177,0.18722
+HIBSX,Hartford Stock HLS IB,Large Blend,1998-03-31,0.77,bad data,178,0.15318
+HIGCX,Carillon Eagle Growth & Income C,Large Value,1995-03-31,1.71,other class,66,0.0026
+HIMCX,Hartford MidCap HLS IA,Mid-Cap Growth,1997-07-14,0.76,bad data,488,0.17239
+HISCX,Hartford Small Cap Growth HLS IA,Small Growth,1994-05-02,0.66,bad data,671,0.20099
+HLEIX,JPMorgan Equity Index I,Large Blend,1991-07-02,0.2,index,,
+HLGEX,JPMorgan Mid Cap Growth I,Mid-Cap Growth,1989-03-02,0.79,kept,490,0.00739
+HLIEX,JPMorgan Equity Income I,Large Value,1987-06-30,0.69,kept,67,0.00266
+HLQVX,JPMorgan Large Cap Value I,Large Value,1991-02-28,0.69,kept,68,0.00651
+HMDCX,Hartford MidCap C,Mid-Cap Growth,1998-07-31,1.91,other class,489,1.0512
+HMDYX,Hartford MidCap Y,Mid-Cap Growth,1997-12-31,0.86,kept,489,0.00236
+HMVAX,Hartford MidCap Value A,Mid-Cap Value,2001-04-30,1.13,other class,411,0.00264
+HMVCX,Hartford MidCap Value C,Mid-Cap Value,2001-04-30,1.97,other class,411,0.00298
+HMVYX,Hartford MidCap Value Y,Mid-Cap Value,2001-04-30,0.86,kept,411,0.00254
+HNASX,Homestead Growth,Large Growth,2001-01-23,0.79,bad data,323,0.08774
+HOVLX,Homestead Value,Large Value,1990-11-19,0.61,kept,69,0.00905
+HRCVX,Carillon Eagle Growth & Income A,Large Value,1986-12-17,0.97,kept,66,0.00425
+HRSCX,Carillon Eagle Small Cap Growth A,Small Growth,1993-05-07,1.18,bad data,672,0.01582
+HRTVX,Heartland Value Investor,Small Value,1984-12-28,1.09,bad data,546,0.04046
+HRVIX,Heartland Value Plus Investor,Small Value,1993-10-26,1.22,bad data,547,0.03372
+HSCCX,Carillon Eagle Small Cap Growth C,Small Growth,1995-03-31,1.87,bad data,672,0.04417
+HSCSX,Homestead Small Company Stock,Small Blend,1998-03-04,1.09,kept,604,0.00309
+HSCYX,Hartford Small Company Y,Small Growth,1996-07-22,0.99,kept,673,0.00406
+HSMCX,Hartford Small Company C,Small Growth,1998-07-31,2.13,other class,673,1.73043
+HSTAX,Hartford Stock HLS IA,Large Blend,1977-08-31,0.52,bad data,178,0.1534
+HSTIX,Homestead Stock Index,Large Blend,1999-10-29,0.44,index,,
+HWLAX,Hotchkis & Wiley Large Cap Fdml Value A,Large Value,2001-10-26,1.19,bad data,70,0.06668
+HWLIX,Hotchkis & Wiley Large Cap Fdml Value I,Large Value,1987-06-24,0.97,bad data,70,0.06741
+HWMAX,Hotchkis & Wiley Mid-Cap Value A,Mid-Cap Value,2000-12-29,1.2,other class,412,0.003
+HWMIX,Hotchkis & Wiley Mid-Cap Value I,Mid-Cap Value,1996-12-31,0.99,kept,412,0.00302
+HWSAX,Hotchkis & Wiley Small Cap Value A,Small Value,2000-10-06,1.23,other class,548,0.00216
+HWSIX,Hotchkis & Wiley Small Cap Value I,Small Value,1985-09-20,1.01,kept,548,0.00217
+IALAX,Transamerica Capital Growth A,Large Growth,1999-02-26,1.09,bad data,324,0.01021
+IAXAX,VY T. Rowe Price Divers Mid Cap Gr A,Mid-Cap Growth,2001-12-10,1.3,bad data,491,0.01963
+IAXIX,VY T. Rowe Price Divers Mid Cap Gr I,Mid-Cap Growth,2001-12-10,0.8,bad data,491,0.02073
+IAXSX,VY T. Rowe Price Divers Mid Cap Gr S,Mid-Cap Growth,2001-12-10,1.05,bad data,491,0.01952
+ICSCX,William Blair Small Cap Value I,Small Value,1999-09-30,0.89,bad data,549,0.22751
+IGIAX,Integrity Growth & Income Fund A,Large Blend,1994-12-30,1.24,kept,179,0.00419
+IGOWX,Voya Large-Cap Growth W,Large Growth,1997-07-15,0.67,kept,325,0.00502
+IHGIX,Hartford Dividend and Growth A,Large Value,1996-07-22,0.96,other class,64,0.00195
+IHSAX,Hartford Small Company A,Small Growth,1996-07-22,1.3,other class,673,0.00535
+IIMOX,Voya MidCap Opportunities Port I,Mid-Cap Growth,2001-05-30,0.83,other class,492,0.02411
+IIVAX,Transamerica Small/Mid Cap Value A,Mid-Cap Value,2001-03-30,1.2,kept,413,0.00301
+IIVGX,Voya Growth and Income Port I,Large Blend,1980-01-02,0.67,bad data,180,0.01717
+IMANX,Iman K,Large Growth,2000-06-30,0.99,kept,326,0.00197
+IMSCX,IMS Capital Value,Large Blend,1996-07-31,1.74,bad data,181,0.08908
+INDZX,Columbia Intrinsic Value A,Large Value,1990-10-15,0.97,kept,9,0.00186
+INUTX,Columbia Dividend Opportunity A,Large Value,1988-07-29,1.0,bad data,8,0.01055
+IPLIX,Voya Index Plus LargeCap Port I,Large Blend,1996-09-17,0.55,index,,
+IPLSX,Voya Index Plus LargeCap Port S,Large Blend,1996-09-16,0.8,index,,
+IPMIX,Voya Index Plus MidCap Port I,Mid-Cap Blend,1997-12-17,0.6,index,,
+IPMSX,Voya Index Plus MidCap Port S,Mid-Cap Blend,2001-07-12,0.85,index,,
+IPSIX,Voya Index Plus SmallCap Port I,Small Blend,1997-12-22,0.6,index,,
+IPSSX,Voya Index Plus SmallCap Port S,Small Blend,2001-07-12,0.85,index,,
+ISBAX,VY Columbia Contrarian Core A,Large Blend,2001-12-10,1.21,other class,182,0.00574
+ISCSX,VY Columbia Contrarian Core S,Large Blend,2001-12-10,0.96,other class,182,0.00616
+ISFIX,VY Columbia Contrarian Core I,Large Blend,2001-12-10,0.71,kept,182,0.00577
+ISMOX,Voya MidCap Opportunities Port S,Mid-Cap Growth,2001-04-30,1.08,other class,492,0.03406
+ITHAX,Hartford Capital Appreciation A,Large Blend,1996-07-22,1.05,other class,176,0.00503
+IUTCX,Invesco Dividend Income C,Large Value,2000-02-14,1.67,other class,49,0.00301
+IVCSX,Voya Small Company Port I,Small Blend,1996-12-30,0.87,bad data,605,0.162
+IVGSX,VY Invesco Growth and Income S,Large Value,1993-10-12,0.9,other class,4,0.0028
+IVPOX,Voya SmallCap Opportunities Port S,Small Growth,2001-05-03,1.17,bad data,674,0.09825
+IVPSX,Voya Small Company Port S,Small Blend,2001-10-31,1.12,bad data,605,0.16125
+IVSOX,Voya SmallCap Opportunities Port I,Small Growth,2001-05-31,0.92,bad data,674,0.09696
+JAAGX,Janus Henderson VIT Enterprise Instl,Mid-Cap Growth,1993-09-13,0.72,kept,493,0.00547
+JACAX,Janus Henderson VIT Forty Instl,Large Growth,1997-04-30,0.62,bad data,327,0.01292
+JACNX,Janus Henderson Contrarian D,Mid-Cap Blend,2000-03-01,0.65,bad data,452,0.11264
+JADGX,Janus Henderson Growth And Income S,Large Blend,2001-05-03,1.12,bad data,183,
+JAENX,Janus Henderson Enterprise T,Mid-Cap Growth,1992-08-31,0.91,other class,493,0.00326
+JAGIX,Janus Henderson Growth And Income T,Large Blend,1991-05-17,0.87,bad data,183,0.01371
+JAGRX,Janus Henderson VIT Research Instl,Large Growth,1993-09-13,0.82,kept,328,0.00669
+JAMCX,JPMorgan Mid Cap Value A,Mid-Cap Value,2001-04-27,1.04,bad data,407,0.01055
+JAMEX,Jamestown Equity,Large Blend,1992-11-30,0.99,bad data,184,0.03844
+JAMRX,Janus Henderson Research T,Large Growth,1993-04-30,0.96,other class,329,0.0036
+JAMVX,Janus Henderson VIT Mid Cap Value Instl,Mid-Cap Value,2000-05-05,0.83,bad data,414,
+JANEX,Janus Henderson Enterprise D,Mid-Cap Growth,1992-09-01,0.79,other class,493,0.00327
+JANVX,Janus Henderson Venture D,Small Growth,1985-04-30,0.79,other class,675,0.21157
+JARTX,Janus Henderson Forty S,Large Growth,1997-04-30,1.05,bad data,330,0.01158
+JASCX,James Small Cap,Small Blend,1998-10-02,1.51,bad data,606,0.0273
+JAVTX,Janus Henderson Venture T,Small Growth,1985-04-30,0.92,kept,675,0.00447
+JCMVX,JPMorgan Mid Cap Value C,Mid-Cap Value,2001-04-27,1.54,bad data,407,0.01391
+JDEAX,JPMorgan US Research Enhanced Equity A,Large Blend,2001-09-28,0.6,other class,185,0.00556
+JDESX,JPMorgan US Research Enhanced Equity I,Large Blend,1997-12-31,0.35,kept,185,0.00369
+JDSCX,JPMorgan Small Cap Blend I,Small Blend,1999-04-05,0.89,other class,607,0.01404
+JECIX,John Hancock Variable Insurance Trust - Mid Cap Index Trust,Mid-Cap Blend,2000-05-01,,index,,
+JENSX,Jensen Quality Growth J,Large Blend,1992-07-31,0.89,kept,186,0.00306
+JESIX,John Hancock Variable Insurance Trust - Small Cap Index Trust,Small Blend,2000-05-01,,index,,
+JETSX,John Hancock Variable Insurance Trust - Total Stock Market Index Trust,Large Blend,2000-05-01,,index,,
+JGRTX,Janus Henderson Enterprise S,Mid-Cap Growth,1999-11-12,1.16,other class,493,
+JHLVX,JHancock Fundamental Large Cap Core C,Large Blend,1998-04-30,1.76,other class,187,0.00233
+JLVIX,JHancock Fundamental Large Cap Core I,Large Blend,2001-02-28,0.76,kept,187,0.00205
+JMCGX,Jacob Discovery Fd Inv,Small Blend,2001-04-30,2.3,other class,608,0.00638
+JMCVX,Janus Henderson Mid Cap Value T,Mid-Cap Value,1998-08-12,0.8,bad data,415,0.09632
+JMIGX,Jacob Discovery Fd Instl,Small Blend,1997-12-31,2.0,kept,608,0.00658
+JMUEX,JPMorgan US Equity L,Large Blend,1993-09-17,0.55,bad data,188,0.01528
+JMVSX,JPMorgan Mid Cap Value I,Mid-Cap Value,2001-10-31,0.79,bad data,407,0.01039
+JNGIX,Janus Henderson Growth And Income D,Large Blend,1991-05-17,0.74,bad data,183,0.10311
+JNRFX,Janus Henderson Research D,Large Growth,1993-05-04,0.83,kept,329,0.00559
+JOPPX,Johnson Opportunity,Small Blend,1994-05-16,0.9,bad data,609,0.13792
+JSCSX,JPMorgan US Small Company I,Small Blend,1985-06-27,0.89,bad data,610,0.0158
+JSCVX,Janus Henderson Small Cap Value T,Small Value,1987-10-21,0.84,bad data,550,0.04624
+JSIGX,Jacob Innovation Institutional,Small Growth,1997-04-11,2.96,bad data,676,
+JSIVX,Janus Henderson Small Cap Value L,Small Value,1985-02-14,0.8,bad data,550,0.04569
+JSVAX,Janus Henderson Contrarian T,Mid-Cap Blend,2000-02-29,0.77,bad data,452,0.01134
+JUEAX,JPMorgan US Equity A,Large Blend,2001-09-07,0.94,bad data,188,0.01509
+JUECX,JPMorgan US Equity C,Large Blend,2001-09-07,1.44,bad data,188,0.01531
+JUESX,JPMorgan US Equity I,Large Blend,1985-06-27,0.69,bad data,188,0.01516
+JUSSX,JPMorgan US Small Company L,Small Blend,1993-07-19,0.82,bad data,610,0.01588
+JVLAX,JHancock Disciplined Value A,Large Value,1997-01-16,0.95,bad data,71,
+JVLIX,JHancock Disciplined Value I,Large Value,1996-12-31,0.7,bad data,71,0.01499
+JVMAX,JHancock Disciplined Value Mid Cap A,Mid-Cap Value,1997-05-30,1.1,other class,416,0.00159
+JVMIX,JHancock Disciplined Value Mid Cap I,Mid-Cap Value,1997-06-02,0.85,kept,416,0.00154
+KAUAX,Federated Hermes Kaufmann A,Mid-Cap Growth,2001-04-23,1.96,other class,494,0.01694
+KAUCX,Federated Hermes Kaufmann C,Mid-Cap Growth,2001-04-23,2.46,other class,494,0.00667
+KAUFX,Federated Hermes Kaufmann R,Mid-Cap Growth,1986-02-21,1.96,kept,494,0.00769
+KDHAX,DWS CROCI Equity Dividend A,Large Value,1988-03-18,1.02,kept,72,0.00222
+KDHCX,DWS CROCI Equity Dividend C,Large Value,1995-09-11,1.81,other class,72,0.00214
+KMVAX,Kirr Marbach Partners Value,Mid-Cap Blend,1998-12-31,1.25,bad data,453,0.01142
+KNPAX,Kinetics Paradigm Adv A,Mid-Cap Growth,2001-04-26,1.89,other class,495,0.00352
+KSCOX,Kinetics Small Cap Opportunities No Load,Small Growth,2000-03-20,1.64,bad data,677,0.01139
+KSOAX,Kinetics Small Cap Opportunities Adv A,Small Growth,2001-12-27,1.89,bad data,677,0.01076
+LACAX,Columbia Acorn A,Mid-Cap Growth,2000-10-13,1.08,other class,466,0.00622
+LADCX,Lord Abbett Developing Growth C,Small Growth,1996-07-31,1.66,other class,678,0.00854
+LADPX,Lord Abbett Developing Growth P,Small Growth,1997-10-30,1.11,other class,678,0.00599
+LADYX,Lord Abbett Developing Growth I,Small Growth,1997-12-29,0.66,kept,678,0.00477
+LAFCX,Lord Abbett Affiliated C,Large Value,1996-07-31,1.44,other class,73,0.005
+LAFFX,Lord Abbett Affiliated A,Large Value,1980-01-02,0.69,other class,73,0.00448
+LAFPX,Lord Abbett Affiliated P,Large Value,1997-11-24,0.89,other class,73,0.00438
+LAFYX,Lord Abbett Affiliated I,Large Value,1998-03-26,0.44,kept,73,0.00121
+LAGWX,Lord Abbett Developing Growth A,Small Growth,1980-01-02,0.91,other class,678,0.00571
+LAMAX,Lord Abbett Dividend Growth A,Large Blend,2001-12-19,0.89,bad data,189,0.02246
+LAMCX,Lord Abbett Dividend Growth C,Large Blend,2001-12-19,1.64,bad data,189,0.0228
+LAMPX,Lord Abbett Dividend Growth P,Large Blend,2001-12-27,1.09,bad data,189,0.0222
+LAMYX,Lord Abbett Dividend Growth I,Large Blend,2001-12-27,0.64,bad data,189,0.02205
+LAVLX,Lord Abbett Mid Cap Stock A,Mid-Cap Value,1983-06-28,1.01,other class,417,0.00311
+LAVPX,Lord Abbett Fundamental Equity P,Large Value,2001-08-14,1.13,other class,54,0.01852
+LCCAX,Columbia Contrarian Core A,Large Blend,1998-10-30,0.98,other class,190,0.00135
+LCGFX,William Blair Large Cap Growth I,Large Growth,1999-12-28,0.65,kept,331,0.00298
+LCGNX,William Blair Large Cap Growth N,Large Growth,1999-12-28,0.9,other class,331,0.00317
+LCGRX,Loomis Sayles Small Cap Growth Retail,Small Growth,1996-12-31,1.18,other class,679,0.00749
+LDFVX,Lord Abbett Fundamental Equity A,Large Value,1996-07-15,0.93,kept,54,0.00173
+LEGAX,Columbia Cornerstone Growth A,Large Growth,1998-10-30,0.96,other class,319,0.00357
+LEICX,Federated Hermes Strategic Div Gr C,Large Value,1993-05-03,1.9,other class,74,0.00434
+LEIFX,Federated Hermes Strategic Div Gr A,Large Value,1986-11-19,1.12,kept,74,0.0044
+LEXCX,Voya Corporate Leaders Trust B,Large Value,1986-01-02,0.4,bad data,75,0.01643
+LFEIX,Federated Hermes Strategic Div Gr F,Large Value,1993-11-12,1.38,other class,74,0.00445
+LGASX,ClearBridge Smaller Companies FI,Small Blend,2001-07-23,1.07,other class,611,
+LGILX,Schwab Large Cap Growth Opportunities,Large Growth,1997-10-15,0.74,kept,332,0.00827
+LGOPX,Lord Abbett Growth Opportunities P,Mid-Cap Growth,2000-08-10,1.16,other class,496,0.02816
+LGRRX,Loomis Sayles Growth A,Large Growth,1996-12-31,0.9,other class,333,0.00312
+LIACX,Columbia Acorn C,Mid-Cap Growth,2000-10-13,1.83,other class,466,0.00835
+LKEQX,LKCM Equity,Large Blend,1995-12-29,0.81,kept,191,0.00592
+LKSCX,LKCM Small Cap Equity Instl,Small Growth,1994-07-14,1.01,kept,680,0.00141
+LLPFX,Longleaf Partners,Mid-Cap Value,1987-04-08,0.79,kept,418,0.00258
+LLSCX,Longleaf Partners Small-Cap,Small Blend,1988-12-28,0.95,kept,612,0.0028
+LMASX,ClearBridge Smaller Companies C,Small Blend,1985-12-30,1.85,kept,611,0.00446
+LMCCX,Lord Abbett Mid Cap Stock C,Mid-Cap Value,1997-04-30,1.76,other class,417,0.00315
+LMCPX,Lord Abbett Mid Cap Stock P,Mid-Cap Value,1997-11-24,1.21,other class,417,0.00314
+LMCYX,Lord Abbett Mid Cap Stock I,Mid-Cap Value,1999-04-30,0.76,kept,417,0.0031
+LMGAX,Lord Abbett Growth Opportunities A,Mid-Cap Growth,1995-07-28,0.96,other class,496,0.02744
+LMGCX,Lord Abbett Growth Opportunities C,Mid-Cap Growth,1998-10-13,1.71,kept,496,0.00437
+LMGYX,Lord Abbett Growth Opportunities I,Mid-Cap Growth,1998-10-13,0.71,other class,496,0.02275
+LMIYX,Lord Abbett Micro Cap Growth I,Small Growth,1999-07-09,1.12,bad data,681,0.43787
+LMNOX,Patient Opportunity I,Mid-Cap Value,2000-06-26,1.39,other class,419,0.09155
+LMNSX,ClearBridge Smaller Companies I,Small Blend,1994-11-30,0.85,other class,611,0.17514
+LMNVX,ClearBridge Value I,Large Value,1994-12-01,0.76,kept,76,0.00237
+LMOPX,Patient Opportunity C,Mid-Cap Value,1999-12-30,2.44,kept,419,0.001
+LMSIX,Franklin U.S. Small Cap Equity I,Small Blend,2000-03-13,1.0,bad data,613,0.11748
+LMVFX,ClearBridge Value FI,Large Value,1999-06-10,1.11,other class,76,0.00237
+LMVTX,ClearBridge Value C,Large Value,1982-04-16,1.71,other class,76,0.0028
+LMVYX,Lord Abbett Focused Small Cap Value I,Small Value,1999-07-09,1.03,bad data,551,0.18169
+LOMAX,Edgar Lomax Value,Large Value,1997-12-12,0.69,bad data,77,0.09503
+LRSCX,Lord Abbett Small Cap Value A,Small Value,1995-12-13,1.21,other class,552,0.0051
+LRSPX,Lord Abbett Small Cap Value P,Small Value,1999-06-23,1.41,other class,552,0.09201
+LRSYX,Lord Abbett Small Cap Value I,Small Value,1997-12-29,0.96,kept,552,0.00476
+LSCRX,Loomis Sayles Small Cap Value Retail,Small Blend,1996-12-31,1.15,other class,614,0.00293
+LSGRX,Loomis Sayles Growth Y,Large Growth,1991-05-13,0.65,kept,333,0.00278
+LSSCX,Loomis Sayles Small Cap Value Instl,Small Blend,1991-05-13,0.9,kept,614,0.00299
+LSSIX,Loomis Sayles Small Cap Growth Instl,Small Growth,1996-12-31,0.93,kept,679,0.00719
+LSVAX,Loomis Sayles Small Cap Value Admin,Small Blend,1997-12-31,1.4,other class,614,0.12753
+LSVEX,LSV Value Equity,Mid-Cap Value,1999-03-31,0.67,bad data,420,0.01355
+LZCOX,Lazard US Small Cap Equity Select Open,Small Blend,1997-01-30,1.2,other class,615,0.00325
+LZSCX,Lazard US Small Cap Equity Select Instl,Small Blend,1991-10-30,0.95,kept,615,0.00321
+MABAX,BlackRock Large Cap Focus Value Instl,Large Value,1980-01-02,0.55,bad data,78,0.03174
+MACGX,Morgan Stanley Inst Discovery A,Mid-Cap Growth,1997-01-31,1.03,other class,497,0.00653
+MADVX,BlackRock Equity Dividend Instl,Large Value,1988-11-28,0.71,kept,79,0.00751
+MAFGX,BlackRock Capital Appreciation Instl,Large Growth,1996-06-20,0.67,other class,278,
+MAFOX,BlackRock Large Cap Focus Growth Instl,Large Growth,2000-03-03,0.67,kept,334,0.00383
+MALRX,BlackRock Advantage Large Cap Core Instl,Large Blend,1999-12-22,0.48,kept,192,0.00903
+MALVX,iShares Enhanced Large Cap Value Active ETF,Large Value,1999-12-22,,index,,
+MAPAX,NYLIM LACM Large Cap Value A,Large Value,1999-06-09,0.96,bad data,80,0.02402
+MARFX,BlackRock Mid-Cap Value Institutional,Mid-Cap Value,1995-01-31,0.75,bad data,421,0.20333
+MASKX,iShares Russell 2000 Small-Cap Idx Instl,Small Blend,1997-04-08,0.12,index,,
+MASPX,BlackRock Advantage SMID Cap Instl,Small Blend,1980-01-02,0.48,other class,616,0.07391
+MBCGX,MassMutual Blue Chip Growth A,Large Growth,2001-05-31,1.16,bad data,335,0.01414
+MBCLX,MassMutual Blue Chip Growth Adm,Large Growth,2001-05-31,0.96,bad data,335,0.01433
+MBCSX,MassMutual Blue Chip Growth R5,Large Growth,2001-05-31,0.76,bad data,335,0.01342
+MBCYX,MassMutual Blue Chip Growth Svc,Large Growth,2001-05-31,0.86,bad data,335,0.01355
+MCBAX,BlackRock Large Cap Focus Value Inv C,Large Value,1994-10-21,1.64,bad data,78,0.02644
+MCBVX,MFS Mid Cap Value B,Mid-Cap Value,2001-10-31,1.72,other class,422,0.00138
+MCDVX,BlackRock Equity Dividend Inv C,Large Value,1994-10-21,1.7,other class,79,0.00569
+MCFGX,BlackRock Capital Appreciation Inv C,Large Growth,1996-06-20,1.67,other class,278,0.05406
+MCFOX,BlackRock Large Cap Focus Growth Inv C,Large Growth,2000-03-03,1.67,other class,334,0.00906
+MCGFX,AMG GW&K Small Cap Growth N,Small Growth,1994-11-02,0.9,bad data,682,0.02307
+MCGIX,AMG GW&K Small Cap Growth I,Small Growth,1996-06-28,0.73,bad data,682,0.02306
+MCLRX,BlackRock Advantage Large Cap Core Inv C,Large Blend,1999-12-22,1.48,other class,192,0.0094
+MCRFX,BlackRock Mid-Cap Value Investor C,Mid-Cap Value,1995-01-31,1.75,bad data,421,0.19536
+MCSPX,BlackRock Advantage SMID Cap Inv C,Small Blend,1994-10-21,1.48,other class,616,0.06216
+MCVIX,MFS Mid Cap Value I,Mid-Cap Value,2001-10-31,0.72,kept,422,0.00147
+MDBAX,BlackRock Large Cap Focus Value Inv A,Large Value,1994-10-21,0.81,bad data,78,0.02563
+MDDVX,BlackRock Equity Dividend Inv A,Large Value,1994-10-21,0.94,other class,79,0.00711
+MDFGX,BlackRock Capital Appreciation Inv A,Large Growth,1996-06-20,0.92,other class,278,0.05423
+MDFOX,BlackRock Large Cap Focus Growth Inv A,Large Growth,2000-03-03,0.92,other class,334,0.00305
+MDLRX,BlackRock Advantage Large Cap Core Inv A,Large Blend,1999-12-22,0.73,other class,192,0.00911
+MDPIX,ProFunds Mid Cap Inv,Mid-Cap Blend,2001-08-31,1.78,index,,
+MDPSX,ProFunds Mid Cap Svc,Mid-Cap Blend,2001-08-31,2.78,index,,
+MDRFX,BlackRock Mid-Cap Value Investor A,Mid-Cap Value,1995-01-31,1.0,bad data,421,0.20135
+MDSKX,iShares Russell 2000 Small-Cap Idx Inv A,Small Blend,1997-04-08,0.37,index,,
+MDSPX,BlackRock Advantage SMID Cap Inv A,Small Blend,1994-10-21,0.73,kept,616,0.00387
+MEFAX,MassMutual Mid Cap Growth A,Mid-Cap Growth,2000-05-31,1.16,other class,498,0.00893
+MEFOX,Meehan Focus,Large Blend,1999-12-09,1.01,bad data,193,0.05085
+MEFYX,MassMutual Mid Cap Growth Svc,Mid-Cap Growth,2000-06-01,0.86,other class,498,0.00875
+MEGBX,MFS Growth B,Large Growth,1986-12-29,1.61,other class,336,0.00138
+MEIAX,MFS Value A,Large Value,1995-12-29,0.79,kept,81,0.00606
+MEICX,MFS Value C,Large Value,1997-11-04,1.54,other class,81,0.00219
+MEIIX,MFS Value I,Large Value,1996-12-31,0.54,other class,81,0.01521
+MEQFX,AMG River Road Large Cap Value Select I,Large Value,1992-08-14,0.64,bad data,82,0.1191
+MERAX,Madison Mid Cap A,Mid-Cap Blend,2000-03-20,1.15,bad data,454,
+MERDX,Meridian Growth Legacy,Small Growth,1984-07-31,0.96,bad data,683,0.0115
+MFEBX,MFS Value B,Large Value,1997-11-04,1.54,other class,81,0.00217
+MFECX,MFS Growth C,Large Growth,1996-03-29,1.61,other class,336,0.00123
+MFEGX,MFS Growth A,Large Growth,1993-09-13,0.86,other class,336,0.00102
+MFEIX,MFS Growth I,Large Growth,1996-12-31,0.61,kept,336,0.00113
+MFOCX,Marsico Focus,Large Growth,1997-12-31,1.18,bad data,337,0.02252
+MFRBX,MFS Research B,Large Blend,1993-09-07,1.5,other class,194,0.00146
+MFRCX,MFS Research C,Large Blend,1993-12-31,1.5,other class,194,0.00219
+MFRFX,MFS Research A,Large Blend,1973-05-03,0.75,other class,194,0.00741
+MGOAX,Victory Mid-Cap Core Growth A,Mid-Cap Growth,2000-06-30,1.26,other class,499,0.00664
+MGOCX,NYLIM LACM Large Cap Core C,Large Blend,1998-08-31,1.88,other class,195,0.00406
+MGOTX,Victory Mid-Cap Core Growth C,Mid-Cap Growth,2000-07-14,2.12,other class,499,313.57207
+MGOYX,Victory Mid-Cap Core Growth Y,Mid-Cap Growth,1998-06-24,0.99,kept,499,0.00607
+MGPIX,ProFunds Mid Cap Growth Inv,Mid-Cap Growth,2001-08-31,1.78,index,,
+MGPSX,ProFunds Mid Cap Growth Svc,Mid-Cap Growth,2001-08-31,2.78,index,,
+MGRFX,MassMutual Mid Cap Growth R5,Mid-Cap Growth,2000-05-31,0.76,kept,498,0.00916
+MGRIX,Marsico Growth,Large Growth,1997-12-31,1.28,bad data,338,0.01777
+MGTIX,MFS Massachusetts Inv Gr Stk I,Large Growth,1996-12-31,0.46,kept,339,0.00137
+MIEAX,MM S&P 500 Index R4,Large Blend,1998-02-27,0.64,index,,
+MIEYX,MM S&P 500 Index Adm,Large Blend,1998-02-27,0.49,index,,
+MIEZX,MM S&P 500 Index R5,Large Blend,2001-04-30,0.24,index,,
+MIGBX,MFS Massachusetts Inv Gr Stk B,Large Growth,1993-09-07,1.46,other class,339,0.00166
+MIGCX,Invesco Main Street C,Large Blend,1993-11-30,1.56,other class,196,0.00371
+MIGDX,MFS Massachusetts Inv Gr Stk C,Large Growth,1997-10-31,1.46,other class,339,0.00168
+MIGFX,MFS Massachusetts Inv Gr Stk A,Large Growth,1973-05-03,0.71,other class,339,0.00136
+MIGYX,Invesco Main Street Y,Large Blend,1996-10-31,0.56,kept,196,0.00374
+MINVX,Madison Large Cap Y,Large Blend,1980-01-02,0.91,kept,197,0.00845
+MISCX,BNY Mellon ETF Trust II - BNY Mellon Small Cap ETF,Small Growth,2001-07-10,,index,,
+MISEX,Midas Special Opportunities,Large Blend,1986-03-20,3.44,kept,198,0.0029
+MITBX,MFS Massachusetts Investors Tr B,Large Blend,1993-09-07,1.44,other class,199,0.00143
+MITCX,MFS Massachusetts Investors Tr C,Large Blend,1996-06-28,1.44,other class,199,0.00147
+MITIX,MFS Massachusetts Investors Tr I,Large Blend,1996-12-31,0.44,other class,199,0.01016
+MITTX,MFS Massachusetts Investors Tr A,Large Blend,1973-05-03,0.69,kept,199,0.00158
+MLAAX,NYLI Winslow Large Cap Growth Class A,Large Growth,1995-07-07,0.94,kept,340,0.00449
+MLPIX,ProFunds Mid Cap Value Inv,Small Value,2001-08-31,1.78,index,,
+MLPSX,ProFunds Mid Cap Value Svc,Small Value,2001-08-31,2.78,index,,
+MMEAX,Victory Integrity Discovery A,Small Value,1996-12-26,1.55,other class,553,0.00583
+MMECX,Victory Integrity Discovery C,Small Value,1997-03-31,2.45,other class,553,0.00581
+MMELX,MassMutual Mid Cap Growth Adm,Mid-Cap Growth,2000-05-31,0.96,other class,498,0.00904
+MMEYX,Victory Integrity Discovery Y,Small Value,1996-12-26,1.39,kept,553,0.00603
+MMGEX,MassMutual Small Cap Gr Eq A,Small Growth,1999-04-30,1.35,bad data,684,0.0177
+MMIEX,MM S&P 500 Index Svc,Large Blend,1998-02-27,0.39,index,,
+MMPCX,NYLIM LACM Large Cap Value C,Large Value,1999-06-09,1.92,bad data,80,0.03221
+MNDAX,MFS New Discovery A,Small Growth,1996-12-31,1.21,other class,685,0.00961
+MNDBX,MFS New Discovery B,Small Growth,1997-10-31,1.96,other class,685,0.01086
+MNDCX,MFS New Discovery C,Small Growth,1997-10-31,1.96,other class,685,0.01078
+MNDIX,MFS New Discovery I,Small Growth,1996-12-31,0.96,kept,685,0.00553
+MNNAX,Victory Multi-Cap A,Large Blend,1996-08-19,1.21,other class,200,0.00784
+MNNCX,Victory Multi-Cap C,Large Blend,1998-11-03,2.16,other class,200,0.0077
+MNNYX,Victory Multi-Cap Y,Large Blend,1996-08-19,0.94,kept,200,0.00769
+MNRGX,Manor Growth,Large Blend,1999-07-01,0.99,bad data,201,0.01067
+MONTX,Monetta,Large Growth,1986-05-06,1.32,kept,341,0.00098
+MOPIX,NYLI WMC Small Companies Class I,Small Blend,1987-01-12,0.95,bad data,617,0.07104
+MPEGX,Morgan Stanley Inst Discovery I,Mid-Cap Growth,1990-03-30,0.75,kept,497,0.0045
+MPGFX,Mairs & Power Fund,Large Blend,1980-01-02,0.62,kept,202,0.00501
+MPSIX,Principal MidCap S&P 400 Index Inst,Mid-Cap Blend,2001-02-28,0.25,index,,
+MPSSX,BNY Mellon ETF Trust II - BNY Mellon Small Cap ETF,Small Growth,2000-09-29,,index,,
+MRFIX,MFS Research I,Large Blend,1996-12-31,0.5,kept,194,0.0016
+MRGAX,MFS Core Equity A,Large Blend,1995-12-29,0.88,kept,203,0.00205
+MRGBX,MFS Core Equity B,Large Blend,1996-12-31,1.63,other class,203,0.00217
+MRGCX,MFS Core Equity C,Large Blend,1996-12-31,1.63,other class,203,0.00219
+MRGRX,MFS Core Equity I,Large Blend,1996-12-31,0.63,other class,203,0.07642
+MSCDX,MassMutual Small Cap Opps R5,Small Blend,1996-06-20,0.75,bad data,588,
+MSCLX,MassMutual Small Cap Opps Adm,Small Blend,2000-07-06,0.95,bad data,588,
+MSCYX,MassMutual Small Cap Gr Eq Svc,Small Growth,1999-04-30,1.05,bad data,684,0.01418
+MSEGX,Morgan Stanley Inst Growth A,Large Growth,1995-12-29,0.89,other class,342,0.00469
+MSEQX,Morgan Stanley Inst Growth I,Large Growth,1991-04-02,0.63,kept,342,0.0043
+MSGLX,MassMutual Small Cap Gr Eq Adm,Small Growth,1999-04-30,1.15,bad data,684,0.01402
+MSGSX,MassMutual Small Cap Gr Eq R5,Small Growth,1999-04-30,0.95,bad data,684,0.01342
+MSIGX,Invesco Main Street A,Large Blend,1988-02-03,0.79,other class,196,0.00367
+MSOAX,NYLIM LACM Large Cap Core A,Large Blend,1998-05-29,0.89,kept,195,0.0041
+MSPIX,NYLI S&P 500 Index Class I,Large Blend,1990-12-31,0.26,index,,
+MSSCX,AMG Frontier Small Cap Growth I,Small Growth,1997-09-25,1.0,bad data,686,0.01108
+MSSGX,Morgan Stanley Inst Inception I,Small Growth,1989-10-31,1.0,kept,687,0.00705
+MSSMX,Morgan Stanley Inst Inception A,Small Growth,1995-12-29,1.35,other class,687,0.00844
+MSVYX,MassMutual Small Cap Opps Svc,Small Blend,2001-11-19,0.85,bad data,588,
+MUBFX,NYLIM LACM Large Cap Value I,Large Value,1980-01-02,0.64,bad data,80,0.02229
+MUEAX,MFS Blended Research Core Equity A,Large Blend,1997-08-07,0.65,other class,204,0.0083
+MUECX,MFS Blended Research Core Equity C,Large Blend,1997-08-11,1.4,other class,204,0.00145
+MUHLX,Muhlenkamp,Large Value,1988-11-01,1.24,kept,83,0.00309
+MUIFX,Nationwide Institutional Service,Large Blend,1980-01-02,0.63,bad data,205,0.17299
+MUIGX,Nationwide BNY Mellon Dyn US Core R6,Large Blend,1980-01-02,0.5,kept,206,0.00699
+MUSBX,MFS Blended Research Core Equity B,Large Blend,1997-08-11,1.4,other class,204,0.00139
+MUSEX,MFS Blended Research Core Equity I,Large Blend,1994-01-14,0.4,kept,204,0.00617
+MUXAX,Victory S&P 500 Index A,Large Blend,1992-12-07,0.51,index,,
+MUXYX,Victory S&P 500 Index Y,Large Blend,1991-11-29,0.37,index,,
+MVALX,Meridian Contrarian Legacy,Small Blend,1994-02-07,1.18,kept,618,0.00543
+MVCAX,MFS Mid Cap Value A,Mid-Cap Value,2001-08-31,0.97,other class,422,0.01168
+MVCCX,MFS Mid Cap Value C,Mid-Cap Value,2001-10-31,1.72,other class,422,0.00135
+MVEIX,Monteagle Select Value I,Mid-Cap Value,1998-03-10,1.48,bad data,423,0.12998
+MVIAX,Praxis Value Index A,Large Value,2001-04-30,0.69,index,,
+MXCCX,Federated Hermes Max-Cap Index C,Large Blend,1997-11-10,1.45,index,,
+MXEQX,Empower Large Cap Value Inv,Large Value,1994-11-02,0.96,bad data,84,0.07446
+MXISX,Empower S&P SmallCap 600 Index Inv,Small Blend,1993-12-02,0.56,index,,
+MXLSX,Empower Small Cap Value Inv,Small Value,1994-11-01,1.09,bad data,554,0.11475
+MXMGX,Empower T. Rowe Price Mid Cp Gr Inv,Mid-Cap Growth,1997-07-01,1.02,bad data,500,0.01564
+MXXIX,Marsico Midcap Growth Focus Fund,Mid-Cap Growth,2000-01-31,1.31,kept,501,0.00214
+MXXVX,Matthew 25,Large Blend,1995-10-16,1.1,kept,207,0.00316
+NAESX,Vanguard MStar Small Cap Index Investor,Small Blend,1980-01-02,0.17,index,,
+NAMAX,Columbia Select Mid Cap Value Instl,Mid-Cap Value,2001-11-20,0.88,kept,400,0.00872
+NASDX,Shelton Nasdaq-100 Index Investor,Large Growth,2000-01-18,0.52,index,,
+NBGAX,Neuberger Genesis Adv,Small Growth,1997-04-02,1.34,kept,688,0.00456
+NBGEX,Neuberger Genesis Tr,Small Growth,1993-08-26,1.09,other class,688,0.0567
+NBGIX,Neuberger Genesis Instl,Small Growth,1999-06-30,0.84,other class,688,0.18509
+NBGNX,Neuberger Genesis Inv,Small Growth,1988-09-27,0.99,other class,688,0.03463
+NBGTX,Neuberger Large Cap Growth Tr,Large Growth,1993-08-03,1.0,other class,343,0.00877
+NBGUX,Neuberger Large Cap Growth Adv,Large Growth,1996-08-30,1.4,other class,343,0.03926
+NBMBX,Neuberger Mid Cap Growth Adv,Mid-Cap Growth,1996-08-30,1.18,bad data,502,0.01561
+NBMIX,Neuberger Small Cap Growth Inv,Small Growth,1998-10-20,1.25,kept,689,0.00751
+NBMOX,Neuberger Small Cap Growth Tr,Small Growth,1998-11-03,1.41,other class,689,0.00752
+NBMTX,Neuberger Mid Cap Growth Tr,Mid-Cap Growth,1995-11-20,0.93,bad data,502,0.05102
+NBNGX,Sit Mid Cap Growth,Mid-Cap Growth,1995-12-06,1.26,kept,503,0.00306
+NBPBX,Neuberger Large Cap Value Adv,Large Value,1996-08-16,1.1,other class,85,0.00481
+NBPTX,Neuberger Large Cap Value Tr,Large Value,1993-08-30,0.95,other class,85,0.00361
+NBREX,Neuberger M/C Intrinsic Val Tr,Mid-Cap Value,1999-06-10,1.25,kept,424,0.0056
+NBRVX,Neuberger M/C Intrinsic Val Inv,Mid-Cap Value,1999-05-28,1.5,other class,424,0.00561
+NBSRX,Neuberger Quality Equity Inv,Large Blend,1994-03-16,0.83,bad data,208,0.01062
+NBSTX,Neuberger Quality Equity Tr,Large Blend,1997-02-28,1.04,bad data,208,0.01052
+NCBVX,PGIM Quant Solutions Mid-Cap Val C,Mid-Cap Value,1998-08-19,1.95,kept,425,0.00963
+NCEGX,The North Country Large Cap Equity Fund,Large Blend,2001-02-28,0.99,kept,209,0.00136
+NCGFX,New Covenant Growth,Large Blend,1999-06-30,0.98,kept,210,0.00666
+NCLEX,Nicholas Limited Edition I,Small Growth,1987-05-18,0.86,bad data,690,0.01358
+NCTWX,Nicholas II I,Mid-Cap Growth,1983-10-17,0.59,bad data,504,0.09306
+NEAGX,Needham Aggressive Growth Retail,Small Growth,2001-08-31,1.64,bad data,691,0.01908
+NECCX,Natixis US Equity Opportunities C,Large Blend,1994-07-07,1.81,other class,211,0.0096
+NECOX,Natixis Oakmark C,Large Value,1995-04-28,1.77,other class,86,0.0067
+NEEGX,Needham Growth Retail,Mid-Cap Growth,1995-12-26,1.67,kept,505,0.00301
+NEFJX,Natixis Vaughan Nelson Small Cap A,Small Blend,1996-12-31,1.26,kept,619,0.00386
+NEFOX,Natixis Oakmark A,Large Value,1980-01-02,1.02,other class,86,0.00819
+NEFSX,Natixis US Equity Opportunities A,Large Blend,1994-07-07,1.06,other class,211,0.00757
+NEIAX,Columbia Large Cap Index A,Large Blend,1995-10-10,0.45,index,,
+NEJCX,Natixis Vaughan Nelson Small Cap C,Small Blend,1996-12-31,2.01,other class,619,0.00592
+NEOYX,Natixis Oakmark Y,Large Value,1998-11-18,0.77,kept,86,0.00664
+NESYX,Natixis US Equity Opportunities Y,Large Blend,1994-11-15,0.81,kept,211,0.00775
+NFJEX,Virtus NFJ Dividend Value Inst,Large Value,2000-05-08,0.7,bad data,87,0.07151
+NGUAX,Neuberger Large Cap Growth Inv,Large Growth,1980-01-02,0.79,kept,343,0.00236
+NICSX,Nicholas,Large Growth,1980-01-02,0.7,kept,344,0.00194
+NINDX,Columbia Large Cap Index Inst,Large Blend,1993-12-15,0.2,index,,
+NINLX,Neuberger Intrinsic Value I,Small Blend,1999-12-31,0.96,bad data,620,
+NLCAX,Voya Large-Cap Growth A,Large Growth,1997-07-15,0.92,other class,325,0.0056
+NLCCX,Voya Large-Cap Growth C,Large Growth,1997-07-15,1.67,other class,325,0.00804
+NMANX,Neuberger Mid Cap Growth Inv,Mid-Cap Growth,1980-01-02,0.82,bad data,502,0.03679
+NMCAX,Voya MidCap Opportunities A,Mid-Cap Growth,1998-08-20,1.22,other class,492,0.00635
+NMCCX,Voya MidCap Opportunities C,Mid-Cap Growth,1998-08-31,1.97,other class,492,0.01763
+NMCIX,Voya MidCap Opportunities I,Mid-Cap Growth,1998-08-20,0.89,kept,492,0.00478
+NMFAX,Nationwide BNY Mellon Dyn US Core A,Large Blend,1998-05-08,0.84,other class,206,0.00398
+NMIAX,Columbia Large Cap Enhanced Core A,Large Blend,1996-07-31,0.83,other class,212,0.0313
+NMIMX,Columbia Large Cap Enhanced Core Inst,Large Blend,1996-07-31,0.58,kept,212,0.00303
+NMPAX,Columbia Mid Cap Index Inst,Mid-Cap Blend,2000-03-31,0.2,index,,
+NMSAX,Columbia Small Cap Index A,Small Blend,1996-10-09,0.45,index,,
+NMSCX,Columbia Small Cap Index Inst,Small Blend,1996-10-09,0.2,index,,
+NOIEX,Northern Income Equity,Large Value,1994-03-31,0.48,kept,88,0.00781
+NOLVX,Northern Large Cap Value,Large Value,2000-08-03,0.56,kept,89,0.00593
+NOSGX,Northern Small Cap Value,Small Value,1994-03-31,0.51,bad data,555,0.0161
+NOSIX,Northern Stock Index,Large Blend,1996-10-07,0.05,index,,
+NPRTX,Neuberger Large Cap Value Inv,Large Value,1980-01-02,0.74,kept,85,0.00297
+NQVRX,Nuveen Multi Cap Value I,Mid-Cap Value,1997-11-05,0.84,bad data,426,0.01632
+NSEIX,Nicholas Equity Income I,Large Value,1993-11-23,0.7,bad data,90,0.01674
+NSEPX,Columbia Cornerstone Equity Inst,Large Blend,1998-10-02,0.65,kept,213,0.00272
+NSGAX,Columbia Cornerstone Equity A,Large Blend,1999-07-30,0.9,other class,213,0.00281
+NSGCX,Columbia Cornerstone Equity C,Large Blend,1999-08-02,1.65,other class,213,0.00288
+NSGRX,Northern Small Cap Core I,Small Blend,1999-09-30,0.51,bad data,621,0.01553
+NSIDX,Northern Small Cap Index,Small Blend,1999-09-03,0.1,index,,
+NTIAX,Columbia Mid Cap Index A,Mid-Cap Blend,2000-05-31,0.45,index,,
+NWAMX,Nationwide BNY Mellon Dyn US Eq Inc K,Large Value,1996-06-20,0.7,kept,91,0.00661
+NWFAX,Nationwide A,Large Blend,1998-05-11,0.88,bad data,205,0.17056
+NYVCX,Davis NY Venture C,Large Value,1994-11-30,1.74,other class,33,0.00165
+NYVTX,Davis NY Venture A,Large Value,1980-01-02,0.9,other class,33,0.00143
+OAKLX,Oakmark Select Investor,Large Value,1996-10-31,1.0,kept,92,0.00414
+OAKMX,Oakmark Investor,Large Value,1991-08-05,0.89,kept,93,0.00176
+OARDX,Invesco Rising Dividends A,Large Blend,1980-04-30,0.96,other class,214,0.00141
+OBMCX,Oberweis Micro-Cap,Small Growth,1996-06-03,1.46,bad data,692,0.02461
+OBSOX,Oberweis Small-Cap Opportunities,Small Growth,1996-09-16,1.25,kept,693,0.00178
+OCRDX,Invesco Rising Dividends C,Large Blend,1993-09-01,1.71,other class,214,0.00156
+ODICX,Invesco Discovery C,Small Growth,1995-09-29,1.79,other class,694,0.01664
+ODINX,Invesco Discovery R,Small Growth,2001-02-28,1.29,other class,694,0.00968
+ODIYX,Invesco Discovery Y,Small Growth,1994-05-31,0.79,kept,694,0.00683
+OEGAX,Invesco Discovery Mid Cap Growth A,Mid-Cap Growth,2000-10-31,1.04,other class,506,0.00428
+OEGCX,Invesco Discovery Mid Cap Growth C,Mid-Cap Growth,2000-10-31,1.77,other class,506,0.0059
+OEGNX,Invesco Discovery Mid Cap Growth R,Mid-Cap Growth,2001-02-28,1.29,other class,506,0.0048
+OEGYX,Invesco Discovery Mid Cap Growth Y,Mid-Cap Growth,2000-10-31,0.79,kept,506,0.00383
+OEICX,JPMorgan Equity Index C,Large Blend,1997-11-04,1.12,index,,
+OGEAX,JPMorgan Equity Index A,Large Blend,1992-02-18,0.45,index,,
+OGGFX,JPMorgan Small Cap Growth I,Small Growth,1996-03-26,0.89,other class,695,0.01649
+OIEIX,JPMorgan Equity Income A,Large Value,1992-02-18,0.95,other class,67,0.00244
+OINCX,JPMorgan Equity Income C,Large Value,1997-11-04,1.45,other class,67,0.00224
+OLGAX,JPMorgan Large Cap Growth A,Large Growth,1994-02-22,0.94,bad data,345,0.03461
+OLGCX,JPMorgan Large Cap Growth C,Large Growth,1997-11-04,1.44,bad data,345,0.01393
+OLVAX,JPMorgan Large Cap Value A,Large Value,1992-02-18,0.93,other class,68,0.01693
+OLVCX,JPMorgan Large Cap Value C,Large Value,1999-03-22,1.44,other class,68,0.01699
+OMGCX,JPMorgan Mid Cap Growth C,Mid-Cap Growth,1997-11-04,1.54,other class,490,0.00764
+OMGNX,Invesco Main Street R,Large Blend,2001-02-28,1.06,other class,196,0.00369
+OMSCX,Invesco Main Street All Cap C,Large Blend,2000-09-25,1.79,other class,215,0.00329
+OMSNX,Invesco Main Street All Cap R,Large Blend,2001-02-28,1.29,other class,215,0.00304
+OMSOX,Invesco Main Street All Cap A,Large Blend,2000-09-25,1.03,other class,215,0.00306
+OMSYX,Invesco Main Street All Cap Y,Large Blend,2000-09-25,0.79,kept,215,0.00321
+ONRDX,Invesco Rising Dividends R,Large Blend,2001-02-28,1.21,other class,214,0.00141
+OPMCX,Invesco Main Street Mid Cap C,Mid-Cap Blend,1999-07-30,1.8,other class,455,0.00426
+OPMNX,Invesco Main Street Mid Cap R,Mid-Cap Blend,2001-02-28,1.3,other class,455,0.00399
+OPMSX,Invesco Main Street Mid Cap A,Mid-Cap Blend,1999-07-30,1.04,other class,455,0.00392
+OPMYX,Invesco Main Street Mid Cap Y,Mid-Cap Blend,1999-07-30,0.8,kept,455,0.00376
+OPOCX,Invesco Discovery A,Small Growth,1986-09-11,1.03,other class,694,0.00836
+OPTFX,Invesco Discovery Large Cap A,Large Growth,1981-01-07,0.91,other class,346,0.00929
+ORIGX,North Square Spectrum Alpha Fund A,Small Blend,1993-12-31,2.0,kept,622,0.00762
+OSGCX,JPMorgan Small Cap Growth C,Small Growth,1997-11-04,1.64,other class,695,0.01034
+OSGIX,JPMorgan Mid Cap Growth A,Mid-Cap Growth,1992-02-18,1.04,other class,490,0.00465
+OSTFX,Osterweis,Large Blend,1993-09-30,0.94,bad data,216,0.08538
+OSVCX,JPMorgan Small Cap Value C,Small Value,1999-03-22,1.64,kept,556,0.00272
+OTCAX,MFS Mid Cap Growth A,Mid-Cap Growth,1993-11-30,1.02,other class,507,0.00084
+OTCBX,MFS Mid Cap Growth B,Mid-Cap Growth,1993-11-30,1.77,other class,507,0.00105
+OTCCX,MFS Mid Cap Growth C,Mid-Cap Growth,1994-07-29,1.77,other class,507,0.00108
+OTCFX,T. Rowe Price Small-Cap Stock,Small Growth,1980-01-02,0.92,kept,696,0.00157
+OTCIX,MFS Mid Cap Growth I,Mid-Cap Growth,1996-12-31,0.77,kept,507,0.00914
+OTCNX,Invesco Discovery Large Cap R,Large Growth,2001-02-28,1.18,other class,346,0.01048
+OTCYX,Invesco Discovery Large Cap Y,Large Growth,1997-10-31,0.68,kept,346,0.00805
+OTFCX,Invesco Discovery Large Cap C,Large Growth,1993-11-30,1.68,other class,346,0.01731
+OTPIX,ProFunds NASDAQ-100 Inv,Large Growth,2000-08-07,1.4,index,,
+OTPSX,ProFunds NASDAQ-100 Svc,Large Growth,2000-08-07,2.4,index,,
+OWACX,"Old Westbury Funds, Inc. - Old Westbury All Cap Core Fund",Large Growth,1998-02-27,,bad data,347,
+OYRDX,Invesco Rising Dividends Y,Large Blend,1996-12-16,0.71,kept,214,0.0014
+PABGX,T. Rowe Price Blue Chip Growth Advisor,Large Growth,2000-03-31,0.96,other class,348,0.00164
+PAFDX,T. Rowe Price Equity Income Advisor,Large Value,2000-03-31,1.02,other class,94,0.01952
+PAGRX,Permanent Portfolio Aggressive Growth I,Large Blend,1990-01-02,1.1,bad data,217,0.01034
+PAMCX,T. Rowe Price Mid-Cap Growth Adv,Mid-Cap Growth,2000-03-31,1.02,other class,508,0.0016
+PARNX,Parnassus Mid Cap Growth Investor,Mid-Cap Growth,1984-12-27,0.8,kept,509,0.00144
+PASSX,T. Rowe Price Small-Cap Stock Adv,Small Growth,2000-03-31,1.17,other class,696,0.00222
+PASVX,T. Rowe Price Small-Cap Value Adv,Small Blend,2000-03-31,1.19,other class,623,0.00214
+PAVLX,T. Rowe Price Value Adv,Large Value,2000-03-31,0.95,other class,95,0.00774
+PBEAX,PGIM Jennison Value A,Large Value,1990-01-22,0.84,other class,96,0.00528
+PBFDX,Payson Total Return,Large Blend,1991-11-25,0.8,bad data,218,0.01243
+PBQAX,PGIM Jennison Blend A,Large Growth,1990-01-22,0.9,bad data,349,0.01598
+PCBIX,Principal MidCap Institutional,Mid-Cap Growth,2001-02-28,0.67,bad data,510,0.07846
+PCCGX,Victory Pioneer Mid Cap Value C,Mid-Cap Value,1996-01-31,1.93,other class,427,0.00856
+PCEQX,Victory Pioneer Equity Income C,Large Value,1996-01-31,1.76,other class,97,0.00279
+PCGRX,Victory Pioneer Mid Cap Value A,Mid-Cap Value,1990-07-25,1.11,other class,427,0.00517
+PCLCX,PACE Large Co Growth Equity P,Large Growth,1995-08-18,0.88,kept,350,0.004
+PCLVX,PACE Large Co Value Equity P,Large Value,1995-08-18,0.89,bad data,98,0.01983
+PCODX,Victory Pioneer C,Large Blend,1996-06-28,1.72,other class,219,0.00508
+PCOTX,Victory Pioneer Core Equity C,Large Blend,1998-07-13,1.65,bad data,220,0.08221
+PCPAX,PACE Large Co Value Equity A,Large Value,2000-11-27,1.13,bad data,98,0.01967
+PCSGX,PACE Small/Medium Co Growth Equity P,Small Growth,1995-08-18,1.08,kept,697,0.00656
+PCSVX,PACE Small/Medium Co Value Equity P,Small Value,1995-08-18,1.04,bad data,557,0.06398
+PCVAX,Virtus NFJ Small-Cap Value A,Small Value,1997-01-20,1.17,other class,558,0.00446
+PDIAX,Virtus KAR Equity Income A,Large Value,1997-09-25,1.14,kept,99,0.00501
+PDSIX,PGIM Quant Solutions Large-Cap Index I,Large Blend,1997-07-31,0.19,index,,
+PEEAX,PGIM Jennison Mid-Cap Growth A,Mid-Cap Growth,1996-12-31,1.04,other class,511,0.00799
+PEGCX,PGIM Jennison Mid-Cap Growth C,Mid-Cap Growth,1996-12-31,1.99,other class,511,0.00845
+PEGZX,PGIM Jennison Mid-Cap Growth Z,Mid-Cap Growth,1996-12-31,0.73,kept,511,0.00813
+PEICX,PGIM Jennison Value C,Large Value,1994-07-29,1.81,other class,96,0.00497
+PEIIX,Principal Equity Income Inst,Large Value,2000-08-01,0.52,bad data,100,0.09199
+PEIYX,Putnam Large Cap Value Y,Large Value,1998-09-30,0.6,other class,101,0.01553
+PEIZX,PGIM Jennison Value Z,Large Value,1996-02-29,0.59,kept,96,0.00525
+PEMGX,Principal MidCap A,Mid-Cap Growth,1996-06-20,0.9,bad data,510,
+PENNX,Royce Small-Cap Fund Invmt,Small Blend,1980-01-02,0.95,kept,624,0.00559
+PEOPX,BNY Mellon S&P 500 Index,Large Blend,1989-12-29,0.5,index,,
+PEQCX,Putnam Large Cap Value C,Large Value,1999-01-29,1.6,other class,101,0.00284
+PEQIX,Victory Pioneer Equity Income A,Large Value,1990-07-25,1.0,no prices,,
+PEQZX,PGIM Jennison Blend Z,Large Growth,1996-03-01,0.63,bad data,349,0.01691
+PESPX,BNY Mellon MidCap Index Inv,Mid-Cap Blend,1991-06-19,0.5,index,,
+PEVAX,PACE Small/Medium Co Value Equity A,Small Value,2000-11-27,1.28,bad data,557,0.06406
+PEXMX,T. Rowe Price Extended Equity Market Idx,Mid-Cap Blend,1998-01-30,0.24,index,,
+PEYAX,Putnam Large Cap Value A,Large Value,1980-01-02,0.85,kept,101,0.00289
+PGFIX,Virtus Silvant Focused Growth Inst,Large Growth,1999-03-31,0.67,kept,351,0.00665
+PGICX,Virtus KAR Equity Income C,Large Value,1997-09-25,1.89,other class,99,0.00527
+PGOAX,PGIM Jennison Small Company A,Small Growth,1990-01-22,1.1,bad data,698,0.01106
+PGOFX,Victory Pioneer Select Mid Cap Growth A,Mid-Cap Growth,1993-06-30,0.99,bad data,512,0.23051
+PGOYX,Putnam Large Cap Growth Y,Large Growth,1999-06-30,0.64,kept,352,0.00105
+PGRTX,Principal SmallCap Growth I Instl,Small Growth,2000-12-06,0.98,bad data,699,0.0609
+PGSGX,JPMorgan Small Cap Growth A,Small Growth,1991-06-28,1.14,kept,695,0.00498
+PGWAX,Virtus Silvant Focused Growth A,Large Growth,1990-10-26,0.94,other class,351,0.00588
+PGWCX,Virtus Silvant Focused Growth C,Large Growth,1984-02-24,1.71,other class,351,0.01266
+PHSKX,Virtus KAR Mid-Cap Growth A,Mid-Cap Growth,1980-01-02,1.26,bad data,513,0.01938
+PINDX,Victory Pioneer Disciplined Growth A,Large Growth,1998-10-16,0.98,bad data,353,
+PIODX,Victory Pioneer A,Large Blend,1973-05-03,0.92,other class,219,0.00412
+PIOTX,Victory Pioneer Core Equity A,Large Blend,1996-05-31,0.86,bad data,220,0.08486
+PJFAX,PGIM Jennison Growth A,Large Growth,1995-11-02,0.96,other class,322,0.00713
+PJFCX,PGIM Jennison Growth C,Large Growth,1995-11-02,1.68,other class,322,0.00768
+PJFZX,PGIM Jennison Growth Z,Large Growth,1996-04-15,0.69,other class,322,0.00704
+PJGCX,PGIM Jennison Focused Value C,Large Value,1996-11-07,2.24,bad data,102,0.03507
+PJGZX,PGIM Jennison Focused Value Z,Large Value,1996-11-07,0.75,bad data,102,0.03066
+PJIAX,PGIM Jennison Focused Value A,Large Value,1996-11-07,1.1,bad data,102,0.03153
+PKSFX,Virtus KAR Small-Cap Core I,Small Blend,1996-10-18,1.0,kept,625,0.00184
+PLAAX,PACE Large Co Growth Equity A,Large Growth,2000-11-27,1.13,other class,350,0.00445
+PLFIX,Principal Large Cap S&P 500 Index Inst,Large Blend,2001-02-28,0.1,index,,
+PLFMX,Principal Large Cap S&P 500 Index R3,Large Blend,2000-12-06,0.66,index,,
+PLFPX,Principal Large Cap S&P 500 Index R5,Large Blend,2000-12-06,0.35,index,,
+PLGIX,Principal LargeCap Growth I Instl,Large Growth,2000-12-06,0.67,kept,354,0.00464
+PLGJX,Principal LargeCap Growth I J,Large Growth,2001-02-28,0.78,other class,354,0.00599
+PLLAX,Principal SmallCap A,Small Blend,1998-04-28,1.11,bad data,626,
+PLSAX,Principal Large Cap S&P 500 Index A,Large Blend,2001-02-02,0.31,index,,
+PLVIX,Principal Large Cap Value III Inst,Large Value,2000-12-06,0.68,kept,103,0.00873
+PLVJX,Principal Large Cap Value III J,Large Value,2001-02-28,0.92,other class,103,0.00315
+PMBJX,Principal MidCap J,Mid-Cap Growth,2001-02-28,0.76,bad data,510,0.05442
+PMBMX,Principal MidCap R3,Mid-Cap Growth,2000-12-06,1.13,bad data,510,0.05371
+PMBPX,Principal MidCap R5,Mid-Cap Growth,2000-12-06,0.82,bad data,510,0.05361
+PMEGX,T. Rowe Price Instl Mid-Cap Equity Gr,Mid-Cap Growth,1996-07-30,0.61,kept,508,0.00521
+PMFJX,Principal MidCap S&P 400 Index J,Mid-Cap Blend,2001-02-28,0.38,index,,
+PMFMX,Principal MidCap S&P 400 Index R3,Mid-Cap Blend,2000-12-06,0.73,index,,
+PMFPX,Principal MidCap S&P 400 Index R5,Mid-Cap Blend,2000-12-06,0.42,index,,
+PNEAX,Virtus NFJ Dividend Value A,Large Value,2000-05-08,1.01,bad data,87,0.04514
+PNECX,Virtus NFJ Dividend Value C,Large Value,2000-05-08,1.74,bad data,87,0.04499
+PNOCX,Putnam Sustainable Leaders C,Large Growth,1999-07-26,1.56,other class,355,0.00234
+PNOPX,Putnam Sustainable Leaders A,Large Growth,1990-08-31,0.81,other class,355,0.00188
+PNOYX,Putnam Sustainable Leaders Y,Large Growth,1994-07-19,0.56,kept,355,0.00175
+PNRAX,Putnam U.S. Research A,Large Blend,1995-09-29,0.85,other class,221,0.00383
+PNSAX,Putnam Small Cap Growth A,Small Growth,1997-12-30,1.11,kept,700,0.00252
+POGAX,Putnam Large Cap Growth A,Large Growth,1995-09-29,0.89,other class,352,0.0027
+POGCX,Putnam Large Cap Growth C,Large Growth,1999-01-29,1.64,other class,352,0.00246
+POGSX,Pin Oak Equity,Large Blend,1992-07-31,0.95,kept,222,0.00193
+POMIX,T. Rowe Price Total Equity Market Idx,Large Blend,1998-01-30,0.19,index,,
+PPNMX,Principal SmallCap Growth I R3,Small Growth,2000-12-06,1.44,bad data,699,0.06222
+PPNPX,Principal SmallCap Growth I R5,Small Growth,2000-12-06,1.13,bad data,699,0.06114
+PPSFX,Principal Large Cap Value III R3,Large Value,2000-12-06,1.24,other class,103,0.00321
+PPSRX,Principal Large Cap Value III R5,Large Value,2000-12-06,0.93,other class,103,0.0045
+PPUMX,Principal LargeCap Growth I R3,Large Growth,2000-12-06,1.16,other class,354,0.00375
+PPUPX,Principal LargeCap Growth I R5,Large Growth,2000-12-06,0.85,other class,354,0.00405
+PQIAX,Principal Equity Income A,Large Value,1984-12-31,0.85,bad data,100,0.06118
+PQNAX,Virtus NFJ Mid-Cap Value A,Mid-Cap Value,1991-01-31,1.0,other class,428,0.00521
+PQNCX,Virtus NFJ Mid-Cap Value C,Mid-Cap Value,1988-04-18,1.75,other class,428,0.00626
+PQUAX,PACE Small/Medium Co Growth Equity A,Small Growth,2000-11-27,1.28,other class,697,0.01065
+PRACX,Putnam U.S. Research C,Large Blend,1999-01-29,1.61,other class,221,0.00835
+PRBLX,Parnassus Core Equity Investor,Large Blend,1992-08-31,0.81,kept,223,0.00483
+PRCOX,T. Rowe Price U.S. Equity Research,Large Blend,1994-11-30,0.44,kept,224,0.001
+PRDGX,T. Rowe Price Dividend Growth,Large Blend,1992-12-31,0.64,kept,225,0.00108
+PRDSX,T. Rowe Price Integrated US Sm Gr Eq,Small Growth,1997-06-30,0.8,kept,701,0.00147
+PRECX,PGIM Jennison Blend C,Large Growth,1994-07-29,1.81,bad data,349,0.01781
+PREFX,T. Rowe Price Tax-Efficient Equity,Large Growth,2000-12-29,0.82,kept,356,0.00029
+PREIX,T. Rowe Price Equity Index 500,Large Blend,1990-03-30,0.19,index,,
+PRFDX,T. Rowe Price Equity Income,Large Value,1985-10-31,0.69,kept,94,0.00123
+PRGFX,T. Rowe Price Growth Stock,Large Growth,1980-01-02,0.66,kept,357,0.00171
+PRNHX,T. Rowe Price New Horizons,Mid-Cap Growth,1980-01-02,0.8,kept,514,0.00257
+PRNIX,Virtus NFJ Mid-Cap Value Inst,Mid-Cap Value,1997-12-30,0.65,kept,428,0.00417
+PROVX,Provident Trust Strategy,Large Blend,1986-12-23,0.95,bad data,226,0.0821
+PRSGX,T. Rowe Price Spectrum Diversified Eq,Large Blend,1990-06-29,0.73,kept,227,0.00686
+PRSVX,T. Rowe Price Small-Cap Value,Small Blend,1988-06-30,0.79,kept,623,0.00218
+PRWAX,T. Rowe Price All-Cap Opportunities Fund,Large Blend,1985-09-30,0.8,kept,228,0.0022
+PSBJX,Principal SmallCap J,Small Blend,2001-02-28,0.97,bad data,626,0.0135
+PSBMX,Principal SmallCap R3,Small Blend,2000-12-06,1.3,bad data,626,0.01416
+PSBPX,Principal SmallCap R5,Small Blend,2000-12-06,0.99,bad data,626,0.01421
+PSCCX,PGIM Jennison Small Company C,Small Growth,1994-07-29,1.99,bad data,698,0.01122
+PSCZX,PGIM Jennison Small Company Z,Small Growth,1996-02-29,0.81,bad data,698,0.01136
+PSGIX,BlackRock Advantage Small Cap Gr Instl,Small Growth,1993-09-14,0.51,kept,659,0.00613
+PSIAX,PGIM Quant Solutions Large-Cap Index A,Large Blend,1999-11-18,0.5,index,,
+PSICX,PGIM Quant Solutions Large-Cap Index C,Large Blend,1999-11-18,1.29,index,,
+PSIFX,PGIM Quant Solutions Large-Cap Index Z,Large Blend,1992-11-05,0.25,index,,
+PSIJX,Principal SmallCap Growth I J,Small Growth,2001-02-27,1.14,bad data,699,0.06491
+PSKCX,Virtus KAR Mid-Cap Growth C,Mid-Cap Growth,2000-12-29,2.04,bad data,513,0.01954
+PSLAX,Putnam Small Cap Value A,Small Value,1999-04-12,1.1,bad data,559,0.01661
+PSLCX,Putnam Small Cap Value C,Small Value,1999-07-26,1.85,bad data,559,0.0149
+PSLIX,Principal SmallCap Inst,Small Blend,2001-02-28,0.85,bad data,626,0.06309
+PSOAX,JPMorgan Small Cap Value A,Small Value,1995-01-27,1.14,other class,556,0.03064
+PSOPX,JPMorgan Small Cap Value I,Small Value,1995-01-27,0.89,other class,556,0.01482
+PSPAX,PIMCO Stocks PLUS Bond Alpha A,Large Blend,1993-05-13,1.06,other class,229,0.00554
+PSPCX,PIMCO Stocks PLUS Bond Alpha C,Large Blend,1993-05-13,1.56,other class,229,0.00569
+PSPJX,Principal Large Cap S&P 500 Index J,Large Blend,2001-02-28,0.27,index,,
+PSSIX,Principal SmallCap S&P 600 Index Inst,Small Blend,2001-02-28,0.21,index,,
+PSSJX,Principal SmallCap S&P 600 Index J,Small Blend,2001-02-28,0.39,index,,
+PSSMX,Principal SmallCap S&P 600 Index R3,Small Blend,2000-12-06,0.73,index,,
+PSSPX,Principal SmallCap S&P 600 Index R5,Small Blend,2000-12-06,0.42,index,,
+PSTAX,Virtus KAR Capital Growth A,Large Growth,1995-10-16,1.2,bad data,358,0.03342
+PSTKX,PIMCO Stocks PLUS Bond Alpha Inst,Large Blend,1993-05-13,0.66,kept,229,0.00883
+PSVIX,Virtus NFJ Small-Cap Value Inst,Small Value,1991-09-30,0.82,kept,558,0.00432
+PTEZX,PGIM Quant Solutions Large-Cap Cor Eq Z,Large Blend,1999-03-03,0.49,kept,230,0.00811
+PTMAX,PGIM Quant Solutions Large-Cap Cor Eq A,Large Blend,1999-03-03,0.7,other class,230,0.0079
+PTMCX,PGIM Quant Solutions Large-Cap Cor Eq C,Large Blend,1999-03-03,1.44,other class,230,0.00762
+PTSGX,Touchstone Sands Capital Select Growth Z,Large Growth,2000-08-11,1.16,kept,359,0.00464
+PURYX,Putnam U.S. Research Y,Large Blend,2000-04-03,0.49,kept,221,0.00126
+PXWGX,Impax US Sustainable Economy Investor,Large Blend,1997-06-11,0.84,kept,231,0.00258
+PYCGX,Victory Pioneer Mid Cap Value Y,Mid-Cap Value,1998-07-02,0.91,kept,427,0.0047
+PYEQX,Victory Pioneer Equity Income Y,Large Value,1998-07-02,0.8,kept,97,0.00931
+PYODX,Victory Pioneer Y,Large Blend,1999-05-06,0.64,kept,219,0.00404
+PYSVX,Putnam Small Cap Value Y,Small Value,2001-01-02,0.85,bad data,559,0.017
+PYVLX,Payden Equity Income,Large Value,1996-11-04,0.76,kept,104,0.00115
+PZFVX,JHancock Classic Value A,Mid-Cap Value,1996-06-24,1.11,kept,429,0.00912
+QBNAX,Pear Tree Polaris Small Cap Instl,Small Value,1993-01-06,0.97,kept,560,0.00154
+QGIAX,Pear Tree Quality Institutional,Large Blend,1991-03-25,0.75,kept,232,0.00293
+QUACX,AB Small Cap Growth C,Small Growth,1993-04-30,1.89,other class,702,1.72188
+QUASX,AB Small Cap Growth A,Small Growth,1980-01-02,1.14,other class,702,0.00427
+QUAYX,AB Small Cap Growth Advisor,Small Growth,1996-09-30,0.89,kept,702,0.00373
+RBCGX,Reynolds Blue Chip Growth,Large Growth,1988-08-10,2.01,kept,360,0.00673
+RCOCX,Victory RS Large Cap Alpha C,Large Value,2000-08-07,1.69,other class,56,0.00326
+REBYX,Russell Inv US Small Cap Equity Y,Small Blend,2000-03-29,0.91,bad data,627,0.26129
+RETSX,Russell Inv Tax-Managed US Large Cap S,Large Blend,1996-10-07,0.9,kept,233,0.00906
+RMBHX,RMB A,Large Growth,1996-06-20,1.23,bad data,361,0.03463
+ROFIX,Royce Small-Cap Opportunity Instl,Small Value,2001-12-12,1.14,other class,561,0.01193
+RPEAX,Davis Opportunity A,Large Value,1994-11-30,0.94,other class,31,0.00243
+RPMGX,T. Rowe Price Mid-Cap Growth,Mid-Cap Growth,1992-06-30,0.77,other class,508,0.0016
+RSDGX,Victory RS Select Growth A,Mid-Cap Growth,1996-07-31,1.4,kept,515,0.0099
+RSEGX,Victory RS Small Cap Growth A,Small Growth,1987-11-30,1.4,bad data,703,0.01863
+RSGRX,Victory RS Growth A,Large Growth,1992-05-12,1.1,bad data,362,0.16178
+RSMOX,Victory RS Mid Cap Growth A,Mid-Cap Growth,1995-07-12,1.2,kept,516,0.00839
+RSPFX,Victory RS Partners A,Small Value,1995-07-12,1.33,kept,562,0.00406
+RSVAX,Victory RS Value A,Mid-Cap Value,1993-06-30,1.3,kept,430,0.00328
+RTLCX,Russell Inv Tax-Managed US Large Cap C,Large Blend,1999-12-03,1.9,other class,233,0.00908
+RTSCX,Russell Inv Tax-Managed US Mid&Sm Cap C,Small Blend,1999-11-30,2.21,other class,628,0.00944
+RTSSX,Russell Inv Tax-Managed US Mid&Sm Cap S,Small Blend,1999-11-30,1.21,kept,628,0.00986
+RYCOX,Rydex NASDAQ-100 C,Large Growth,2001-03-26,2.26,index,,
+RYMCX,Royce Micro-Cap Consult,Small Blend,1998-05-01,2.24,other class,629,0.00843
+RYOCX,Rydex NASDAQ-100 Inv,Large Growth,1994-02-14,1.25,index,,
+RYOFX,Royce Small-Cap Opportunity Svc,Small Value,2000-05-22,1.49,other class,561,0.01197
+RYOTX,Royce Micro-Cap Invmt,Small Blend,1995-11-03,1.24,kept,629,0.00887
+RYPCX,Royce Small-Cap Fund Consult,Small Blend,1997-06-17,1.98,other class,624,0.01291
+RYPNX,Royce Small-Cap Opportunity Invmt,Small Value,1996-11-19,1.24,kept,561,0.00505
+RYPRX,Royce Premier Invmt,Small Blend,1991-12-31,1.22,kept,630,0.00326
+RYSEX,Royce Small-Cap Special Equity Invmt,Small Value,1998-04-30,1.24,kept,563,0.00326
+RYTCX,Royce Small-Cap Total Return Consult,Small Value,2001-10-16,2.24,other class,564,0.00507
+RYTRX,Royce Small-Cap Total Return Invmt,Small Value,1993-12-15,1.23,kept,564,0.00341
+RYVFX,Royce Small-Cap Value Service,Small Value,2001-06-14,1.49,bad data,565,0.02632
+RYVPX,Royce Small-Cap Growth Svc,Small Growth,2001-06-14,1.49,bad data,704,0.0201
+SABTX,SA US Value,Large Value,1999-08-05,0.74,bad data,105,0.08284
+SAGCX,ClearBridge Growth C,Mid-Cap Growth,1993-05-12,1.86,other class,517,38.59755
+SAGWX,Touchstone Small Company A,Small Blend,1993-02-26,1.11,bad data,631,0.02064
+SAGYX,ClearBridge Growth I,Mid-Cap Growth,1996-01-30,0.84,kept,517,0.00418
+SAIFX,ClearBridge Large Cap Value I,Large Value,1980-01-02,0.49,kept,106,0.00189
+SAMKX,SA US Core Market,Large Blend,1999-08-05,0.68,bad data,234,0.01978
+SAOPX,Barrett Opportunity Retail,Large Blend,1980-01-02,0.99,bad data,235,0.03664
+SAPCX,ClearBridge Appreciation C,Large Blend,1993-02-04,1.66,other class,236,0.00125
+SAPYX,ClearBridge Appreciation I,Large Blend,1996-01-29,0.67,kept,236,0.00131
+SASMX,ClearBridge Small Cap Growth A,Small Growth,1998-06-30,1.2,kept,705,0.00392
+SAUMX,SA US Small Company,Small Blend,1999-08-05,0.89,bad data,632,0.10356
+SBLGX,ClearBridge Large Cap Growth A,Large Growth,1997-07-14,1.01,other class,363,0.00305
+SBLYX,ClearBridge Large Cap Growth I,Large Growth,1997-10-15,0.73,kept,363,0.00285
+SBMAX,ClearBridge Mid Cap A,Mid-Cap Blend,1998-08-31,1.15,other class,456,0.00264
+SBMLX,ClearBridge Mid Cap C,Mid-Cap Blend,1998-08-31,1.89,other class,456,0.00279
+SBPLX,ClearBridge Dividend Strategy C,Large Value,1998-06-15,1.75,other class,107,0.00853
+SBSDX,Franklin S&P 500 Index D,Large Blend,1998-08-04,0.34,index,,
+SBSPX,Franklin S&P 500 Index A,Large Blend,1997-12-31,0.54,index,,
+SCDGX,DWS Core Equity S,Large Blend,1980-01-02,0.55,kept,237,0.00264
+SCETX,Virtus Ceredex Small-Cap Value Eq I,Small Blend,1997-01-31,0.82,bad data,633,0.2134
+SCGSX,DWS Capital Growth S,Large Growth,2000-07-14,0.66,kept,364,0.00258
+SCPIX,DWS S&P 500 Index S,Large Blend,1997-08-29,0.29,index,,
+SCQGX,DWS Large Cap Focus Growth S,Large Growth,1991-05-15,0.78,kept,365,0.00299
+SCSAX,Allspring Common Stock A,Mid-Cap Blend,2000-11-30,1.22,kept,457,0.00462
+SCSCX,Touchstone Large Cap Focused C,Large Blend,1998-05-04,1.8,other class,238,0.00126
+SCSMX,ClearBridge Small Cap Growth C,Small Growth,1998-06-30,2.0,other class,705,0.08638
+SCUIX,Hartford Schroders US Small Cap Opps I,Small Blend,1993-08-05,1.1,kept,634,0.00352
+SCVAX,Allspring Small Company Value A,Small Value,1997-06-02,1.15,bad data,566,
+SDGAX,DWS Capital Growth A,Large Growth,2001-06-22,0.89,other class,364,0.00253
+SDGCX,DWS Capital Growth C,Large Growth,2001-06-22,1.76,other class,364,0.00276
+SDSCX,BNY Mellon Sm/Md Cp Gr I,Mid-Cap Growth,1996-06-20,0.79,bad data,518,0.01583
+SECEX,NAA Large Core A,Large Blend,1980-01-02,1.25,bad data,239,0.01887
+SECIX,NAA Large Cap Value A,Large Value,1980-01-02,1.1,other class,108,0.02997
+SECUX,NAA Mid Growth A,Mid-Cap Growth,1980-01-02,1.52,bad data,519,0.0146
+SEEGX,JPMorgan Large Cap Growth I,Large Growth,1992-02-28,0.69,bad data,345,0.01316
+SEGIX,NAA Large Cap Value C,Large Value,1999-01-29,1.85,kept,108,0.00983
+SELCX,SEI Large Cap Growth F (SIMT),Large Growth,1994-12-20,0.88,other class,366,0.01068
+SEMCX,SEI Mid-Cap F (SIMT),Mid-Cap Blend,1993-02-25,0.98,kept,458,0.00328
+SENAX,Allspring Mid Cap Growth Fund - Cl A,Mid-Cap Growth,2000-02-24,1.18,bad data,520,0.03406
+SENCX,Touchstone Large Cap Focused A,Large Blend,1973-05-03,0.97,kept,238,0.00243
+SESVX,SEI Small Cap Value F (SIMT),Small Value,1994-12-20,1.09,kept,567,0.00291
+SEUIX,SEI Large Cap Value I (SIMT),Large Value,2001-08-06,1.1,other class,109,0.10939
+SEVAX,NAA SMid Cap Value A,Small Value,1997-04-30,1.15,bad data,568,0.01725
+SEVSX,NAA SMid Cap Value C,Small Value,1999-01-29,2.0,bad data,568,1.06292
+SFECX,NAA Large Core C,Large Blend,1999-01-29,2.0,bad data,239,6.649
+SGFFX,Sparrow Growth A,Large Growth,1998-09-30,1.78,other class,367,0.00298
+SGGAX,DWS Large Cap Focus Growth A,Large Growth,1999-07-30,1.03,other class,365,0.00307
+SGGCX,DWS Large Cap Focus Growth C,Large Growth,2000-12-29,1.78,other class,365,0.00346
+SGGIX,DWS Large Cap Focus Growth Inst,Large Growth,2000-12-29,0.78,other class,365,0.00298
+SGNFX,Sparrow Growth No-Load,Large Growth,2000-11-09,1.28,kept,367,0.00309
+SGPIX,ProFunds Small Cap Growth Inv,Small Blend,2001-08-31,1.78,index,,
+SGPSX,ProFunds Small Cap Growth Svc,Small Blend,2001-08-31,2.78,index,,
+SGRAX,Allspring Growth A,Large Growth,2000-02-24,1.12,other class,368,0.00578
+SGRNX,Allspring Growth Inst,Large Growth,2000-02-24,0.75,kept,368,0.00395
+SHAPX,ClearBridge Appreciation A,Large Blend,1973-05-03,0.91,other class,236,0.00923
+SHRAX,ClearBridge Growth A,Mid-Cap Growth,1983-10-24,1.13,other class,517,0.00506
+SINAX,ClearBridge Large Cap Value A,Large Value,1994-12-30,0.79,other class,106,0.00859
+SINOX,ClearBridge Large Cap Value C,Large Value,1994-12-30,1.54,other class,106,0.00096
+SIVIX,State Street Instl Small-Cap Equity Inv,Small Blend,1998-07-31,0.75,bad data,635,0.0404
+SKSEX,AMG GW&K Small Cap Value N,Small Blend,1987-04-23,1.15,kept,636,0.00479
+SLASX,Selected American Shares S,Large Value,1980-01-02,0.97,kept,110,0.00143
+SLCCX,ClearBridge Large Cap Growth C,Large Growth,1997-07-14,1.73,other class,363,0.00391
+SLCGX,Saratoga Large Capitalization Growth I,Large Growth,1994-09-01,1.83,kept,369,0.00346
+SLCVX,Saratoga Large Capitalization Value I,Mid-Cap Blend,1994-09-01,1.79,kept,459,0.00157
+SLGCX,Saratoga Large Capitalization Growth C,Large Growth,1998-12-31,2.83,other class,369,0.01903
+SLPIX,ProFunds Small Cap Inv,Small Blend,2001-08-31,1.78,index,,
+SLPSX,ProFunds Small Cap Svc,Small Blend,2001-08-31,2.78,index,,
+SLVAX,Columbia Select Large Cap Value A,Large Value,1997-04-25,0.85,other class,111,0.00096
+SLVCX,Saratoga Large Capitalization Value C,Mid-Cap Blend,1998-12-31,2.77,other class,459,0.00225
+SLVIX,Columbia Select Large Cap Value Inst2,Large Value,2001-11-30,0.53,kept,111,0.00699
+SMBYX,ClearBridge Mid Cap I,Mid-Cap Blend,1998-12-03,0.84,kept,456,0.00252
+SMCIX,Shelton S&P Smallcap Index Investor,Small Blend,1996-09-30,0.86,index,,
+SMCPX,ClearBridge Mid Cap 1,Mid-Cap Blend,2000-09-11,0.85,other class,456,0.01064
+SMDLX,ClearBridge Tactical Dividend Income C,Large Value,2000-09-22,2.1,other class,23,0.00041
+SMEAX,Invesco Small Cap Equity A,Small Blend,2000-08-31,1.22,kept,637,0.0041
+SMECX,Invesco Small Cap Equity C,Small Blend,2000-08-31,1.97,other class,637,0.00631
+SMGIX,Columbia Contrarian Core Inst,Large Blend,1992-12-11,0.73,kept,190,0.00142
+SMMIX,Invesco Summit P,Large Growth,1982-10-29,0.82,bad data,370,0.04207
+SMVFX,Virtus Ceredex Mid-Cap Value Equity C,Mid-Cap Blend,2001-11-30,1.76,bad data,460,0.01748
+SMVTX,Virtus Ceredex Mid-Cap Value Equity I,Mid-Cap Blend,2001-11-30,0.99,bad data,460,0.02056
+SNIGX,Sit Large Cap Growth,Large Growth,1982-09-02,1.0,kept,371,0.00622
+SNXFX,Schwab 1000 Index,Large Blend,1991-04-02,0.05,index,,
+SOAVX,Spirit of America Large Cap Value A,Large Blend,1998-08-18,1.53,bad data,240,
+SOPAX,ClearBridge Dividend Strategy A,Large Value,1992-11-06,1.0,other class,107,0.00436
+SOPVX,Allspring Opportunity A,Large Blend,2000-02-24,1.1,kept,241,0.00269
+SOPYX,ClearBridge Dividend Strategy I,Large Value,1996-02-07,0.73,kept,107,0.00318
+SPECX,Alger Spectra A,Large Growth,1995-12-21,1.53,kept,372,0.00869
+SPEGX,Alger Responsible Investing A,Large Growth,2000-12-07,1.1,bad data,373,0.11609
+SPFAX,PGIM Jennison Focused Growth A,Large Growth,2000-05-31,1.03,other class,374,0.00967
+SPFCX,PGIM Jennison Focused Growth C,Large Growth,2000-05-31,1.78,other class,374,0.00879
+SPFIX,Shelton S&P 500 Index Investor,Large Blend,1992-04-20,0.42,index,,
+SPFZX,PGIM Jennison Focused Growth Z,Large Growth,2000-05-31,0.75,kept,374,0.00602
+SPGIX,SEI Large Cap Growth I (SIMT),Large Growth,2001-08-06,1.11,kept,366,0.00443
+SPGRX,DWS Equity Sector Strategy Fund Class S,Large Blend,1996-11-15,0.48,kept,242,0.00554
+SPIAX,Invesco S&P 500 Index A,Large Blend,1997-09-26,0.54,index,,
+SPICX,Invesco S&P 500 Index C,Large Blend,1997-05-26,1.29,index,,
+SPIDX,Invesco S&P 500 Index Y,Large Blend,1997-09-26,0.29,index,,
+SPMIX,Shelton S&P Midcap Index Investor,Mid-Cap Blend,1992-04-20,0.63,index,,
+SPSCX,Sterling Capital Behav Sm Cp Val Eq Intl,Small Value,1996-12-31,0.84,kept,569,0.00348
+SPWIX,SEI Small Cap Growth I (SIMT),Small Growth,2001-08-03,1.32,kept,706,0.00576
+SRVEX,Victory Diversified Stock A,Large Blend,1989-10-20,1.04,kept,170,0.00316
+SSAQX,State Street US Core Equity Fund,Large Blend,1995-03-20,0.13,bad data,243,0.01042
+SSCCX,Saratoga Small Capitalization C,Small Blend,1998-12-31,3.59,bad data,638,0.24468
+SSCGX,SEI Small Cap Growth F (SIMT),Small Growth,1995-09-13,1.09,other class,706,0.04044
+SSCOX,Touchstone Small Company C,Small Blend,2001-07-09,1.96,bad data,631,1.38876
+SSCPX,Saratoga Small Capitalization I,Small Blend,1994-09-01,2.5,bad data,638,0.22939
+SSCVX,Columbia Select Small Cap Value A,Small Value,1997-04-25,1.21,kept,570,0.0074
+SSGFX,Saturna Growth,Large Growth,1987-04-01,0.98,bad data,375,0.01323
+SSGSX,Victory Sycamore Small Company Opp A,Small Value,1999-03-26,1.24,kept,544,0.00193
+SSHFX,Sound Shore Investor,Large Value,1985-05-17,0.95,kept,112,0.00309
+SSLCX,DWS Small Cap Core S,Small Blend,1996-09-25,0.89,kept,639,0.00101
+SSMGX,Sit Small Cap Growth,Mid-Cap Growth,1995-12-06,1.5,kept,521,0.00562
+SSPIX,SEI S&P 500 Index F (SIMT),Large Blend,1996-02-28,0.25,index,,
+SSTFX,Virtus KAR Capital Growth C,Large Growth,1997-10-31,2.01,bad data,358,0.03284
+SSVIX,Columbia Select Small Cap Value Inst2,Small Value,2001-11-30,0.92,other class,570,0.03203
+STCAX,Virtus Silvant Large-Cap Growth Stk I,Large Growth,1992-06-30,0.67,kept,376,0.00782
+STCIX,Virtus Silvant Large-Cap Growth Stk A,Large Growth,1992-06-09,1.03,other class,376,0.00812
+STFAX,State Street Equity 500 Index Adm,Large Blend,2001-04-19,0.17,index,,
+STFGX,State Farm Growth,Large Blend,1980-01-02,0.12,bad data,244,0.01114
+STMSX,SEI Tax-Managed Small/Mid Cap F (SIMT),Small Blend,2000-10-31,1.07,kept,640,0.00595
+STRGX,Sterling Capital MdCp Relatv Val Instl,Mid-Cap Blend,1980-01-02,0.92,kept,461,0.00642
+STSEX,BlackRock Exchange BlackRock,Large Blend,1980-01-02,0.99,kept,245,0.00895
+STSVX,BNY Mellon Sm Cp Val I,Small Value,2000-01-31,1.09,bad data,571,0.12851
+STVTX,Virtus Ceredex Large-Cap Value Equity I,Large Value,1993-02-12,0.89,kept,113,0.006
+SUFCX,NAA Mid Growth C,Mid-Cap Growth,1999-01-29,2.27,bad data,519,3.79155
+SUPAX,DWS Equity Sector Strategy Fund Class A,Large Blend,2000-12-29,0.73,other class,242,0.00504
+SUPCX,DWS Equity Sector Strategy Fund Class C,Large Blend,2000-12-29,1.48,other class,242,0.00555
+SUSIX,State Street Instl US Equity Inv,Large Blend,1997-11-25,0.38,bad data,246,0.07007
+SUSSX,State Street Instl US Equity Svc,Large Blend,2001-01-02,0.63,bad data,246,0.06364
+SUVAX,PGIM Quant Solutions Large-Cap Val A,Large Value,2001-03-30,1.11,other class,114,0.00528
+SUVCX,PGIM Quant Solutions Large-Cap Val C,Large Value,2001-03-30,2.13,other class,114,0.00585
+SUVZX,PGIM Quant Solutions Large-Cap Val Z,Large Value,2001-03-30,0.79,kept,114,0.00526
+SUWAX,DWS Core Equity A,Large Blend,1999-07-30,0.82,other class,237,0.00267
+SUWCX,DWS Core Equity C,Large Blend,2000-12-29,1.6,other class,237,0.00275
+SVIIX,Virtus Ceredex Large-Cap Value Equity A,Large Value,1993-02-17,1.24,other class,113,0.00634
+SVLCX,Columbia Select Large Cap Value C,Large Value,1999-05-26,1.6,other class,111,0.00081
+SVPIX,ProFunds Small Cap Value Inv,Small Value,2001-08-31,1.78,index,,
+SVPSX,ProFunds Small Cap Value Svc,Small Value,2001-08-31,2.78,index,,
+SVSPX,State Street S&P 500 Index N,Large Blend,1992-12-30,0.157,index,,
+SWANX,Schwab Core Equity,Large Blend,1996-06-28,0.73,kept,247,0.00285
+SWPPX,Schwab S&P 500 Index,Large Blend,1997-05-20,0.02,index,,
+SWSSX,Schwab Small Cap Index,Small Blend,1997-05-19,0.04,index,,
+SWTSX,Schwab Total Stock Market Index,Large Blend,1999-05-28,0.03,index,,
+SZCAX,DWS Small Cap Core A,Small Blend,2001-06-22,1.15,other class,639,0.00366
+SZCCX,DWS Small Cap Core C,Small Blend,2001-06-22,1.94,other class,639,0.00122
+TAAGX,Timothy Plan Small/Mid Cap Growth Cl A,Mid-Cap Growth,2000-10-24,1.61,kept,522,0.0022
+TAGRX,JHancock Fundamental Large Cap Core A,Large Blend,1980-01-02,1.01,other class,187,0.0029
+TASCX,Third Avenue Small Cap Value Instl,Small Value,1997-03-31,1.19,kept,572,0.00606
+TASVX,PGIM Quant Solutions Small-Cap Val Z,Small Value,1993-01-05,0.8,bad data,573,0.11579
+TBDAX,PGIM Jennison Diversified Growth A,Large Growth,1999-11-03,0.78,kept,377,0.00719
+TBDCX,PGIM Jennison Diversified Growth C,Large Growth,1999-11-03,1.79,other class,377,0.00689
+TCGCX,Thornburg Focus Growth C,Large Growth,2000-12-27,1.87,other class,378,0.00953
+TCRAX,American Century Growth A,Large Growth,1997-06-04,1.08,other class,379,0.00384
+TEGAX,Touchstone Mid Cap Growth A,Mid-Cap Growth,1994-09-30,1.21,kept,523,0.00457
+TFFYX,Touchstone Focused Y,Large Blend,1999-02-12,0.86,bad data,248,0.06995
+TGCEX,TCW Concentrated Large Cap Growth I Cl,Large Growth,1993-02-26,0.77,kept,380,0.00264
+TGCNX,TCW Concentrated Large Cap Growth N Cl,Large Growth,1999-02-26,0.9,other class,380,0.00326
+TGDVX,TCW Relative Value Large Cap N,Large Value,1997-12-31,0.85,bad data,115,0.01496
+TGFRX,Tanaka Growth,Large Growth,1998-12-29,1.95,kept,381,0.00329
+TGVCX,Touchstone Dynamic Large Cap Growth C,Large Growth,1999-07-30,1.73,other class,382,0.34727
+TGVFX,Touchstone Dynamic Large Cap Growth A,Large Growth,1995-09-29,1.01,kept,382,0.00251
+TGVNX,TCW Relative Value Mid Cap N,Mid-Cap Value,2000-05-12,0.95,kept,431,0.00285
+TGVOX,TCW Relative Value Mid Cap I,Mid-Cap Value,1997-10-31,0.85,other class,431,0.01177
+THCGX,Thornburg Focus Growth A,Large Growth,2000-12-27,1.36,kept,378,0.00642
+THLCX,Thrivent Large Cap Growth S,Large Growth,1999-10-29,0.74,bad data,268,0.01436
+THPGX,Thompson LargeCap,Large Value,1992-02-10,0.99,kept,116,0.00221
+TIEIX,Nuveen Equity Index R6,Large Blend,1999-06-14,0.04,index,,
+TIGRX,Nuveen Core Equity R6,Large Blend,1999-06-14,0.4,bad data,249,0.12961
+TILCX,T. Rowe Price Lrg Cp Va I,Large Value,2000-03-30,0.56,bad data,117,0.01237
+TISCX,Nuveen Large Cap Responsible Eq R6,Large Blend,1999-06-14,0.17,bad data,250,0.01682
+TLGAX,Timothy Plan Large/Mid Cap Growth A,Large Growth,2000-10-25,1.44,kept,383,0.00138
+TLGUX,Morgan Stanley Pathway Large Cap Eq,Large Blend,1995-11-01,,no prices,,
+TLVAX,Timothy Plan Large/Mid Cap Value A,Mid-Cap Blend,1999-07-30,1.41,kept,462,0.00146
+TLVIX,Thrivent Large Cap Value S,Large Value,1999-10-29,0.56,bad data,1,0.0115
+TMCAX,RBC SMID Cap Growth A,Small Growth,1994-05-31,1.07,bad data,707,0.03243
+TMCIX,RBC SMID Cap Growth I,Small Growth,1996-06-20,0.82,bad data,707,0.02773
+TMLCX,SEI Tax-Managed Large Cap F (SIMT),Large Blend,1998-03-04,0.89,kept,251,0.0012
+TMSIX,Thrivent Mid Cap Stock S,Mid-Cap Blend,1997-12-29,0.75,other class,436,0.01018
+TOCQX,Tocqueville,Large Blend,1987-01-13,1.2,kept,252,0.00228
+TOECX,Touchstone Mid Cap Growth C,Mid-Cap Growth,1994-09-30,2.01,other class,523,0.83552
+TORYX,Torray Equity Income Fund,Large Value,1990-12-17,0.95,kept,118,0.00463
+TPLNX,Timothy Plan Small Cap Value A,Small Blend,1994-03-21,1.5,kept,641,0.00919
+TQCAX,Touchstone Dividend Equity A,Large Value,1998-06-08,0.99,other class,119,0.22442
+TQCCX,Touchstone Dividend Equity C,Large Value,1998-06-08,1.69,kept,119,0.00426
+TRBCX,T. Rowe Price Blue Chip Growth,Large Growth,1993-06-30,0.7,kept,348,0.00166
+TRDFX,Steward Values Enhanced SmMidCapA,Small Blend,1996-06-11,0.81,bad data,642,0.02299
+TRLGX,T. Rowe Price Lrg Cp Gr I,Large Growth,2001-10-31,0.55,bad data,384,0.01477
+TRMCX,T. Rowe Price Mid-Cap Value,Mid-Cap Value,1996-06-28,0.87,kept,432,0.00246
+TRMVX,SEI Large Cap Value F (SIMT),Large Value,1987-04-20,0.88,kept,109,0.00217
+TRSAX,T. Rowe Price Growth Stock Adv,Large Growth,2001-12-31,0.92,other class,357,0.0017
+TRSSX,T. Rowe Price Instl Small-Cap Stock,Small Growth,2000-03-31,0.66,other class,696,0.01744
+TRVLX,T. Rowe Price Value,Large Value,1994-09-30,0.71,kept,95,0.00208
+TSCIX,AMG TimesSquare Small Cap Growth Z,Small Growth,2000-01-24,0.97,bad data,708,0.11758
+TSCPX,AMG TimesSquare Small Cap Growth N,Small Growth,2000-01-24,1.17,bad data,708,0.11802
+TSCSX,Thrivent Small Cap Stock S,Small Blend,1997-12-29,0.79,bad data,579,0.11491
+TSGUX,Morgan Stanley Pathway Sm-Mid Cap Eq,Small Blend,1995-11-01,,no prices,,
+TSWEX,TSW Large Cap Value Institutional,Large Value,1992-07-17,0.75,kept,120,0.00199
+TVAFX,Thornburg American Opportunities A,Large Value,1995-09-29,1.29,other class,121,0.00568
+TVCFX,Thornburg American Opportunities C,Large Value,1995-09-29,1.87,other class,121,0.00613
+TVIFX,Thornburg American Opportunities I,Large Value,1998-10-30,0.87,kept,121,0.00382
+TVLYX,Touchstone Value Y,Large Value,1998-09-14,0.83,bad data,122,0.60237
+TWADX,American Century Value A,Large Value,1996-09-30,1.19,other class,6,0.00362
+TWCAX,American Century Select A,Large Growth,1997-08-07,1.15,other class,385,0.0031
+TWCCX,American Century Ultra C,Large Growth,2001-10-29,1.87,other class,386,0.00351
+TWCGX,American Century Growth Inv,Large Growth,1980-01-02,0.83,other class,379,0.00367
+TWCIX,American Century Select Inv,Large Growth,1980-01-02,0.9,other class,385,0.003
+TWCUX,American Century Ultra Inv,Large Growth,1981-10-30,0.87,other class,386,0.00262
+TWEAX,American Century Equity Income A,Large Value,1997-03-07,1.2,other class,5,0.00561
+TWEIX,American Century Equity Income Inv,Large Value,1994-07-29,0.95,kept,5,0.0062
+TWGIX,American Century Growth I,Large Growth,1997-06-16,0.63,kept,379,0.00586
+TWHIX,American Century Heritage Inv,Mid-Cap Growth,1987-11-10,1.0,other class,468,0.00418
+TWSIX,American Century Select I,Large Growth,1997-03-13,0.7,kept,385,0.00302
+TWUAX,American Century Ultra A,Large Growth,1996-10-02,1.12,other class,386,0.00279
+TWUIX,American Century Ultra I,Large Growth,1996-11-14,0.67,kept,386,0.0025
+TWVLX,American Century Value Inv,Large Value,1993-08-31,0.94,other class,6,0.00431
+UBVLX,Undiscovered Managers Behavioral Val L,Small Value,1998-12-28,0.9,bad data,574,0.0174
+UMBHX,Carillon Chartwell Small Cap I,Small Growth,1986-10-31,0.89,bad data,709,0.04778
+USAAX,Victory Growth,Large Growth,1980-01-02,0.88,kept,387,0.00268
+USAUX,Victory Aggressive Growth,Large Growth,1981-07-29,0.65,kept,388,0.00363
+USBNX,Pear Tree Polaris Small Cap Ord,Small Value,1992-08-03,1.35,other class,560,0.00174
+USBOX,Pear Tree Quality Ordinary,Large Blend,1985-05-06,1.12,other class,232,0.00345
+USCAX,Victory Small Cap Stock,Small Blend,1999-07-30,1.01,bad data,643,0.01167
+USGLX,JHancock U.S. Global Leaders Growth A,Large Growth,1995-09-29,1.11,kept,389,0.00248
+USGRX,Victory Growth & Income,Large Blend,1993-05-28,0.83,kept,253,0.0014
+USISX,Victory Income Stock,Large Value,1987-05-04,0.72,bad data,123,0.01074
+USMIX,Victory Extended Market Index,Small Blend,2000-10-27,0.34,index,,
+USNQX,Victory NASDAQ-100 Index,Large Growth,2000-10-27,0.42,index,,
+USSPX,Victory 500 Index Member,Large Blend,1996-04-30,0.22,index,,
+UVALX,Victory Value,Large Value,2001-08-03,0.92,bad data,124,0.07021
+VADAX,Invesco Equally-Wtd S&P 500 A,Large Blend,1997-07-28,0.53,index,,
+VADCX,Invesco Equally-Wtd S&P 500 C,Large Blend,1997-07-28,1.27,index,,
+VADDX,Invesco Equally-Wtd S&P 500 Y,Large Blend,1997-07-28,0.28,index,,
+VALLX,Value Line Larger Companies Focused Inv,Large Growth,1980-01-02,1.13,bad data,390,0.02149
+VALSX,Value Line Select Core Inv,Mid-Cap Blend,1980-01-02,1.16,bad data,463,0.01301
+VAPPX,VALIC Company I Capital Appreciation,Large Growth,1998-09-01,0.68,bad data,391,0.329
+VASVX,Vanguard Selected Value Inv,Mid-Cap Value,1996-02-15,0.34,kept,433,0.00502
+VCBCX,VALIC Company I Systematic Growth,Large Growth,2000-11-02,0.64,bad data,392,0.01125
+VCGAX,VALIC Company I Systematic Core Fund,Large Blend,1997-03-07,0.63,kept,254,0.00853
+VCIGX,VALIC Company I Dividend Value,Large Value,2000-12-11,0.67,kept,125,0.0048
+VCNIX,VALIC Company I NASDAQ-100 Index,Large Growth,2000-10-03,0.42,index,,
+VCSLX,VALIC Company I Small Cap Index,Small Blend,1995-12-27,0.36,index,,
+VDIGX,Vanguard Dividend Growth Inv,Large Blend,1992-05-15,0.2,kept,255,0.0062
+VEIPX,Vanguard Equity-Income Inv,Large Value,1988-03-21,0.26,kept,126,0.00246
+VEIRX,Vanguard Equity-Income Adm,Large Value,2001-08-13,0.17,other class,126,0.01636
+VETAX,Victory Sycamore Established Value A,Mid-Cap Value,2000-05-05,0.89,kept,410,0.00111
+VEXAX,Vanguard Extended Market Index Admiral,Mid-Cap Blend,2000-11-13,0.05,index,,
+VEXMX,Vanguard Extended Market Index Investor,Mid-Cap Blend,1987-12-21,0.19,index,,
+VEXPX,Vanguard Explorer Inv,Small Growth,1980-01-02,0.39,other class,710,0.00438
+VEXRX,Vanguard Explorer Adm,Small Growth,2001-11-12,0.28,kept,710,0.00447
+VFIAX,Vanguard 500 Index Admiral,Large Blend,2000-11-13,0.04,index,,
+VFINX,Vanguard 500 Index Investor,Large Blend,1980-01-02,0.14,index,,
+VFTNX,Vanguard FTSE Social Index I,Large Blend,2000-05-31,0.03,index,,
+VGIAX,Vanguard Growth & Income Adm,Large Blend,2001-05-14,0.28,kept,256,0.00434
+VGICX,JPMorgan US Value C,Large Value,1997-12-31,1.44,other class,127,0.00225
+VGIIX,JPMorgan US Value I,Large Value,1996-01-24,0.69,kept,127,0.00202
+VGRIX,JPMorgan US Value A,Large Value,1987-09-08,0.94,other class,127,0.00211
+VHCAX,Vanguard Capital Opportunity Adm,Large Blend,2001-11-12,0.32,kept,257,0.00364
+VHCOX,Vanguard Capital Opportunity Inv,Large Blend,1995-09-05,0.4,other class,257,0.00359
+VHIAX,JPMorgan Growth Advantage A,Large Growth,1999-10-29,0.99,kept,393,0.00289
+VIEIX,Vanguard Extended Market Index Instl,Mid-Cap Blend,1997-07-07,0.04,index,,
+VIGAX,Vanguard MStar Growth Index Admiral,Large Growth,2000-11-13,0.05,index,,
+VIGIX,Vanguard MStar Growth Indx Institutional,Large Growth,1998-05-14,0.03,index,,
+VIGRX,Vanguard MStar Growth Index Investor,Large Growth,1992-10-30,0.17,index,,
+VIIIX,Vanguard Institutional Index Instl Pl,Large Blend,1997-07-07,0.02,index,,
+VIMAX,Vanguard MStar Mid Cap Index Admiral,Mid-Cap Blend,2001-11-12,0.05,index,,
+VIMSX,Vanguard MStar Mid Cap Index Investor,Mid-Cap Blend,1998-05-21,0.17,index,,
+VINIX,Vanguard Institutional Index I,Large Blend,1990-07-31,0.035,index,,
+VISGX,Vanguard MStar Small Cap Growth Indx Inv,Small Growth,1998-05-21,0.19,index,,
+VISVX,Vanguard MStar Small Cap Value Index,Small Value,1998-05-21,0.19,index,,
+VITNX,Vanguard MStar Inst Ttl Stk Mkt IdxInstl,Large Blend,2001-08-31,0.03,index,,
+VITPX,Vanguard MStar Inst Ttl StkMktIdxInstlPl,Large Blend,2001-05-31,0.02,index,,
+VITSX,Vanguard MStar Total Stk Mkt Idx Instl,Large Blend,1997-07-07,0.03,index,,
+VIVAX,Vanguard MStar Value Index Investor,Large Value,1992-10-30,0.17,index,,
+VIVIX,Vanguard MStar Value Indx Institutional,Large Value,1998-07-02,0.03,index,,
+VLEOX,Value Line Small Cap Opportunities Inv,Small Growth,1993-06-23,1.21,kept,711,0.00443
+VLIFX,Value Line Mid Cap Focused Inv,Mid-Cap Growth,1980-01-02,1.09,kept,524,0.00202
+VMCIX,Vanguard MStar Mid Cap Index Instl,Mid-Cap Blend,1998-05-21,0.03,index,,
+VMGRX,Vanguard Mid Cap Growth Inv,Mid-Cap Growth,1997-12-31,0.33,kept,525,0.00559
+VMIDX,VALIC Company I Mid Cap Index,Mid-Cap Blend,1995-12-28,0.36,index,,
+VOLMX,Volumetric,Large Blend,1987-09-03,1.89,bad data,258,0.08377
+VPMAX,Vanguard PRIMECAP Adm,Large Blend,2001-11-12,0.27,kept,259,0.00501
+VPMCX,Vanguard PRIMECAP Inv,Large Blend,1984-10-31,0.35,other class,259,0.00315
+VQNPX,Vanguard Growth & Income Inv,Large Blend,1986-12-10,0.39,other class,256,0.00433
+VSCAX,Invesco Small Cap Value A,Small Value,1999-06-21,1.07,bad data,575,0.02458
+VSCCX,JPMorgan Small Cap Blend C,Small Blend,1998-01-07,1.64,other class,607,0.00613
+VSCIX,Vanguard MStar Small Cap Index Instl,Small Blend,1997-07-07,0.03,index,,
+VSCOX,JPMorgan Small Cap Blend A,Small Blend,1997-05-19,1.14,kept,607,0.00411
+VSEAX,JPMorgan Small Cap Equity A,Small Blend,1994-12-19,1.14,bad data,644,0.01635
+VSEIX,JPMorgan Small Cap Equity I,Small Blend,1996-05-06,0.89,bad data,644,0.01573
+VSEQX,Vanguard Strategic Equity Inv,Mid-Cap Blend,1995-09-01,0.17,kept,464,0.00494
+VSFAX,Federated Hermes MDT Small Cap Value A,Small Value,1996-02-28,1.14,bad data,576,0.33154
+VSGIX,Vanguard MStar Small Cap Growth Idx Inst,Small Growth,2000-05-24,0.05,index,,
+VSIIX,Vanguard MStar Small Cap Value Idx Instl,Small Value,1999-12-07,0.05,index,,
+VSMAX,Vanguard MStar Small Cap Index Admiral,Small Blend,2000-11-13,0.05,index,,
+VSMCX,Invesco Small Cap Value C,Small Value,1999-06-21,1.82,bad data,575,0.02693
+VSNGX,JPMorgan Mid Cap Equity I,Mid-Cap Blend,1996-12-31,0.79,kept,465,0.00901
+VSRDX,VALIC Company I U.S. Socially Rspnb,Large Blend,1998-09-01,0.36,bad data,260,0.21913
+VSTIX,VALIC Company I Stock Index,Large Blend,1996-01-02,0.22,index,,
+VTCIX,Vanguard Tax-Managed Capital App I,Large Blend,1999-02-24,0.03,kept,261,0.00878
+VTCLX,Vanguard Tax-Managed Capital App Adm,Large Blend,2001-11-12,0.05,other class,261,0.00853
+VTMSX,Vanguard Tax-Managed Small Cap Adm,Small Blend,1999-03-25,0.05,index,645,
+VTSAX,Vanguard MStar Total Stk Mkt Idx Admiral,Large Blend,2000-11-13,0.04,index,,
+VTSIX,Vanguard Tax-Managed Small Cap I,Small Blend,1999-04-21,0.03,index,645,
+VTSMX,Vanguard MStar Total Stk Mkt Idx Invest,Large Blend,1992-04-27,0.06,index,,
+VVIAX,Vanguard MStar Value Index Admiral,Large Value,2000-11-13,0.05,index,,
+VVMCX,VALIC Company I Mid Cap Value,Mid-Cap Value,1998-09-01,0.81,bad data,434,0.24686
+VVOAX,Invesco Value Opportunities A,Mid-Cap Value,2001-06-27,1.01,kept,435,0.00928
+VVOCX,Invesco Value Opportunities C,Mid-Cap Value,2001-06-27,1.76,other class,435,0.00844
+VVSCX,VALIC Company I Small Cap Value,Small Value,1998-09-01,0.85,bad data,577,0.20744
+VVSGX,VALIC Company I Small Cap Growth,Small Growth,1998-09-01,0.88,bad data,712,0.32151
+VWNAX,Vanguard Windsor II Admiral,Large Value,2001-05-14,0.24,other class,128,0.01927
+VWNDX,Vanguard Windsor Investor Shares,Large Value,1980-01-02,0.29,other class,128,0.00326
+VWNEX,Vanguard Windsor Admiral,Large Value,2001-11-12,0.18,kept,128,0.00576
+VWNFX,Vanguard Windsor II Inv,Large Value,1985-06-24,0.33,other class,128,0.00296
+VWUAX,Vanguard US Growth Admiral,Large Growth,2001-08-13,0.24,kept,394,0.00324
+VWUSX,Vanguard US Growth Investor,Large Growth,1980-01-02,0.34,other class,394,0.122
+WAAEX,Wasatch Small Cap Growth Investor,Small Growth,1986-11-18,1.14,bad data,713,0.0108
+WAMCX,Wasatch Ultra Growth,Small Growth,1995-09-15,1.2,bad data,714,0.05517
+WBGSX,William Blair Growth N,Large Growth,1980-01-02,1.2,bad data,279,0.03483
+WBSIX,William Blair Small Cap Growth I,Small Growth,1999-12-27,0.99,other class,715,0.02741
+WBSNX,William Blair Small Cap Growth N,Small Growth,1999-12-27,1.24,kept,715,0.00683
+WBVNX,William Blair Small Cap Value N,Small Value,1996-12-23,1.15,bad data,549,
+WCEAX,Nomura Core Equity Fund Class A,Large Blend,2000-06-30,0.99,other class,262,0.00297
+WCEYX,Nomura Core Equity Fund Class Y,Large Blend,1995-12-04,0.99,kept,262,0.00263
+WDIAX,Wilmington Enhanced Div Inc Strat A,Large Value,1999-08-02,0.75,bad data,129,0.40129
+WDIIX,Wilmington Enhanced Div Inc Strat I,Large Value,1996-06-20,0.5,bad data,129,
+WEECX,TETON Westwood Equity A,Large Value,1994-01-31,1.68,kept,130,0.00552
+WEMMX,TETON Westwood Mighty Mites AAA,Small Blend,1998-05-11,1.53,bad data,646,0.01184
+WEQCX,TETON Westwood Equity C,Large Value,2000-06-15,2.43,other class,130,0.18182
+WESCX,Keeley Small Cap Fund AAA,Small Blend,1997-04-15,1.25,bad data,647,0.01381
+WESWX,TETON Westwood Equity AAA,Large Value,1996-05-22,1.68,other class,130,0.00555
+WFILX,Allspring Index A,Large Blend,1998-11-04,0.44,index,,
+WFINX,Allspring Index C,Large Blend,1999-04-30,1.19,index,,
+WFIOX,Allspring Index Admin,Large Blend,1986-08-15,0.25,index,,
+WFIVX,Wilshire 5000 Index Invmt,Large Blend,1999-01-29,0.56,index,,
+WFSPX,iShares S&P 500 Index K,Large Blend,1993-07-02,0.03,index,,
+WGROX,Wasatch Core Growth,Small Growth,1986-11-28,1.16,bad data,716,0.08613
+WINDX,Wilshire 5000 Index Instl,Large Blend,1999-01-29,0.34,index,,
+WLCGX,Wilshire Large Company Growth Instl,Large Growth,1996-07-15,1.0,bad data,295,0.02632
+WLCVX,Wilshire Large Company Value Instl,Large Value,1996-07-15,1.0,bad data,36,0.04658
+WLGAX,Nomura Large Cap Growth A,Large Growth,2000-06-30,0.89,kept,395,0.00425
+WLGCX,Nomura Large Cap Growth C,Large Growth,2000-06-30,1.64,other class,395,0.00407
+WLGYX,Nomura Large Cap Growth Y,Large Growth,2000-06-30,0.89,other class,395,0.00299
+WMCVX,Wasatch Small Cap Value,Small Blend,1997-12-17,1.17,bad data,648,0.14182
+WMGAX,Nomura Mid Cap Growth A,Mid-Cap Growth,2000-06-30,1.04,other class,526,0.01043
+WMGCX,Nomura Mid Cap Growth C,Mid-Cap Growth,2000-06-30,1.79,other class,526,0.00384
+WMGYX,Nomura Mid Cap Growth Y,Mid-Cap Growth,2000-06-30,1.04,kept,526,0.00288
+WMICX,Wasatch Micro Cap,Small Growth,1995-09-15,1.64,kept,717,0.00837
+WMKGX,WesMark Large Company Fund,Large Blend,1997-03-12,1.14,kept,263,0.00769
+WMKSX,WesMark Small Company Fund,Small Blend,1993-12-31,1.33,kept,649,0.00526
+WMMAX,TETON Westwood Mighty Mites A,Small Blend,1998-05-12,1.53,bad data,646,0.16903
+WMMCX,TETON Westwood Mighty Mites C,Small Blend,2000-06-15,2.28,bad data,646,0.1336
+WOGSX,White Oak Select Growth,Large Blend,1992-07-31,0.9,kept,264,0.00109
+WPGTX,WPG Partners Small Cap Value Div Fund,Small Value,1980-01-02,1.1,kept,578,0.00383
+WPSGX,AB Concentrated Growth Advisor,Large Growth,1994-02-28,0.77,kept,396,0.00498
+WPVLX,Weitz Multi Cap Equity-Investor Cl,Large Blend,1983-05-31,1.06,bad data,265,0.01454
+WRGCX,Nomura Small Cap Growth C,Small Growth,1992-09-21,1.85,other class,718,4.45571
+WSACX,Wellington Shields All-Cap Instl,Large Growth,1995-01-03,1.22,bad data,397,0.06713
+WSCYX,Nomura Small Cap Growth Y,Small Growth,1995-12-29,1.1,kept,718,0.00801
+WSEFX,Boston Trust Walden Equity,Large Blend,1999-06-18,0.95,kept,266,0.00344
+WSGAX,Nomura Small Cap Growth A,Small Growth,2000-06-30,1.1,other class,718,0.01166
+WSHCX,American Funds Washington Mutual C,Large Value,2001-03-15,1.31,other class,15,0.00343
+WSHFX,American Funds Washington Mutual F-1,Large Value,2001-03-15,0.62,other class,15,0.00366
+WSMGX,Wilshire Small Company Growth Instl,Small Growth,1996-07-15,1.1,bad data,661,0.04388
+WSMVX,Wilshire Small Company Value Instl,Small Value,1996-07-15,1.1,bad data,539,0.01774
+WTRCX,Nomura Core Equity Fund Class C,Large Blend,1992-09-21,1.74,other class,262,0.00376
+WVALX,Weitz Large Cap Equity-Investor Cl,Large Blend,1986-05-09,1.03,kept,267,0.00203
+WWNPX,Kinetics Paradigm No Load,Mid-Cap Growth,1999-12-31,1.64,kept,495,0.00422
+WWSAX,Keeley Small Cap Fund A,Small Blend,2001-11-26,1.25,bad data,647,0.01421
+WWSCX,Keeley Small Cap Fund C,Small Blend,2001-11-26,2.0,bad data,647,0.01377
+YACKX,AMG Yacktman I,Large Value,1992-07-02,0.7,kept,131,0.00352

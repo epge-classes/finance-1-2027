@@ -982,26 +982,26 @@ $$
 
 ```{python}
 #| fig-align: center
-#| fig-alt: "Annual four-factor alphas of well-known active US stock mutual funds since 2002, sorted from lowest to highest, each with a 95 percent confidence interval. Most intervals include zero; only a handful of funds at either end are significantly negative or positive."
+#| fig-alt: "Annual four-factor alphas of several hundred active US stock mutual funds since 2002, sorted from lowest to highest, each with a 95 percent confidence interval. Most alphas are below zero, dozens of them significantly; almost none is significantly positive."
 car = pd.concat([ff3m, ff5.mom], axis=1).dropna()
+kept = funds_info[funds_info.status == "kept"]        # the selection rule is in download_funds.py
 fa = []
-for t in funds.columns:
+for t in kept.index:
     d = pd.concat([funds[t].rename("r"), car], axis=1, join="inner").dropna()
-    if len(d) >= 120:
-        fit = sm.OLS(d.r - d.rf, sm.add_constant(d[["mkt_rf", "smb", "hml", "mom"]])).fit()
-        fa.append((t, 12 * fit.params["const"], 12 * fit.bse["const"], fit.tvalues["const"], d.index.min(), d.index.max()))
-fa = pd.DataFrame(fa, columns=["t", "alpha", "se", "tstat", "start", "end"]).set_index("t")
-act = fa[~funds_info.passive.reindex(fa.index)].sort_values("alpha")
+    fit = sm.OLS(d.r - d.rf, sm.add_constant(d[["mkt_rf", "smb", "hml", "mom"]])).fit()
+    fa.append((t, 12 * fit.params["const"], 12 * fit.bse["const"], fit.tvalues["const"], d.index.min(), d.index.max()))
+act = pd.DataFrame(fa, columns=["t", "alpha", "se", "tstat", "start", "end"]).set_index("t").sort_values("alpha")
 n_act = len(act)
 up, down = act.tstat > 1.96, act.tstat < -1.96
 
-fig, ax = plt.subplots(figsize=(10, 3.1))
+fig, ax = plt.subplots(figsize=(12, 3.1))
 pos = np.arange(1, n_act + 1)
-cols = np.where(up, green, np.where(down, red, blue))
-ax.axhline(0, color=slate, lw=1.2)
-ax.vlines(pos, act.alpha - 1.96 * act.se, act.alpha + 1.96 * act.se, colors=cols, lw=1.6, alpha=0.6)
-ax.scatter(pos, act.alpha, s=26, c=cols, zorder=3)
-ax.set_xlim(0, n_act + 1)
+for sel, color, lw, ms, z in ((~(up | down), blue, 0.7, 3, 1), (down, red, 1.1, 5, 2), (up, green, 1.8, 14, 3)):
+    ax.vlines(pos[sel], (act.alpha - 1.96 * act.se)[sel], (act.alpha + 1.96 * act.se)[sel],
+              colors=color, lw=lw, alpha=0.45 if color == blue else 0.8, zorder=z)
+    ax.scatter(pos[sel], act.alpha[sel], s=ms, c=color, zorder=z + 3)
+ax.axhline(0, color=slate, lw=1.2, zorder=4)
+ax.set_xlim(-4, n_act + 5)
 ax.set_xticks([])
 ax.grid(axis="x", visible=False)
 pct_axis(ax)
@@ -1011,15 +1011,15 @@ ax.text(0.02, 0.88, "Significantly positive", color=green, fontweight="bold", tr
 ax.text(0.02, 0.76, "Significantly negative", color=red, fontweight="bold", transform=ax.transAxes)
 fig.tight_layout()
 
-fund_y0, fund_y1 = act.start.min().year, act.end.max().year
 n_up, n_down, n_luck = int(up.sum()), int(down.sum()), num(0.025 * n_act, 0)
 ```
 
-- `{python} n_act` active US stock funds, `{python} fund_y0`–`{python} fund_y1`, net of fees. Median $\alpha$: `{python} pct(act.alpha.median())` a year
+- Every active US stock fund on Yahoo since 2001 with clean data: `{python} n_act` funds
+- Median $\alpha$: `{python} pct(act.alpha.median())` a year, net of fees. Median fee today: `{python} pct(kept.expense_ratio.median() / 100)` a year
 - Significant at 5%: `{python} n_up` positive, `{python} n_down` negative; luck alone gives about `{python} n_luck` each
-- These funds survived and became famous: the sample flatters them
+- Only survivors: Yahoo deletes dead funds, so the sample flatters managers
 
-Source: Yahoo Finance and Ken French, through `{python} month(act.end.max())`. See @Carhart1997; @Fama2010
+Source: Yahoo Finance and Ken French, `{python} month(act.start.min())` to `{python} month(act.end.max())`. See @Carhart1997; @Fama2010
 
 ## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
 
