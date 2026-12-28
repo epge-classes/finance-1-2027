@@ -7,7 +7,7 @@ bibliography: ../asset_pricing_references.bib
 ## Intro
 
 - Where do prices come from?
-- If you ask your friend at an asset management company:
+- Your friend at an asset management company uses one discount rate for all maturities:
 
 $$
 P_t = \sum_{i=1}^{\infty} \frac{\E[D_{t+i} \mid \mathcal{F}_t]}{(1+r_t)^i}
@@ -17,9 +17,9 @@ $$
 
 . . .
 
-- Last class: prices move far more than dividends, so the action is in $r_t$
+- Last class: prices move far more than dividends. How much of that is due to discount rates?
 - @cochrane_presidential_2011: the central question of asset pricing is what drives $r_t$
-- A theory about $P_t$ is a theory about $r_t$, given cash-flow expectations
+- Can one-period expected returns tell us how to discount all those dividends?
 
 ## Our Agenda
 
@@ -43,7 +43,7 @@ Let's do this in proper EPGE style: microfounded first principles
 ## Setup
 
 - A consumer lives for two periods and has an exogenous endowment process $e_t$
-- Preferences captured by expected utility, with Bernoulli utility $u(c)$ and discount factor $\beta$
+- Expected utility with $\beta > 0$ and differentiable, increasing, concave $u(c)$
 - There is a single risky asset that pays a random payoff $x_{t+1}$
 
 ::::: {.columns}
@@ -91,7 +91,8 @@ $$
 
 ## The First-Order Condition
 
-- She picks savings to equate marginal cost and marginal benefit:
+- Assume an interior optimum and that we can differentiate under the expectation
+- She equates marginal cost and marginal benefit:
 
 $$
 \underbrace{u'(c_t)\, P_t}_{\text{marginal cost today}} = \underbrace{\beta\, \E_t\left[u'(c_{t+1})\, x_{t+1}\right]}_{\text{expected marginal benefit tomorrow}}
@@ -107,7 +108,7 @@ $$
 
 . . .
 
-- In a full-blown model: aggregate demand, impose market clearing, find prices
+- Concavity makes the condition sufficient. A binding portfolio constraint can turn it into an inequality
 
 ## The Fundamental Equation
 
@@ -120,9 +121,9 @@ $$
 
 . . .
 
-- Important: $m_{t+1}$ is random. It varies with $c_{t+1}$
-- Important: $m_{t+1}$ is _not_ asset-specific
-- Corollary: all payoffs are priced the same way!
+- With strictly concave $u$, $m_{t+1}$ is high when $c_{t+1}$ is low
+- The same $m_{t+1}$ prices every asset she can freely trade at the margin
+- Does that make the SDF unique?
 
 . . .
 
@@ -140,7 +141,7 @@ Questions?
 
 ## Another Version of the Fundamental Equation
 
-- Define the gross return on the asset as $R_{t+1} \equiv \frac{x_{t+1}}{P_t}$
+- For $P_t \ne 0$, the gross return is $R_{t+1} \equiv \frac{x_{t+1}}{P_t}$ and the net return is $R_{t+1}-1$
 - Example of a stock: $x_{t+1} = D_{t+1} + P_{t+1}$
 - Divide the fundamental equation by $P_t$:
 
@@ -170,12 +171,15 @@ $$
 R_{f,t} = \frac{1}{\E_t[m_{t+1}]}
 $$
 
-- In _any economy_, the risk-free rate is tightly connected to $\E_t[m_{t+1}]$
-- Importance for the literature: models for the risk-free interest rate are super important!
+- When a sure payoff trades, the mean of the SDF pins down its gross return
 
 . . .
 
-- [Exercise: what happens to the price $P_t$ of the single risky asset if our consumer is risk-neutral? Tip: what would happen to her Bernoulli utility function?]{.alert}
+- [Exercise: what happens to $m_{t+1}$ and $P_t$ if our consumer is risk-neutral?]{.alert}
+
+. . .
+
+- Linear utility gives $m_{t+1} = \beta$ and $P_t = \beta\,\E_t[x_{t+1}]$
 
 ## When Do Assets Have High Returns?
 
@@ -205,8 +209,9 @@ $$
 P_t = \frac{\E_t[x_{t+1}]}{R_{f,t}} + \Cov_t(m_{t+1}, x_{t+1})
 $$
 
-- Given cash-flow expectations, assets have high prices when they have a lower risk premium
-- This happens when $\Cov_t(m_{t+1}, x_{t+1}) > 0$
+- Compare assets with positive prices and the same positive expected payoff
+- A higher covariance means a higher price and a lower risk premium
+- Positive covariance puts the price above the risk-neutral benchmark $\E_t[x_{t+1}]/R_{f,t}$
 
 . . .
 
@@ -216,7 +221,7 @@ $$
 
 Two states tomorrow. Marginal utility is high in the recession, so $m$ is high there
 
-|                     | Recession | Boom | Mean | $\Cov(m, x)$ | Price | Expected return |
+|                     | Recession | Boom | Mean | $\Cov(m, x)$ | Price | Expected net return |
 |:--------------------|:---------:|:----:|:----:|:------------:|:-----:|:---------------:|
 | Probability $\pi_s$ | 0.10 | 0.90 | | | | |
 | SDF $m_s$           | 2.4  | 0.8  | 0.96 | | | |
@@ -277,8 +282,8 @@ waBars = [
 
 html`<div style="text-align: center; font-size: 21px; margin: 4px 0 8px 0">
   Price = 96.0 + ${waNow.cov < -0.05 ? `(${fmt1(waNow.cov)})` : fmt1(waNow.cov)} = <b>${fmt1(waNow.P)}</b>
-  &nbsp;·&nbsp; Expected return: <span style="color: #EB811B; font-weight: bold">${fmt1(100 * waNow.ER)}%</span>
-  &nbsp;·&nbsp; Risk-free rate: 4.2%
+  &nbsp;·&nbsp; Expected net return: <span style="color: #EB811B; font-weight: bold">${fmt1(100 * waNow.ER)}%</span>
+  &nbsp;·&nbsp; Net risk-free rate: 4.2%
 </div>
 <div style="display: flex; justify-content: center; column-gap: 20px">
 ${Plot.plot({
@@ -299,13 +304,13 @@ ${Plot.plot({
   width: 720, height: 380, marginLeft: 75, marginBottom: 50, marginRight: 20,
   style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
   x: {label: "Payoff in the recession", labelAnchor: "center", labelArrow: "none", domain: [0, 200], ticks: 5},
-  y: {label: "Expected return", labelAnchor: "center", labelArrow: "none", domain: [-0.15, 0.30], tickFormat: "%", ticks: 6},
+  y: {label: "Expected net return", labelAnchor: "center", labelArrow: "none", domain: [-0.15, 0.30], tickFormat: "%", ticks: 6},
   grid: true,
   clip: true,
   marks: [
     Plot.frame({stroke: "black"}),
     Plot.ruleY([1 / 0.96 - 1], {stroke: "#2D3E50", strokeDasharray: "6,4", strokeWidth: 2}),
-    Plot.text([1 / 0.96 - 1], {x: 198, y: d => d, dy: -14, textAnchor: "end", text: () => "Risk-free rate", fill: "#2D3E50"}),
+    Plot.text([1 / 0.96 - 1], {x: 198, y: d => d, dy: -14, textAnchor: "end", text: () => "Net risk-free rate", fill: "#2D3E50"}),
     Plot.line(waCurve, {x: "xR", y: "ER", stroke: "#0072BC", strokeWidth: 3}),
     Plot.text(["Pays in the boom: cheap, high expected return"], {x: 28, y: 0.25, textAnchor: "start", text: d => d, fill: "#0072BC"}),
     Plot.text(["Pays in the recession: expensive, low expected return"], {x: 168, y: -0.12, textAnchor: "end", text: d => d, fill: "#0072BC"}),
@@ -319,7 +324,7 @@ ${Plot.plot({
 
 ## Variance Is Not Risk
 
-- Take any payoff with $\Cov_t(m_{t+1}, x_{t+1}) = 0$:
+- Take a payoff with nonzero price and $\Cov_t(m_{t+1}, x_{t+1}) = 0$:
 
 $$
 P_t = \frac{\E_t[x_{t+1}]}{R_{f,t}} \qquad \text{and} \qquad \E_t[R_{t+1}] = R_{f,t}
@@ -329,7 +334,7 @@ $$
 
 . . .
 
-- Example: the bond plus a coin flip of $\pm 60$, independent of the state. Its price is still 96
+- Example: the bond plus an independent fair coin flip of $\pm 60$. Its price is still 96
 
 . . .
 
@@ -337,12 +342,12 @@ $$
 ::: {.thmhead}
 Risk is covariance with $m$
 :::
-Only the part of a payoff that moves with $m$ earns a premium. Idiosyncratic risk earns nothing.
+Risk uncorrelated with $m$ earns no premium.
 :::
 
 ## Back to Your Friend
 
-- By the definition of a return, $P_t = \frac{\E_t[x_{t+1}]}{\E_t[R_{t+1}]}$. So the right discount rate is
+- If $\E_t[R_{t+1}] \ne 0$, then $P_t = \frac{\E_t[x_{t+1}]}{\E_t[R_{t+1}]}$. The one-period discount rate satisfies
 
 $$
 \E_t[R_{t+1}] = R_{f,t} \underbrace{-\, R_{f,t}\, \Cov_t(m_{t+1}, R_{t+1})}_{\text{risk premium}}
@@ -350,15 +355,14 @@ $$
 
 . . .
 
-- Your friend discounts expected cash flows at a "risk-adjusted" rate $r_t$
-- The adjustment is a covariance with $m_{t+1}$
-- Each asset has its own $r_t$, but there is only one $m_{t+1}$
+- For one period, your friend's rate is $r_t = \E_t[R_{t+1}]-1$
+- Can we use that same rate for dividends two or three periods ahead?
 
 ## A Quick Look Into Infinite Periods {.tightmath}
 
-- The asset pays dividends $d_{t+1}, d_{t+2}, \ldots$, so its payoff at $t+1$ is now $x_{t+1} = d_{t+1} + P_{t+1}$
+- With dividends $d_{t+1}, d_{t+2}, \ldots$, the one-period payoff is $x_{t+1} = d_{t+1} + P_{t+1}$
 - The consumer maximizes $\E_t\left[\sum_{j=0}^\infty \beta^j u(c_{t+j})\right]$
-- [Exercise: show that, under a certain limiting condition,]{.alert}
+- [Exercise: iterate the pricing equation. Assume $\E_t[m_{t,t+J}P_{t+J}] \to 0$ as $J \to \infty$]{.alert}
 
 $$
 P_t = \E_t\left[m_{t+1}\left(P_{t+1} + d_{t+1}\right)\right] = \E_t\left[\sum_{j=1}^\infty m_{t,t+j}\, d_{t+j}\right], \qquad m_{t,t+j} \equiv \prod_{k=1}^{j} m_{t+k}
@@ -366,13 +370,13 @@ $$
 
 . . .
 
-- Split each term into a mean and a covariance:
+- Assume $\E_t[\sum_{j=1}^\infty |m_{t,t+j}d_{t+j}|] < \infty$ and both series below converge
 
 $$
 P_t = \sum_{j=1}^\infty \E_t[m_{t,t+j}]\, \E_t[d_{t+j}] + \sum_{j=1}^\infty \Cov_t(m_{t,t+j}, d_{t+j})
 $$
 
-- $\E_t[m_{t,t+j}]$ is today's price of one sure unit at $t+j$. Compare with your friend's formula
+- Each maturity has its own discount factor $\E_t[m_{t,t+j}]$ and covariance adjustment
 
 ## Real Returns vs Nominal Returns
 
@@ -414,7 +418,7 @@ Questions?
 
 . . .
 
-- There are $S$ Arrow-Debreu securities, or contingent claims
+- We can trade $S$ Arrow-Debreu securities, or contingent claims, without restrictions
 - Security $s$ pays 1 unit of account if state $s$ occurs, 0 otherwise
 
 . . .
@@ -425,8 +429,8 @@ Questions?
 
 ## Pricing Any Asset {.tightmath}
 
-- An arbitrary asset pays $x_s$ in state $s$. We can replicate it with $x_s$ units of each security $s$
-- By the Law of One Price, its price is:
+- Replicate $(x_1,\ldots,x_S)$ by holding $x_s$ units of each claim $s$
+- By the Law of One Price,
 
 $$
 P = \sum_{s=1}^S \psi_s\, x_s
@@ -434,14 +438,14 @@ $$
 
 . . .
 
-- We can rewrite this as:
+- Multiply and divide by each state's probability $\pi_s$ to find the SDF
 
 $$
 P = \sum_{s=1}^S \pi_s \underbrace{\frac{\psi_s}{\pi_s}}_{\equiv\, m_s} x_s = \sum_{s=1}^S \pi_s\, m_s\, x_s = \E[m x]
 $$
 
-- We have found an SDF: $m_s = \psi_s / \pi_s$
-- [Exercise: show that this SDF is unique, given prices $\psi_s$ and probabilities $\pi_s$]{.alert}
+- [Exercise: given $\psi_s$ and $\pi_s$, show that $m_s = \psi_s / \pi_s$ is unique]{.alert}
+- If traded payoffs don't span all states, several SDFs can fit the same prices
 
 ## A Synthetic Risk-Free Asset
 
@@ -484,10 +488,8 @@ $$
 
 ## Intuition for the Risk-Neutral Measure
 
-- Important: this is a _made up_ measure! _We_ created it
-- It depends on two things:
-    1. The _physical_ probabilities $\pi_s$
-    2. Attitude towards risk, encoded by either $\psi$ or $m$
+- Normalize state prices and you have $\pi^*$, even without knowing the physical probabilities
+- State prices reflect both the likelihood of a state and the value of consumption there
 
 . . .
 
@@ -497,7 +499,7 @@ $$
 \frac{\pi^*_s}{\pi_s} = R_f\, m_s
 $$
 
-- If $m_s$ is high (bad states), then $\pi^*_s > \pi_s$. If $m_s$ is low (good states), then $\pi^*_s < \pi_s$
+- If $m_s > \E[m]$, then $\pi^*_s > \pi_s$. If $m_s < \E[m]$, then $\pi^*_s < \pi_s$
 - In our example: the recession has $\pi_s = 0.10$ but $\pi^*_s = 0.24 / 0.96 = 0.25$
 
 . . .
@@ -566,19 +568,45 @@ ${Plot.plot({
 
 - Pay a lot of attention to states that are either very likely (high $\pi_s$) _or_ really bad (high $m_s$)
 
-## The VIX Is a Risk-Neutral Expectation
+## What Does the VIX Tell Us? {#the-vix-is-a-risk-neutral-expectation}
 
-- Option prices are state prices in disguise: they reveal $\pi^*$
+- Options across strikes can reveal the risk-neutral distribution of the S&P 500 at maturity
+- Let $V$ be its annualized realized variance in decimal units over the next 30 calendar days
+- With a known 30-day discount factor, variance replication gives
 
 $$
-\text{VIX}_t^2 \approx \E^*_t\left[\text{variance of the market over the next 30 days}\right]
+(\text{VIX}_t/100)^2 \approx \E^*_t[V]
 $$
 
 . . .
 
-- Last class: the VIX sits above realized volatility on average [@CarrWu2009; @BollerslevTauchenZhou2009]
-- Volatility jumps in bad states, and bad states have $\pi^*_s > \pi_s$
-- So $\E^*_t[\text{variance}] > \E_t[\text{variance}]$: the gap is a risk premium, not a forecast error
+- With the 30-day nominal SDF $m$, what's the variance risk premium?
+
+$$
+\E^*_t[V] - \E_t[V] = \frac{\Cov_t(m,V)}{\E_t[m]}
+$$
+
+- The premium is positive if variance tends to be high when $m$ is high
+
+## Is the Realized Gap a Risk Premium? {.tightmath}
+
+- The realized gap also includes a forecast error
+
+$$
+\E^*_t[V] - V = \underbrace{\E^*_t[V] - \E_t[V]}_{\text{variance risk premium}} + \underbrace{\E_t[V] - V}_{\text{forecast error}}
+$$
+
+. . .
+
+- Last class we compared _volatilities_ for different indices and horizons
+- Even with the same index and horizon and $\pi^* = \pi$, Jensen's inequality gives
+
+$$
+\sqrt{\E_t[V]} \ge \E_t[\sqrt{V}]
+$$
+
+- The average volatility gap alone can't establish a variance premium
+- For evidence on variance premia, see @CarrWu2009 and @BollerslevTauchenZhou2009
 
 ::: {.btnbar}
 [Last class's figure](../lecture01/lecture01.html#/insurance-against-volatility-is-expensive){.gotobtn target="_blank"}
@@ -620,7 +648,7 @@ Questions?
 
 ## The Consumer Problem With Contingent Claims
 
-- Go back to the two-period model, but allow for $S$ contingent securities
+- Go back to the two-period model with $S$ contingent securities and an interior optimum
 - The consumer chooses consumption $c_t$ today _and_ consumption $c_{t+1}(s)$ in each state tomorrow
 
 $$
@@ -639,22 +667,28 @@ $$
 
 - Using our definitions: $m_s = \frac{\psi_s}{\pi_s} = \beta \frac{u'(c_{t+1}(s))}{u'(c_t)}$. The same SDF as before!
 
-## State Prices Are Marginal Rates of Substitution
+## State Price Ratios Are Marginal Rates of Substitution {#state-prices-are-marginal-rates-of-substitution}
 
 $$
-\frac{m_s}{m_{s'}} = \frac{\psi_s / \pi_s}{\psi_{s'} / \pi_{s'}} = \frac{u'(c_{t+1}(s))}{u'(c_{t+1}(s'))}
+\frac{\psi_s}{\psi_{s'}} = \frac{\pi_s\, u'(c_{t+1}(s))}{\pi_{s'}\, u'(c_{t+1}(s'))}
 $$
 
 - Intuition?
 
 . . .
 
-- She moves consumption across states until her marginal rate of substitution equals the price ratio
-- A state with a high $m_s$ is a state where she ends up consuming little
+- The MRS across states weights marginal utilities by probabilities
+- Divide out the probabilities and you get
+
+$$
+\frac{m_s}{m_{s'}} = \frac{u'(c_{t+1}(s))}{u'(c_{t+1}(s'))}
+$$
+
+- With strictly concave utility, she consumes less in states with higher $m_s$
 
 ## Risk Sharing
 
-- Every investor $i$ faces the same state prices and the same probabilities:
+- With complete markets, common probabilities and interior choices:
 
 $$
 \beta_i\, \frac{u_i'(c^i_{t+1}(s))}{u_i'(c^i_t)} = \frac{\psi_s}{\pi_s} = m_s \qquad \text{for every } i
@@ -662,10 +696,10 @@ $$
 
 . . .
 
-- Marginal utility growth is equalized across investors, state by state
-- Everyone consumes little in the same states: individual consumption moves with _aggregate_ consumption
+- Investors share the same _discounted_ marginal utility growth, state by state
+- With strictly concave utility, everyone ranks states by consumption in the same order
 - Idiosyncratic endowment risk is traded away
-- This is the logic for putting aggregate consumption inside $m$
+- What else do we need to write $m$ in terms of aggregate consumption?
 
 ## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
 
@@ -676,13 +710,13 @@ Questions?
 ## Takeaways
 
 - A first-order condition delivers the fundamental equation: $P_t = \E_t[m_{t+1}\, x_{t+1}]$
-- The SDF is marginal utility growth: high in bad times, the same for every asset
-- The risk-free rate is $1/\E_t[m_{t+1}]$
+- The investor's SDF is discounted marginal utility growth
+- A traded sure payoff has gross return $1/\E_t[m_{t+1}]$
 - Risk premia come from covariance with $m$. Variance alone earns nothing
-- Assets that pay off in bad times are expensive and have low expected returns
+- For a given positive expected payoff, higher covariance with $m$ means a higher price
 - State prices, the SDF and risk-neutral probabilities are three ways to write one price
-- The risk-neutral measure shifts mass to bad states
-- With complete markets, every investor has the same $m$
+- The risk-neutral measure shifts mass to states with $m_s > \E[m]$
+- With complete markets and common beliefs, interior investors share the same $m$
 
 ## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
 
