@@ -35,7 +35,7 @@ format:
 ::: {.lectures}
 - [00]{.num} [Class Setup]{.ttl} [[Slides](lecture00/lecture00.html){.pill} [PDF](lecture00/lecture00.html?print-pdf "Print-ready view: use your browser's Print → Save as PDF"){.pill}]{.links}
 - [01]{.num} [Stylized Facts in Asset Pricing]{.ttl} [[Slides](lecture01/lecture01.html){.pill} [PDF](lecture01/lecture01.html?print-pdf "Print-ready view: use your browser's Print → Save as PDF"){.pill}]{.links}
-- [02]{.num} [Welcome to Class, Mr. SDF]{.ttl} [coming soon]{.soon}
+- [02]{.num} [Welcome to Class, Mr. SDF]{.ttl} [[Slides](lecture02/lecture02.html){.pill} [PDF](lecture02/lecture02.html?print-pdf "Print-ready view: use your browser's Print → Save as PDF"){.pill}]{.links}
 - [03]{.num} [The Geometry of No-Arbitrage]{.ttl} [coming soon]{.soon}
 - [04]{.num} [Beta-Representation of Returns and Factor Models]{.ttl} [coming soon]{.soon}
 - [05]{.num} [The Equity Premium and Risk-Free Rate Puzzles]{.ttl} [coming soon]{.soon}
