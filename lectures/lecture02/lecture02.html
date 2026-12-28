@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="lecture02_files/libs/clipboard/clipboard.min.js"></script>
+<script src="lecture02_files/libs/quarto-html/tabby.min.js"></script>
+<script src="lecture02_files/libs/quarto-html/popper.min.js"></script>
+<script src="lecture02_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="lecture02_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="lecture02_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="lecture02_files/libs/quarto-html/quarto-syntax-highlighting-1ade7394336d1331d49f32fb095297b4.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.10">
+
+  <title>Lecture 2: Welcome to Class, Mr.&nbsp;SDF</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="lecture02_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="lecture02_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #24292e;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #24292e; } /* Normal */
+    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
+    code span.an { color: #6a737d; } /* Annotation */
+    code span.at { color: #d73a49; } /* Attribute */
+    code span.bn { color: #005cc5; } /* BaseN */
+    code span.bu { color: #d73a49; } /* BuiltIn */
+    code span.cf { color: #d73a49; } /* ControlFlow */
+    code span.ch { color: #032f62; } /* Char */
+    code span.cn { color: #005cc5; } /* Constant */
+    code span.co { color: #6a737d; } /* Comment */
+    code span.cv { color: #6a737d; } /* CommentVar */
+    code span.do { color: #6a737d; } /* Documentation */
+    code span.dt { color: #d73a49; } /* DataType */
+    code span.dv { color: #005cc5; } /* DecVal */
+    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
+    code span.ex { color: #d73a49; font-weight: bold; } /* Extension */
+    code span.fl { color: #005cc5; } /* Float */
+    code span.fu { color: #6f42c1; } /* Function */
+    code span.im { color: #032f62; } /* Import */
+    code span.in { color: #6a737d; } /* Information */
+    code span.kw { color: #d73a49; } /* Keyword */
+    code span.op { color: #24292e; } /* Operator */
+    code span.ot { color: #6f42c1; } /* Other */
+    code span.pp { color: #d73a49; } /* Preprocessor */
+    code span.re { color: #6a737d; } /* RegionMarker */
+    code span.sc { color: #005cc5; } /* SpecialChar */
+    code span.ss { color: #032f62; } /* SpecialString */
+    code span.st { color: #032f62; } /* String */
+    code span.va { color: #e36209; } /* Variable */
+    code span.vs { color: #032f62; } /* VerbatimString */
+    code span.wa { color: #ff5555; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="lecture02_files/libs/revealjs/dist/theme/quarto-f1287b4b9c84cc2be3a05f04e7d33ec0.css">
+  <link href="lecture02_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="lecture02_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="lecture02_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="lecture02_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <!-- Text is set in Arial. Arimo (metric-compatible with Arial) downloads only as a
+       fallback where Arial is not installed; browsers skip it when Arial is present.
+       Arimo has no 300 weight, so do not request one: Google Fonts rejects the whole URL.
+       Fira Mono is the code font. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Fira+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <!-- Math font: classic Computer Modern (MathJax 3's look), Raul's pick.
+       Quarto's RevealMath plugin overwrites window.MathJax, so trap the
+       first assignment, inject output.font, then step out of the way.
+       Built against Quarto 1.10.18; re-check math rendering after upgrading Quarto.
+       MathJax itself is the local copy in _libs/mathjax (url in _quarto.yml);
+       only mathjax-tex is stored there, so another font must be added first.
+       Alternatives: mathjax-newcm (MathJax 4 default, serif New CM),
+       mathjax-fira (sans-serif math), mathjax-modern,
+       mathjax-stix2, mathjax-pagella. -->
+  <script>
+  (function () {
+    var FONT = 'mathjax-tex';
+    Object.defineProperty(window, 'MathJax', {
+      configurable: true,
+      get: function () { return undefined; },
+      set: function (v) {
+        var cfg = Object.assign({}, v || {});
+        // MathJax-2 leftovers the plugin injects; MathJax 4 does not use them
+        delete cfg.messageStyle; delete cfg.tex2jax;
+        delete cfg.skipStartupTypeset; delete cfg.config; delete cfg.mathjax;
+        cfg.output = Object.assign({ font: FONT }, cfg.output);
+        // Fonts come from the repo's copy in _libs/mathjax/fonts (decks sit one folder down)
+        var loader = Object.assign({}, cfg.loader);
+        loader.paths = Object.assign({}, loader.paths,
+          { fonts: new URL('../_libs/mathjax/fonts', location.href).href });
+        cfg.loader = loader;
+        Object.defineProperty(window, 'MathJax', {
+          value: cfg, writable: true, configurable: true, enumerable: true
+        });
+      }
+    });
+  })();
+  </script>
+  <script type="module" src="lecture02_files/libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+  <link href="lecture02_files/libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+</head>
+<body class="quarto-light">
+<!-- Math macros shared by every lecture (MathJax reads them from this hidden block).
+     \symbf keeps the unicode-math spelling used throughout the 2025 Beamer lectures. -->
+<div style="position:absolute;visibility:hidden;height:0;overflow:hidden">
+$$
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\Pr}{\mathbb{P}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Corr}{\mathrm{Corr}}
+\newcommand{\plim}{\operatorname*{plim}}
+\newcommand{\symbf}[1]{\boldsymbol{#1}}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+$$
+</div>
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <div class="ttl">Lecture 2: Welcome to Class, Mr.&nbsp;SDF</div>
+  <div class="ttlrule"></div>
+  <div class="presenter">Raul Riva</div>
+  <div class="affil">FGV, Brazilian School of Economics and Finance (<span class="fgv">FGV EPGE</span>)</div>
+  <div class="talkdate">January 2027</div>
+  <div class="venue">Finance I</div>
+</section>
+<section id="intro" class="slide level2">
+<h2>Intro</h2>
+<ul>
+<li>Where do prices come from?</li>
+<li>If you ask your friend at an asset management company:</li>
+</ul>
+<p><span class="math display">\[
+P_t = \sum_{i=1}^{\infty} \frac{\E[D_{t+i} \mid \mathcal{F}_t]}{(1+r_t)^i}
+\]</span></p>
+<ul>
+<li>Key question: what’s the right <span class="math inline">\(r_t\)</span>?</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>Last class: prices move far more than dividends, so the action is in <span class="math inline">\(r_t\)</span></li>
+<li><span class="citation" data-cites="cochrane_presidential_2011">Cochrane (<a href="#/references" role="doc-biblioref" onclick="">2011</a>)</span>: the central question of asset pricing is what drives <span class="math inline">\(r_t\)</span></li>
+<li>A theory about <span class="math inline">\(P_t\)</span> is a theory about <span class="math inline">\(r_t\)</span>, given cash-flow expectations</li>
+</ul>
+</div>
+</section>
+<section id="our-agenda" class="slide level2">
+<h2>Our Agenda</h2>
+<p>Let’s do this in proper EPGE style: microfounded first principles</p>
+<ol type="1">
+<li>A two-period model to help us think about <span class="math inline">\(P_t\)</span> and <span class="math inline">\(r_t\)</span></li>
+<li>What the model says about returns and prices</li>
+<li>A contingent claims economy, to understand prices better</li>
+<li>Investors come back: marginal utility and risk sharing</li>
+</ol>
+<div class="fragment">
+<p><strong>Food for thought</strong>:</p>
+<ul>
+<li>Why would you ever hold an asset that pays off in the future?</li>
+<li>Why do you care about returns?</li>
+<li>Why do you care about uncertainty?</li>
+</ul>
+</div>
+</section>
+<section>
+<section id="a-two-period-model" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>A Two-Period Model</h1>
+
+</section>
+<section id="setup" class="slide level2">
+<h2>Setup</h2>
+<ul>
+<li>A consumer lives for two periods and has an exogenous endowment process <span class="math inline">\(e_t\)</span></li>
+<li>Preferences captured by expected utility, with Bernoulli utility <span class="math inline">\(u(c)\)</span> and discount factor <span class="math inline">\(\beta\)</span></li>
+<li>There is a single risky asset that pays a random payoff <span class="math inline">\(x_{t+1}\)</span></li>
+</ul>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="thm">
+<div class="thmhead">
+<p>Today (<span class="math inline">\(t\)</span>)</p>
+</div>
+<ul>
+<li>Receive <span class="math inline">\(e_t\)</span></li>
+<li>Buy <span class="math inline">\(\xi\)</span> units of the asset at price <span class="math inline">\(P_t\)</span></li>
+<li>Consume the rest</li>
+</ul>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="fragment">
+<div class="thm">
+<div class="thmhead">
+<p>Tomorrow (<span class="math inline">\(t+1\)</span>)</p>
+</div>
+<ul>
+<li>Receive <span class="math inline">\(e_{t+1}\)</span></li>
+<li>Each unit of the asset pays <span class="math inline">\(x_{t+1}\)</span></li>
+<li>Consume everything</li>
+</ul>
+</div>
+</div>
+</div></div>
+</section>
+<section id="the-consumer-problem" class="slide level2">
+<h2>The Consumer Problem</h2>
+<p><span class="math display">\[
+\begin{aligned}
+\max_{c_t,\, c_{t+1},\, \xi} \quad &amp; u(c_t) + \beta\, \E_t[u(c_{t+1})] \\
+\text{s.t.} \quad &amp; c_t + P_t\, \xi = e_t \\
+&amp; c_{t+1} = e_{t+1} + x_{t+1}\, \xi
+\end{aligned}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>The expectation is over the distribution of <span class="math inline">\((e_{t+1}, x_{t+1})\)</span>, given information at <span class="math inline">\(t\)</span></li>
+<li>She takes the price <span class="math inline">\(P_t\)</span> as given</li>
+</ul>
+</div>
+</section>
+<section id="the-first-order-condition" class="slide level2">
+<h2>The First-Order Condition</h2>
+<ul>
+<li>She picks savings to equate marginal cost and marginal benefit:</li>
+</ul>
+<p><span class="math display">\[
+\underbrace{u'(c_t)\, P_t}_{\text{marginal cost today}} = \underbrace{\beta\, \E_t\left[u'(c_{t+1})\, x_{t+1}\right]}_{\text{expected marginal benefit tomorrow}}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Solve for the price:</li>
+</ul>
+<p><span class="math display">\[
+P_t = \E_t\left[\beta\, \frac{u'(c_{t+1})}{u'(c_t)}\, x_{t+1}\right]
+\]</span></p>
+</div>
+<div class="fragment">
+<ul>
+<li>In a full-blown model: aggregate demand, impose market clearing, find prices</li>
+</ul>
+</div>
+</section>
+<section id="the-fundamental-equation" class="slide level2">
+<h2>The Fundamental Equation</h2>
+<ul>
+<li>Let <span class="math inline">\(m_{t+1} \equiv \beta \frac{u'(c_{t+1})}{u'(c_t)}\)</span>. We call this guy the Stochastic Discount Factor (SDF)</li>
+<li>This notation implies the most important equation in Asset Pricing:</li>
+</ul>
+<p><span class="math display">\[
+\boxed{P_t = \E_t[m_{t+1}\, x_{t+1}]}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Important: <span class="math inline">\(m_{t+1}\)</span> is random. It varies with <span class="math inline">\(c_{t+1}\)</span></li>
+<li>Important: <span class="math inline">\(m_{t+1}\)</span> is <em>not</em> asset-specific</li>
+<li>Corollary: all payoffs are priced the same way!</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="center">
+<p><span class="alert">This class is about <span class="math inline">\(m_{t+1}\)</span>. Anything else is a sideshow.</span></p>
+</div>
+</div>
+</section>
+<section id="section" class="slide level2 standout" data-background-color="var(--slate)" data-visibility="uncounted">
+<h2>&nbsp;</h2>
+<div class="standout-body">
+<p>Questions?</p>
+</div>
+</section></section>
+<section>
+<section id="pricing-returns" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>Pricing Returns</h1>
+
+</section>
+<section id="another-version-of-the-fundamental-equation" class="slide level2">
+<h2>Another Version of the Fundamental Equation</h2>
+<ul>
+<li>Define the gross return on the asset as <span class="math inline">\(R_{t+1} \equiv \frac{x_{t+1}}{P_t}\)</span></li>
+<li>Example of a stock: <span class="math inline">\(x_{t+1} = D_{t+1} + P_{t+1}\)</span></li>
+<li>Divide the fundamental equation by <span class="math inline">\(P_t\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\E_t[m_{t+1}\, R_{t+1}] = 1
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Now consider an asset with a <em>certain</em> return <span class="math inline">\(R_{f,t}\)</span>: a “risk-free” asset</li>
+<li>It also holds that <span class="math inline">\(\E_t[m_{t+1}]\, R_{f,t} = 1\)</span></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>For any asset, <span class="math inline">\(R_{t+1} - R_{f,t}\)</span> is its <em>excess return</em>. Its expectation is the <em>risk premium</em></li>
+<li>Subtract one equation from the other:</li>
+</ul>
+<p><span class="math display">\[
+\E_t[m_{t+1}(R_{t+1} - R_{f,t})] = 0
+\]</span></p>
+</div>
+</section>
+<section id="the-risk-free-rate-and-the-sdf" class="slide level2">
+<h2>The Risk-Free Rate and the SDF</h2>
+<ul>
+<li>From <span class="math inline">\(\E_t[m_{t+1}]\, R_{f,t} = 1\)</span>, we have:</li>
+</ul>
+<p><span class="math display">\[
+R_{f,t} = \frac{1}{\E_t[m_{t+1}]}
+\]</span></p>
+<ul>
+<li>In <em>any economy</em>, the risk-free rate is tightly connected to <span class="math inline">\(\E_t[m_{t+1}]\)</span></li>
+<li>Importance for the literature: models for the risk-free interest rate are super important!</li>
+</ul>
+<div class="fragment">
+<ul>
+<li><span class="alert">Exercise: what happens to the price <span class="math inline">\(P_t\)</span> of the single risky asset if our consumer is risk-neutral? Tip: what would happen to her Bernoulli utility function?</span></li>
+</ul>
+</div>
+</section>
+<section id="when-do-assets-have-high-returns" class="slide level2">
+<h2>When Do Assets Have High Returns?</h2>
+<ul>
+<li>Recall: <span class="math inline">\(\E_t[m_{t+1}(R_{t+1} - R_{f,t})] = 0\)</span> for any asset</li>
+<li>Rearranging:</li>
+</ul>
+<p><span class="math display">\[
+\E_t[R_{t+1} - R_{f,t}] = -\frac{\Cov_t(m_{t+1}, R_{t+1})}{\E_t[m_{t+1}]} = -R_{f,t}\, \Cov_t(m_{t+1}, R_{t+1})
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>The most important object here: <span class="math inline">\(\Cov_t(m_{t+1}, R_{t+1})\)</span></li>
+<li>Recall: <span class="math inline">\(m_{t+1} = \beta \frac{u'(c_{t+1})}{u'(c_t)}\)</span>. When is <span class="math inline">\(m_{t+1}\)</span> high? When <span class="math inline">\(c_{t+1}\)</span> is low (why?)</li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>If <span class="math inline">\(\Cov_t(m_{t+1}, R_{t+1}) &lt; 0 \implies \E_t[R_{t+1} - R_{f,t}] &gt; 0\)</span>. Why? Can you give an example?</li>
+<li>If <span class="math inline">\(\Cov_t(m_{t+1}, R_{t+1}) &gt; 0 \implies \E_t[R_{t+1} - R_{f,t}] &lt; 0\)</span>. Why? Can you give an example?</li>
+</ul>
+</div>
+</section>
+<section id="when-do-assets-have-high-prices" class="slide level2">
+<h2>When Do Assets Have High Prices?</h2>
+<ul>
+<li>Recall: <span class="math inline">\(P_t = \E_t[m_{t+1}\, x_{t+1}]\)</span> for any asset</li>
+<li>Rearranging:</li>
+</ul>
+<p><span class="math display">\[
+P_t = \frac{\E_t[x_{t+1}]}{R_{f,t}} + \Cov_t(m_{t+1}, x_{t+1})
+\]</span></p>
+<ul>
+<li>Given cash-flow expectations, assets have high prices when they have a lower risk premium</li>
+<li>This happens when <span class="math inline">\(\Cov_t(m_{t+1}, x_{t+1}) &gt; 0\)</span></li>
+</ul>
+<div class="fragment">
+<ul>
+<li>How is this related to what your friend at the asset management company does?</li>
+</ul>
+</div>
+</section>
+<section id="same-expected-payoff-three-prices" class="slide level2">
+<h2>Same Expected Payoff, Three Prices</h2>
+<p>Two states tomorrow. Marginal utility is high in the recession, so <span class="math inline">\(m\)</span> is high there</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 13%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 17%">
+<col style="width: 8%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Recession</th>
+<th style="text-align: center;">Boom</th>
+<th style="text-align: center;">Mean</th>
+<th style="text-align: center;"><span class="math inline">\(\Cov(m, x)\)</span></th>
+<th style="text-align: center;">Price</th>
+<th style="text-align: center;">Expected return</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Probability <span class="math inline">\(\pi_s\)</span></td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;">0.90</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SDF <span class="math inline">\(m_s\)</span></td>
+<td style="text-align: center;">2.4</td>
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">0.96</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bond payoff</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">96.0</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">4.2%</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stock payoff</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">105</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">−7.2</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">88.8</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">12.6%</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Insurance payoff</td>
+<td style="text-align: center;">190</td>
+<td style="text-align: center;">90</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">+14.4</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">110.4</span></td>
+<td style="text-align: center;"><span class="fragment" data-fragment-index="1">−9.4%</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><span class="alert">All three assets pay 100 on average. Which one is the most expensive?</span></li>
+</ul>
+<div class="fragment" data-fragment-index="1">
+<ul>
+<li><span class="math inline">\(P = \frac{\E[x]}{R_f} + \Cov(m, x) = 96 + \Cov(m, x)\)</span>, with <span class="math inline">\(R_f = 1/0.96 \approx 1.042\)</span></li>
+</ul>
+</div>
+</section>
+<section id="what-matters-is-when-the-asset-pays" class="slide level2">
+<h2>What Matters Is <em>When</em> the Asset Pays</h2>
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="244" data-source-offset="-171"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 243;"><span id="cb1-244"><a href="" aria-label="244"></a>ojsLocal <span class="op">=</span> require<span class="op">.</span><span class="fu">alias</span>({</span>
+<span id="cb1-245"><a href="" aria-label="245"></a>  <span class="st">"d3@7.8.5/dist/d3.min.js"</span><span class="op">:</span> <span class="st">"../_libs/ojs/d3-7.8.5.min.js"</span><span class="op">,</span></span>
+<span id="cb1-246"><a href="" aria-label="246"></a>  <span class="st">"htl@0.3.1/dist/htl.min.js"</span><span class="op">:</span> <span class="st">"../_libs/ojs/htl-0.3.1.min.js"</span></span>
+<span id="cb1-247"><a href="" aria-label="247"></a>})</span>
+<span id="cb1-248"><a href="" aria-label="248"></a>d3 <span class="op">=</span> <span class="fu">ojsLocal</span>(<span class="st">"d3@7.8.5/dist/d3.min.js"</span>)</span>
+<span id="cb1-249"><a href="" aria-label="249"></a>htl <span class="op">=</span> <span class="fu">ojsLocal</span>(<span class="st">"htl@0.3.1/dist/htl.min.js"</span>)</span>
+<span id="cb1-250"><a href="" aria-label="250"></a>html <span class="op">=</span> htl<span class="op">.</span><span class="at">html</span></span>
+<span id="cb1-251"><a href="" aria-label="251"></a>svg <span class="op">=</span> htl<span class="op">.</span><span class="at">svg</span></span>
+<span id="cb1-252"><a href="" aria-label="252"></a>Plot <span class="op">=</span> <span class="fu">ojsLocal</span>(<span class="st">"../_libs/ojs/plot-0.6.11.umd.min.js"</span>)</span>
+<span id="cb1-253"><a href="" aria-label="253"></a>Inputs <span class="op">=</span> <span class="fu">ojsLocal</span>(<span class="st">"../_libs/ojs/inputs-0.10.6.min.js"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<p>Expected payoff fixed at 100. Move payoff from the boom to the recession</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="252" data-source-offset="0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 251;"><span id="cb2-252"><a href="" aria-label="252"></a>viewof wa <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb2-253"><a href="" aria-label="253"></a>  <span class="dt">xR</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">200</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">55</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Payoff in the recession"</span>})</span>
+<span id="cb2-254"><a href="" aria-label="254"></a>}<span class="op">,</span> {<span class="dt">template</span><span class="op">:</span> ({xR}) <span class="kw">=&gt;</span> {</span>
+<span id="cb2-255"><a href="" aria-label="255"></a>  xR<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="fu">setProperty</span>(<span class="st">"--input-width"</span><span class="op">,</span> <span class="st">"380px"</span>)</span>
+<span id="cb2-256"><a href="" aria-label="256"></a>  xR<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="fu">setProperty</span>(<span class="st">"--label-width"</span><span class="op">,</span> <span class="st">"260px"</span>)</span>
+<span id="cb2-257"><a href="" aria-label="257"></a>  xR<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">maxWidth</span> <span class="op">=</span> <span class="st">"none"</span></span>
+<span id="cb2-258"><a href="" aria-label="258"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div style="display: flex; justify-content: center"&gt;</span><span class="sc">${</span>xR<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span></span>
+<span id="cb2-259"><a href="" aria-label="259"></a>}})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="512" data-source-offset="-95"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 511;"><span id="cb3-512"><a href="" aria-label="512"></a>waCalc <span class="op">=</span> xR <span class="kw">=&gt;</span> {</span>
+<span id="cb3-513"><a href="" aria-label="513"></a>  <span class="kw">const</span> xB <span class="op">=</span> (<span class="dv">100</span> <span class="op">-</span> <span class="fl">0.10</span> <span class="op">*</span> xR) <span class="op">/</span> <span class="fl">0.90</span></span>
+<span id="cb3-514"><a href="" aria-label="514"></a>  <span class="kw">const</span> P <span class="op">=</span> <span class="fl">0.24</span> <span class="op">*</span> xR <span class="op">+</span> <span class="fl">0.72</span> <span class="op">*</span> xB</span>
+<span id="cb3-515"><a href="" aria-label="515"></a>  <span class="cf">return</span> {xR<span class="op">,</span> xB<span class="op">,</span> P<span class="op">,</span> <span class="dt">cov</span><span class="op">:</span> P <span class="op">-</span> <span class="dv">96</span><span class="op">,</span> <span class="dt">ER</span><span class="op">:</span> <span class="dv">100</span> <span class="op">/</span> P <span class="op">-</span> <span class="dv">1</span>}</span>
+<span id="cb3-516"><a href="" aria-label="516"></a>}</span>
+<span id="cb3-517"><a href="" aria-label="517"></a></span>
+<span id="cb3-518"><a href="" aria-label="518"></a><span class="co">// One decimal, with a true minus sign and no "−0.0"</span></span>
+<span id="cb3-519"><a href="" aria-label="519"></a>fmt1 <span class="op">=</span> x <span class="kw">=&gt;</span> (<span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(x) <span class="op">&lt;</span> <span class="fl">0.05</span> <span class="op">?</span> <span class="dv">0</span> <span class="op">:</span> x)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">.</span><span class="fu">replace</span>(<span class="st">"-"</span><span class="op">,</span> <span class="st">"−"</span>)</span>
+<span id="cb3-520"><a href="" aria-label="520"></a></span>
+<span id="cb3-521"><a href="" aria-label="521"></a>waNow <span class="op">=</span> <span class="fu">waCalc</span>(wa<span class="op">.</span><span class="at">xR</span>)</span>
+<span id="cb3-522"><a href="" aria-label="522"></a></span>
+<span id="cb3-523"><a href="" aria-label="523"></a>waCurve <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">201</span><span class="op">,</span> <span class="dv">2</span>)<span class="op">.</span><span class="fu">map</span>(waCalc)</span>
+<span id="cb3-524"><a href="" aria-label="524"></a></span>
+<span id="cb3-525"><a href="" aria-label="525"></a>waAssets <span class="op">=</span> [</span>
+<span id="cb3-526"><a href="" aria-label="526"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"Stock"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="dv">12</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">14</span><span class="op">,</span> <span class="dt">anchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="op">...</span><span class="fu">waCalc</span>(<span class="dv">55</span>)}<span class="op">,</span></span>
+<span id="cb3-527"><a href="" aria-label="527"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"Bond"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="dv">12</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">16</span><span class="op">,</span> <span class="dt">anchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="op">...</span><span class="fu">waCalc</span>(<span class="dv">100</span>)}<span class="op">,</span></span>
+<span id="cb3-528"><a href="" aria-label="528"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"Insurance"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="dv">24</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">36</span><span class="op">,</span> <span class="dt">anchor</span><span class="op">:</span> <span class="st">"end"</span><span class="op">,</span> <span class="op">...</span><span class="fu">waCalc</span>(<span class="dv">190</span>)}</span>
+<span id="cb3-529"><a href="" aria-label="529"></a>]</span>
+<span id="cb3-530"><a href="" aria-label="530"></a></span>
+<span id="cb3-531"><a href="" aria-label="531"></a>waBars <span class="op">=</span> [</span>
+<span id="cb3-532"><a href="" aria-label="532"></a>  {<span class="dt">state</span><span class="op">:</span> <span class="st">"Recession"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="fl">0.7</span><span class="op">,</span> <span class="dt">pay</span><span class="op">:</span> waNow<span class="op">.</span><span class="at">xR</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#EB811B"</span>}<span class="op">,</span></span>
+<span id="cb3-533"><a href="" aria-label="533"></a>  {<span class="dt">state</span><span class="op">:</span> <span class="st">"Boom"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="fl">1.8</span><span class="op">,</span> <span class="dt">pay</span><span class="op">:</span> waNow<span class="op">.</span><span class="at">xB</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#0072BC"</span>}</span>
+<span id="cb3-534"><a href="" aria-label="534"></a>]</span>
+<span id="cb3-535"><a href="" aria-label="535"></a></span>
+<span id="cb3-536"><a href="" aria-label="536"></a><span class="fu">html</span><span class="vs">`&lt;div style="text-align: center; font-size: 21px; margin: 4px 0 8px 0"&gt;</span></span>
+<span id="cb3-537"><a href="" aria-label="537"></a><span class="vs">  Price = 96.0 + </span><span class="sc">${</span>waNow<span class="op">.</span><span class="at">cov</span> <span class="op">&lt;</span> <span class="op">-</span><span class="fl">0.05</span> <span class="op">?</span> <span class="vs">`(</span><span class="sc">${</span><span class="fu">fmt1</span>(waNow<span class="op">.</span><span class="at">cov</span>)<span class="sc">}</span><span class="vs">)`</span> <span class="op">:</span> <span class="fu">fmt1</span>(waNow<span class="op">.</span><span class="at">cov</span>)<span class="sc">}</span><span class="vs"> = &lt;b&gt;</span><span class="sc">${</span><span class="fu">fmt1</span>(waNow<span class="op">.</span><span class="at">P</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;</span></span>
+<span id="cb3-538"><a href="" aria-label="538"></a><span class="vs">  &amp;nbsp;·&amp;nbsp; Expected return: &lt;span style="color: #EB811B; font-weight: bold"&gt;</span><span class="sc">${</span><span class="fu">fmt1</span>(<span class="dv">100</span> <span class="op">*</span> waNow<span class="op">.</span><span class="at">ER</span>)<span class="sc">}</span><span class="vs">%&lt;/span&gt;</span></span>
+<span id="cb3-539"><a href="" aria-label="539"></a><span class="vs">  &amp;nbsp;·&amp;nbsp; Risk-free rate: 4.2%</span></span>
+<span id="cb3-540"><a href="" aria-label="540"></a><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb3-541"><a href="" aria-label="541"></a><span class="vs">&lt;div style="display: flex; justify-content: center; column-gap: 20px"&gt;</span></span>
+<span id="cb3-542"><a href="" aria-label="542"></a><span class="sc">${</span>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb3-543"><a href="" aria-label="543"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">380</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">380</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">65</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span></span>
+<span id="cb3-544"><a href="" aria-label="544"></a>  <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"18px"</span><span class="op">,</span> <span class="dt">fontFamily</span><span class="op">:</span> <span class="st">"Arial, Arimo, sans-serif"</span>}<span class="op">,</span></span>
+<span id="cb3-545"><a href="" aria-label="545"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="fl">0.1</span><span class="op">,</span> <span class="fl">3.4</span>]<span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> waBars<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">x</span>)<span class="op">,</span> <span class="dt">tickSize</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> v <span class="kw">=&gt;</span> waBars<span class="op">.</span><span class="fu">find</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">x</span> <span class="op">===</span> v)<span class="op">.</span><span class="at">state</span>}<span class="op">,</span></span>
+<span id="cb3-546"><a href="" aria-label="546"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Payoff"</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">220</span>]<span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">50</span><span class="op">,</span> <span class="dv">100</span><span class="op">,</span> <span class="dv">150</span><span class="op">,</span> <span class="dv">200</span>]}<span class="op">,</span></span>
+<span id="cb3-547"><a href="" aria-label="547"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb3-548"><a href="" aria-label="548"></a>    Plot<span class="op">.</span><span class="fu">frame</span>({<span class="dt">stroke</span><span class="op">:</span> <span class="st">"black"</span>})<span class="op">,</span></span>
+<span id="cb3-549"><a href="" aria-label="549"></a>    Plot<span class="op">.</span><span class="fu">rectY</span>(waBars<span class="op">,</span> {<span class="dt">x1</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">x</span> <span class="op">-</span> <span class="fl">0.42</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">x</span> <span class="op">+</span> <span class="fl">0.42</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"pay"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"fill"</span>})<span class="op">,</span></span>
+<span id="cb3-550"><a href="" aria-label="550"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">100</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#2D3E50"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"6,4"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span>})<span class="op">,</span></span>
+<span id="cb3-551"><a href="" aria-label="551"></a>    <span class="co">// A bar that ends just below 100 gets its value above the dashed line, not on it</span></span>
+<span id="cb3-552"><a href="" aria-label="552"></a>    Plot<span class="op">.</span><span class="fu">text</span>(waBars<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">pay</span> <span class="op">&gt;</span> <span class="dv">83</span> <span class="op">&amp;&amp;</span> d<span class="op">.</span><span class="at">pay</span> <span class="op">&lt;</span> <span class="dv">100</span> <span class="op">?</span> <span class="dv">100</span> <span class="op">:</span> d<span class="op">.</span><span class="at">pay</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">12</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="fu">fmt1</span>(d<span class="op">.</span><span class="at">pay</span>)<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"fill"</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="st">"bold"</span>})<span class="op">,</span></span>
+<span id="cb3-553"><a href="" aria-label="553"></a>    Plot<span class="op">.</span><span class="fu">text</span>([<span class="dv">100</span>]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="fl">2.84</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">22</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> () <span class="kw">=&gt;</span> <span class="st">"Expected</span><span class="sc">\n</span><span class="st">payoff"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#2D3E50"</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="st">"bold"</span>})</span>
+<span id="cb3-554"><a href="" aria-label="554"></a>  ]</span>
+<span id="cb3-555"><a href="" aria-label="555"></a>})<span class="sc">}</span></span>
+<span id="cb3-556"><a href="" aria-label="556"></a><span class="sc">${</span>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb3-557"><a href="" aria-label="557"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">720</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">380</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">75</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span></span>
+<span id="cb3-558"><a href="" aria-label="558"></a>  <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"18px"</span><span class="op">,</span> <span class="dt">fontFamily</span><span class="op">:</span> <span class="st">"Arial, Arimo, sans-serif"</span>}<span class="op">,</span></span>
+<span id="cb3-559"><a href="" aria-label="559"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Payoff in the recession"</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">200</span>]<span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> <span class="dv">5</span>}<span class="op">,</span></span>
+<span id="cb3-560"><a href="" aria-label="560"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Expected return"</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="op">-</span><span class="fl">0.15</span><span class="op">,</span> <span class="fl">0.30</span>]<span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> <span class="st">"%"</span><span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> <span class="dv">6</span>}<span class="op">,</span></span>
+<span id="cb3-561"><a href="" aria-label="561"></a>  <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span></span>
+<span id="cb3-562"><a href="" aria-label="562"></a>  <span class="dt">clip</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span></span>
+<span id="cb3-563"><a href="" aria-label="563"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb3-564"><a href="" aria-label="564"></a>    Plot<span class="op">.</span><span class="fu">frame</span>({<span class="dt">stroke</span><span class="op">:</span> <span class="st">"black"</span>})<span class="op">,</span></span>
+<span id="cb3-565"><a href="" aria-label="565"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">1</span> <span class="op">/</span> <span class="fl">0.96</span> <span class="op">-</span> <span class="dv">1</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#2D3E50"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"6,4"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span>})<span class="op">,</span></span>
+<span id="cb3-566"><a href="" aria-label="566"></a>    Plot<span class="op">.</span><span class="fu">text</span>([<span class="dv">1</span> <span class="op">/</span> <span class="fl">0.96</span> <span class="op">-</span> <span class="dv">1</span>]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="dv">198</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">14</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"end"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> () <span class="kw">=&gt;</span> <span class="st">"Risk-free rate"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#2D3E50"</span>})<span class="op">,</span></span>
+<span id="cb3-567"><a href="" aria-label="567"></a>    Plot<span class="op">.</span><span class="fu">line</span>(waCurve<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"xR"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"ER"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#0072BC"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">3</span>})<span class="op">,</span></span>
+<span id="cb3-568"><a href="" aria-label="568"></a>    Plot<span class="op">.</span><span class="fu">text</span>([<span class="st">"Pays in the boom: cheap, high expected return"</span>]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="dv">28</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">0.25</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#0072BC"</span>})<span class="op">,</span></span>
+<span id="cb3-569"><a href="" aria-label="569"></a>    Plot<span class="op">.</span><span class="fu">text</span>([<span class="st">"Pays in the recession: expensive, low expected return"</span>]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="dv">168</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.12</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"end"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#0072BC"</span>})<span class="op">,</span></span>
+<span id="cb3-570"><a href="" aria-label="570"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(waAssets<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"xR"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"ER"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#2D3E50"</span>})<span class="op">,</span></span>
+<span id="cb3-571"><a href="" aria-label="571"></a>    waAssets<span class="op">.</span><span class="fu">map</span>(a <span class="kw">=&gt;</span> Plot<span class="op">.</span><span class="fu">text</span>([a]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"xR"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"ER"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">"name"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> a<span class="op">.</span><span class="at">dx</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> a<span class="op">.</span><span class="at">dy</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> a<span class="op">.</span><span class="at">anchor</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#2D3E50"</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="st">"bold"</span>}))<span class="op">,</span></span>
+<span id="cb3-572"><a href="" aria-label="572"></a>    Plot<span class="op">.</span><span class="fu">dot</span>([waNow]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"xR"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"ER"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#EB811B"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">clip</span><span class="op">:</span> <span class="kw">false</span>})</span>
+<span id="cb3-573"><a href="" aria-label="573"></a>  ]</span>
+<span id="cb3-574"><a href="" aria-label="574"></a>})<span class="sc">}</span></span>
+<span id="cb3-575"><a href="" aria-label="575"></a><span class="vs">&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="variance-is-not-risk" class="slide level2">
+<h2>Variance Is Not Risk</h2>
+<ul>
+<li>Take any payoff with <span class="math inline">\(\Cov_t(m_{t+1}, x_{t+1}) = 0\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+P_t = \frac{\E_t[x_{t+1}]}{R_{f,t}} \qquad \text{and} \qquad \E_t[R_{t+1}] = R_{f,t}
+\]</span></p>
+<ul>
+<li>No risk premium, however volatile the payoff is</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>Example: the bond plus a coin flip of <span class="math inline">\(\pm 60\)</span>, independent of the state. Its price is still 96</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="thm takeaway">
+<div class="thmhead">
+<p>Risk is covariance with <span class="math inline">\(m\)</span></p>
+</div>
+<p>Only the part of a payoff that moves with <span class="math inline">\(m\)</span> earns a premium. Idiosyncratic risk earns nothing.</p>
+</div>
+</div>
+</section>
+<section id="back-to-your-friend" class="slide level2">
+<h2>Back to Your Friend</h2>
+<ul>
+<li>By the definition of a return, <span class="math inline">\(P_t = \frac{\E_t[x_{t+1}]}{\E_t[R_{t+1}]}\)</span>. So the right discount rate is</li>
+</ul>
+<p><span class="math display">\[
+\E_t[R_{t+1}] = R_{f,t} \underbrace{-\, R_{f,t}\, \Cov_t(m_{t+1}, R_{t+1})}_{\text{risk premium}}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Your friend discounts expected cash flows at a “risk-adjusted” rate <span class="math inline">\(r_t\)</span></li>
+<li>The adjustment is a covariance with <span class="math inline">\(m_{t+1}\)</span></li>
+<li>Each asset has its own <span class="math inline">\(r_t\)</span>, but there is only one <span class="math inline">\(m_{t+1}\)</span></li>
+</ul>
+</div>
+</section>
+<section id="a-quick-look-into-infinite-periods" class="slide level2 tightmath">
+<h2>A Quick Look Into Infinite Periods</h2>
+<ul>
+<li>The asset pays dividends <span class="math inline">\(d_{t+1}, d_{t+2}, \ldots\)</span>, so its payoff at <span class="math inline">\(t+1\)</span> is now <span class="math inline">\(x_{t+1} = d_{t+1} + P_{t+1}\)</span></li>
+<li>The consumer maximizes <span class="math inline">\(\E_t\left[\sum_{j=0}^\infty \beta^j u(c_{t+j})\right]\)</span></li>
+<li><span class="alert">Exercise: show that, under a certain limiting condition,</span></li>
+</ul>
+<p><span class="math display">\[
+P_t = \E_t\left[m_{t+1}\left(P_{t+1} + d_{t+1}\right)\right] = \E_t\left[\sum_{j=1}^\infty m_{t,t+j}\, d_{t+j}\right], \qquad m_{t,t+j} \equiv \prod_{k=1}^{j} m_{t+k}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Split each term into a mean and a covariance:</li>
+</ul>
+<p><span class="math display">\[
+P_t = \sum_{j=1}^\infty \E_t[m_{t,t+j}]\, \E_t[d_{t+j}] + \sum_{j=1}^\infty \Cov_t(m_{t,t+j}, d_{t+j})
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\E_t[m_{t,t+j}]\)</span> is today’s price of one sure unit at <span class="math inline">\(t+j\)</span>. Compare with your friend’s formula</li>
+</ul>
+</div>
+</section>
+<section id="real-returns-vs-nominal-returns" class="slide level2">
+<h2>Real Returns vs Nominal Returns</h2>
+<ul>
+<li><span class="math inline">\(\E_t[m_{t+1}\, R_{t+1}] = 1\)</span> holds for both real and nominal returns. The difference is the definition of <span class="math inline">\(m_{t+1}\)</span></li>
+<li>There is a <em>real</em> SDF (denominated in goods) and a <em>nominal</em> SDF (denominated in dollars)</li>
+<li>They differ due to inflation!</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>If <span class="math inline">\(P_t\)</span> and <span class="math inline">\(x_{t+1}\)</span> are nominal variables and <span class="math inline">\(\Pi_t\)</span> is the price level:</li>
+</ul>
+<p><span class="math display">\[
+\frac{P_t}{\Pi_t} = \E_t\left[m_{t+1}\, \frac{x_{t+1}}{\Pi_{t+1}}\right] \implies P_t = \E_t\Big[\underbrace{m_{t+1}\, \frac{\Pi_t}{\Pi_{t+1}}}_{\text{nominal SDF}}\, x_{t+1}\Big]
+\]</span></p>
+</div>
+<div class="fragment">
+<ul>
+<li>Markets trade both kinds of payoff: TIPS vs Treasuries in the US, NTN-B vs LTN in Brazil</li>
+</ul>
+</div>
+</section>
+<section id="section-1" class="slide level2 standout" data-background-color="var(--slate)" data-visibility="uncounted">
+<h2>&nbsp;</h2>
+<div class="standout-body">
+<p>Questions?</p>
+</div>
+</section></section>
+<section>
+<section id="a-contingent-claims-economy" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>A Contingent Claims Economy</h1>
+
+</section>
+<section id="do-we-need-utility-functions" class="slide level2">
+<h2>Do We Need Utility Functions?</h2>
+<ul>
+<li>We don’t actually need utility functions to have an SDF</li>
+<li>We don’t need an equilibrium notion either</li>
+<li>So what are the minimal conditions for an SDF to exist?</li>
+<li>For now: what is the SDF with contingent claims?</li>
+</ul>
+</section>
+<section id="primitives" class="slide level2">
+<h2>Primitives</h2>
+<ul>
+<li>There are only two dates and <span class="math inline">\(S\)</span> states of nature</li>
+<li>State <span class="math inline">\(s\)</span> occurs with probability <span class="math inline">\(\pi_s &gt; 0\)</span></li>
+</ul>
+<div class="fragment">
+<ul>
+<li>There are <span class="math inline">\(S\)</span> Arrow-Debreu securities, or contingent claims</li>
+<li>Security <span class="math inline">\(s\)</span> pays 1 unit of account if state <span class="math inline">\(s\)</span> occurs, 0 otherwise</li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>Let <span class="math inline">\(\psi_s\)</span> be the price of security <span class="math inline">\(s\)</span>: a <em>state price</em></li>
+<li>We assume these prices exist, clear markets, and are positive. What would you do if <span class="math inline">\({\psi_s \le 0}\)</span>?</li>
+<li>Crucial assumption: the Law of One Price holds</li>
+</ul>
+</div>
+</section>
+<section id="pricing-any-asset" class="slide level2 tightmath">
+<h2>Pricing Any Asset</h2>
+<ul>
+<li>An arbitrary asset pays <span class="math inline">\(x_s\)</span> in state <span class="math inline">\(s\)</span>. We can replicate it with <span class="math inline">\(x_s\)</span> units of each security <span class="math inline">\(s\)</span></li>
+<li>By the Law of One Price, its price is:</li>
+</ul>
+<p><span class="math display">\[
+P = \sum_{s=1}^S \psi_s\, x_s
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>We can rewrite this as:</li>
+</ul>
+<p><span class="math display">\[
+P = \sum_{s=1}^S \pi_s \underbrace{\frac{\psi_s}{\pi_s}}_{\equiv\, m_s} x_s = \sum_{s=1}^S \pi_s\, m_s\, x_s = \E[m x]
+\]</span></p>
+<ul>
+<li>We have found an SDF: <span class="math inline">\(m_s = \psi_s / \pi_s\)</span></li>
+<li><span class="alert">Exercise: show that this SDF is unique, given prices <span class="math inline">\(\psi_s\)</span> and probabilities <span class="math inline">\(\pi_s\)</span></span></li>
+</ul>
+</div>
+</section>
+<section id="a-synthetic-risk-free-asset" class="slide level2">
+<h2>A Synthetic Risk-Free Asset</h2>
+<ul>
+<li>Imagine an asset whose payoff is 1 in all states: <span class="math inline">\(x_s = 1, \forall s\)</span></li>
+<li>How much would it cost?</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>Let its price be denoted by <span class="math inline">\(P^*\)</span>. By the Law of One Price:</li>
+</ul>
+<p><span class="math display">\[
+P^* = \sum_{s=1}^S \psi_s = \sum_{s=1}^S \pi_s\, m_s = \E[m]
+\]</span></p>
+</div>
+<div class="fragment">
+<ul>
+<li>What’s the return of this asset? <span class="math inline">\(R^* \equiv \frac{1}{P^*} = \frac{1}{\E[m]} &gt; 0\)</span></li>
+<li>This asset is risk-free by construction! So let’s write <span class="math inline">\(R^* = R_f\)</span></li>
+<li>In our example: <span class="math inline">\(\psi = (0.10 \times 2.4,\ 0.90 \times 0.8) = (0.24,\ 0.72)\)</span>, so <span class="math inline">\(P^* = 0.96\)</span></li>
+</ul>
+</div>
+</section>
+<section id="risk-neutral-measure" class="slide level2">
+<h2>Risk-Neutral Measure</h2>
+<ul>
+<li>Consider another probability distribution <span class="math inline">\(\{\pi_1^*, \ldots, \pi_S^*\}\)</span> such that:</li>
+</ul>
+<p><span class="math display">\[
+\pi^*_s \equiv R_f\, m_s\, \pi_s = R_f\, \psi_s = \frac{\psi_s}{\sum_{j=1}^S \psi_j}
+\]</span></p>
+<ul>
+<li>Notice that <span class="math inline">\(\pi_s^* &gt; 0\)</span> and <span class="math inline">\(\sum_{s=1}^S \pi_s^* = 1\)</span></li>
+</ul>
+<div class="fragment">
+<ul>
+<li>Importantly, this probability measure prices assets <em>as if</em> everyone were risk-neutral:</li>
+</ul>
+<p><span class="math display">\[
+P = \sum_{s=1}^S \psi_s\, x_s = \sum_{s=1}^S \pi_s^*\, \frac{x_s}{R_f} = \E^*\left[\frac{x}{R_f}\right]
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\E^*\)</span> is the expectation under the risk-neutral measure</li>
+</ul>
+</div>
+</section>
+<section id="intuition-for-the-risk-neutral-measure" class="slide level2">
+<h2>Intuition for the Risk-Neutral Measure</h2>
+<ul>
+<li>Important: this is a <em>made up</em> measure! <em>We</em> created it</li>
+<li>It depends on two things:
+<ol type="1">
+<li>The <em>physical</em> probabilities <span class="math inline">\(\pi_s\)</span></li>
+<li>Attitude towards risk, encoded by either <span class="math inline">\(\psi\)</span> or <span class="math inline">\(m\)</span></li>
+</ol></li>
+</ul>
+<div class="fragment">
+<ul>
+<li>From the definition:</li>
+</ul>
+<p><span class="math display">\[
+\frac{\pi^*_s}{\pi_s} = R_f\, m_s
+\]</span></p>
+<ul>
+<li>If <span class="math inline">\(m_s\)</span> is high (bad states), then <span class="math inline">\(\pi^*_s &gt; \pi_s\)</span>. If <span class="math inline">\(m_s\)</span> is low (good states), then <span class="math inline">\(\pi^*_s &lt; \pi_s\)</span></li>
+<li>In our example: the recession has <span class="math inline">\(\pi_s = 0.10\)</span> but <span class="math inline">\(\pi^*_s = 0.24 / 0.96 = 0.25\)</span></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li><span class="alert">Exercise: show that <span class="math inline">\(\E^*[R] = R_f\)</span> for any asset. Also show that <span class="math inline">\(\E\left[\frac{\pi^*_s}{\pi_s}\right] = 1\)</span></span></li>
+</ul>
+</div>
+</section>
+<section id="the-risk-neutral-measure-shifts-mass-to-bad-states" class="slide level2">
+<h2>The Risk-Neutral Measure Shifts Mass to Bad States</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="522" data-source-offset="0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 521;"><span id="cb4-522"><a href="" aria-label="522"></a>viewof wb <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb4-523"><a href="" aria-label="523"></a>  <span class="dt">lam</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="fl">0.5</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.05</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Steepness of m"</span>})</span>
+<span id="cb4-524"><a href="" aria-label="524"></a>}<span class="op">,</span> {<span class="dt">template</span><span class="op">:</span> ({lam}) <span class="kw">=&gt;</span> {</span>
+<span id="cb4-525"><a href="" aria-label="525"></a>  lam<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="fu">setProperty</span>(<span class="st">"--input-width"</span><span class="op">,</span> <span class="st">"380px"</span>)</span>
+<span id="cb4-526"><a href="" aria-label="526"></a>  lam<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="fu">setProperty</span>(<span class="st">"--label-width"</span><span class="op">,</span> <span class="st">"180px"</span>)</span>
+<span id="cb4-527"><a href="" aria-label="527"></a>  lam<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">maxWidth</span> <span class="op">=</span> <span class="st">"none"</span></span>
+<span id="cb4-528"><a href="" aria-label="528"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div style="display: flex; justify-content: center"&gt;</span><span class="sc">${</span>lam<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span></span>
+<span id="cb4-529"><a href="" aria-label="529"></a>}})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="2" data-source-offset="-73"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1;"><span id="cb5-2"><a href="" aria-label="2"></a>wbStates <span class="op">=</span> {</span>
+<span id="cb5-3"><a href="" aria-label="3"></a>  <span class="kw">const</span> pi <span class="op">=</span> [<span class="dv">1</span><span class="op">,</span> <span class="dv">6</span><span class="op">,</span> <span class="dv">15</span><span class="op">,</span> <span class="dv">20</span><span class="op">,</span> <span class="dv">15</span><span class="op">,</span> <span class="dv">6</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">.</span><span class="fu">map</span>(k <span class="kw">=&gt;</span> k <span class="op">/</span> <span class="dv">64</span>)</span>
+<span id="cb5-4"><a href="" aria-label="4"></a>  <span class="kw">const</span> w <span class="op">=</span> pi<span class="op">.</span><span class="fu">map</span>((_<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">exp</span>(<span class="op">-</span>wb<span class="op">.</span><span class="at">lam</span> <span class="op">*</span> (i <span class="op">-</span> <span class="dv">3</span>)))</span>
+<span id="cb5-5"><a href="" aria-label="5"></a>  <span class="kw">const</span> norm <span class="op">=</span> d3<span class="op">.</span><span class="fu">sum</span>(pi<span class="op">,</span> (p<span class="op">,</span> i) <span class="kw">=&gt;</span> p <span class="op">*</span> w[i])</span>
+<span id="cb5-6"><a href="" aria-label="6"></a>  <span class="cf">return</span> pi<span class="op">.</span><span class="fu">map</span>((p<span class="op">,</span> i) <span class="kw">=&gt;</span> ({<span class="dt">s</span><span class="op">:</span> i <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">pi</span><span class="op">:</span> p<span class="op">,</span> <span class="dt">m</span><span class="op">:</span> <span class="fl">0.96</span> <span class="op">*</span> w[i] <span class="op">/</span> norm<span class="op">,</span> <span class="dt">pistar</span><span class="op">:</span> p <span class="op">*</span> w[i] <span class="op">/</span> norm}))</span>
+<span id="cb5-7"><a href="" aria-label="7"></a>}</span>
+<span id="cb5-8"><a href="" aria-label="8"></a></span>
+<span id="cb5-9"><a href="" aria-label="9"></a>wbWorst <span class="op">=</span> key <span class="kw">=&gt;</span> (<span class="dv">100</span> <span class="op">*</span> d3<span class="op">.</span><span class="fu">sum</span>(wbStates<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">3</span>)<span class="op">,</span> d <span class="kw">=&gt;</span> d[key]))<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">0</span>)</span>
+<span id="cb5-10"><a href="" aria-label="10"></a></span>
+<span id="cb5-11"><a href="" aria-label="11"></a><span class="fu">html</span><span class="vs">`&lt;div style="text-align: center; font-size: 21px; margin: 4px 0 8px 0"&gt;</span></span>
+<span id="cb5-12"><a href="" aria-label="12"></a><span class="vs">  Probability of the three worst states: physical &lt;b&gt;</span><span class="sc">${</span><span class="fu">wbWorst</span>(<span class="st">"pi"</span>)<span class="sc">}</span><span class="vs">%&lt;/b&gt;,</span></span>
+<span id="cb5-13"><a href="" aria-label="13"></a><span class="vs">  risk-neutral &lt;span style="color: #EB811B; font-weight: bold"&gt;</span><span class="sc">${</span><span class="fu">wbWorst</span>(<span class="st">"pistar"</span>)<span class="sc">}</span><span class="vs">%&lt;/span&gt;</span></span>
+<span id="cb5-14"><a href="" aria-label="14"></a><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb5-15"><a href="" aria-label="15"></a><span class="vs">&lt;div style="display: flex; justify-content: center; column-gap: 20px"&gt;</span></span>
+<span id="cb5-16"><a href="" aria-label="16"></a><span class="sc">${</span>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb5-17"><a href="" aria-label="17"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">420</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">360</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">60</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span></span>
+<span id="cb5-18"><a href="" aria-label="18"></a>  <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"18px"</span><span class="op">,</span> <span class="dt">fontFamily</span><span class="op">:</span> <span class="st">"Arial, Arimo, sans-serif"</span>}<span class="op">,</span></span>
+<span id="cb5-19"><a href="" aria-label="19"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"States, from worst to best"</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="fl">0.4</span><span class="op">,</span> <span class="fl">7.6</span>]<span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">1</span><span class="op">,</span> <span class="dv">8</span>)<span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> <span class="st">"d"</span>}<span class="op">,</span></span>
+<span id="cb5-20"><a href="" aria-label="20"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"SDF m"</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="fl">3.8</span>]<span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> <span class="st">"d"</span>}<span class="op">,</span></span>
+<span id="cb5-21"><a href="" aria-label="21"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb5-22"><a href="" aria-label="22"></a>    Plot<span class="op">.</span><span class="fu">frame</span>({<span class="dt">stroke</span><span class="op">:</span> <span class="st">"black"</span>})<span class="op">,</span></span>
+<span id="cb5-23"><a href="" aria-label="23"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="fl">0.96</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#2D3E50"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"6,4"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.5</span>})<span class="op">,</span></span>
+<span id="cb5-24"><a href="" aria-label="24"></a>    Plot<span class="op">.</span><span class="fu">text</span>([<span class="fl">0.96</span>]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="fl">7.45</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">20</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"end"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> () <span class="kw">=&gt;</span> <span class="st">"E[m] = 0.96"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#2D3E50"</span>})<span class="op">,</span></span>
+<span id="cb5-25"><a href="" aria-label="25"></a>    Plot<span class="op">.</span><span class="fu">line</span>(wbStates<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"s"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"m"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#2D3E50"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">3</span>})<span class="op">,</span></span>
+<span id="cb5-26"><a href="" aria-label="26"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(wbStates<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"s"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"m"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#2D3E50"</span>})</span>
+<span id="cb5-27"><a href="" aria-label="27"></a>  ]</span>
+<span id="cb5-28"><a href="" aria-label="28"></a>})<span class="sc">}</span></span>
+<span id="cb5-29"><a href="" aria-label="29"></a><span class="sc">${</span>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb5-30"><a href="" aria-label="30"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">700</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">360</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">75</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span></span>
+<span id="cb5-31"><a href="" aria-label="31"></a>  <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"18px"</span><span class="op">,</span> <span class="dt">fontFamily</span><span class="op">:</span> <span class="st">"Arial, Arimo, sans-serif"</span>}<span class="op">,</span></span>
+<span id="cb5-32"><a href="" aria-label="32"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"States, from worst to best"</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="fl">0.4</span><span class="op">,</span> <span class="fl">7.6</span>]<span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">1</span><span class="op">,</span> <span class="dv">8</span>)<span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> <span class="st">"d"</span>}<span class="op">,</span></span>
+<span id="cb5-33"><a href="" aria-label="33"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Probability"</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="fl">0.35</span>]<span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> <span class="st">"%"</span><span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> <span class="dv">7</span>}<span class="op">,</span></span>
+<span id="cb5-34"><a href="" aria-label="34"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb5-35"><a href="" aria-label="35"></a>    Plot<span class="op">.</span><span class="fu">frame</span>({<span class="dt">stroke</span><span class="op">:</span> <span class="st">"black"</span>})<span class="op">,</span></span>
+<span id="cb5-36"><a href="" aria-label="36"></a>    Plot<span class="op">.</span><span class="fu">rectY</span>(wbStates<span class="op">,</span> {<span class="dt">x1</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">s</span> <span class="op">-</span> <span class="fl">0.4</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> <span class="st">"s"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"pi"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#9AA5B1"</span>})<span class="op">,</span></span>
+<span id="cb5-37"><a href="" aria-label="37"></a>    Plot<span class="op">.</span><span class="fu">rectY</span>(wbStates<span class="op">,</span> {<span class="dt">x1</span><span class="op">:</span> <span class="st">"s"</span><span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">s</span> <span class="op">+</span> <span class="fl">0.4</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"pistar"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#EB811B"</span>})<span class="op">,</span></span>
+<span id="cb5-38"><a href="" aria-label="38"></a>    Plot<span class="op">.</span><span class="fu">text</span>([<span class="st">"Physical"</span>]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="fl">7.45</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">0.325</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"end"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#9AA5B1"</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="st">"bold"</span>})<span class="op">,</span></span>
+<span id="cb5-39"><a href="" aria-label="39"></a>    Plot<span class="op">.</span><span class="fu">text</span>([<span class="st">"Risk-neutral"</span>]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="fl">7.45</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">0.295</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"end"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#EB811B"</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="st">"bold"</span>})</span>
+<span id="cb5-40"><a href="" aria-label="40"></a>  ]</span>
+<span id="cb5-41"><a href="" aria-label="41"></a>})<span class="sc">}</span></span>
+<span id="cb5-42"><a href="" aria-label="42"></a><span class="vs">&lt;/div&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li>Pay a lot of attention to states that are either very likely (high <span class="math inline">\(\pi_s\)</span>) <em>or</em> really bad (high <span class="math inline">\(m_s\)</span>)</li>
+</ul>
+</section>
+<section id="the-vix-is-a-risk-neutral-expectation" class="slide level2">
+<h2>The VIX Is a Risk-Neutral Expectation</h2>
+<ul>
+<li>Option prices are state prices in disguise: they reveal <span class="math inline">\(\pi^*\)</span></li>
+</ul>
+<p><span class="math display">\[
+\text{VIX}_t^2 \approx \E^*_t\left[\text{variance of the market over the next 30 days}\right]
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Last class: the VIX sits above realized volatility on average <span class="citation" data-cites="CarrWu2009 BollerslevTauchenZhou2009">(<a href="#/references" role="doc-biblioref" onclick="">Carr and Wu 2009</a>; <a href="#/references" role="doc-biblioref" onclick="">Bollerslev et al. 2009</a>)</span></li>
+<li>Volatility jumps in bad states, and bad states have <span class="math inline">\(\pi^*_s &gt; \pi_s\)</span></li>
+<li>So <span class="math inline">\(\E^*_t[\text{variance}] &gt; \E_t[\text{variance}]\)</span>: the gap is a risk premium, not a forecast error</li>
+</ul>
+<div class="btnbar">
+<p><a href="../lecture01/lecture01.html#/insurance-against-volatility-is-expensive" class="gotobtn" target="_blank">Last class’s figure</a></p>
+</div>
+</div>
+</section>
+<section id="one-price-three-ways" class="slide level2">
+<h2>One Price, Three Ways</h2>
+<p>The stock pays 55 in the recession and 105 in the boom</p>
+<ul>
+<li>With the SDF, <span class="math inline">\(m = (2.4,\ 0.8)\)</span> and <span class="math inline">\(\pi = (0.10,\ 0.90)\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+P = \E[m x] = 0.10 \times 2.4 \times 55 + 0.90 \times 0.8 \times 105 = 88.8
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>With state prices, <span class="math inline">\(\psi = (0.24,\ 0.72)\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+P = \sum_s \psi_s\, x_s = 0.24 \times 55 + 0.72 \times 105 = 88.8
+\]</span></p>
+</div>
+<div class="fragment">
+<ul>
+<li>With risk-neutral probabilities, <span class="math inline">\(\pi^* = (0.25,\ 0.75)\)</span> and <span class="math inline">\(R_f = 1/0.96\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+P = \frac{\E^*[x]}{R_f} = 0.96 \times (0.25 \times 55 + 0.75 \times 105) = 88.8
+\]</span></p>
+</div>
+</section>
+<section id="section-2" class="slide level2 standout" data-background-color="var(--slate)" data-visibility="uncounted">
+<h2>&nbsp;</h2>
+<div class="standout-body">
+<p>Questions?</p>
+</div>
+</section></section>
+<section>
+<section id="bringing-investors-back" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>Bringing Investors Back</h1>
+
+</section>
+<section id="the-consumer-problem-with-contingent-claims" class="slide level2">
+<h2>The Consumer Problem With Contingent Claims</h2>
+<ul>
+<li>Go back to the two-period model, but allow for <span class="math inline">\(S\)</span> contingent securities</li>
+<li>The consumer chooses consumption <span class="math inline">\(c_t\)</span> today <em>and</em> consumption <span class="math inline">\(c_{t+1}(s)\)</span> in each state tomorrow</li>
+</ul>
+<p><span class="math display">\[
+\begin{aligned}
+\max_{c_t,\, \{c_{t+1}(s)\},\, \{\xi_s\}} \quad &amp; u(c_t) + \beta \sum_{s=1}^S \pi_s\, u(c_{t+1}(s)) \\
+\text{s.t.} \quad &amp; c_t + \sum_{s=1}^S \psi_s\, \xi_s = e_t \\
+&amp; c_{t+1}(s) = e_{t+1}(s) + \xi_s \quad \text{for each state } s
+\end{aligned}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li><span class="alert">Exercise: show that <span class="math inline">\(\psi_s = \beta\, \pi_s \frac{u'(c_{t+1}(s))}{u'(c_t)}\)</span></span></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>Using our definitions: <span class="math inline">\(m_s = \frac{\psi_s}{\pi_s} = \beta \frac{u'(c_{t+1}(s))}{u'(c_t)}\)</span>. The same SDF as before!</li>
+</ul>
+</div>
+</section>
+<section id="state-prices-are-marginal-rates-of-substitution" class="slide level2">
+<h2>State Prices Are Marginal Rates of Substitution</h2>
+<p><span class="math display">\[
+\frac{m_s}{m_{s'}} = \frac{\psi_s / \pi_s}{\psi_{s'} / \pi_{s'}} = \frac{u'(c_{t+1}(s))}{u'(c_{t+1}(s'))}
+\]</span></p>
+<ul>
+<li>Intuition?</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>She moves consumption across states until her marginal rate of substitution equals the price ratio</li>
+<li>A state with a high <span class="math inline">\(m_s\)</span> is a state where she ends up consuming little</li>
+</ul>
+</div>
+</section>
+<section id="risk-sharing" class="slide level2">
+<h2>Risk Sharing</h2>
+<ul>
+<li>Every investor <span class="math inline">\(i\)</span> faces the same state prices and the same probabilities:</li>
+</ul>
+<p><span class="math display">\[
+\beta_i\, \frac{u_i'(c^i_{t+1}(s))}{u_i'(c^i_t)} = \frac{\psi_s}{\pi_s} = m_s \qquad \text{for every } i
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Marginal utility growth is equalized across investors, state by state</li>
+<li>Everyone consumes little in the same states: individual consumption moves with <em>aggregate</em> consumption</li>
+<li>Idiosyncratic endowment risk is traded away</li>
+<li>This is the logic for putting aggregate consumption inside <span class="math inline">\(m\)</span></li>
+</ul>
+</div>
+</section>
+<section id="section-3" class="slide level2 standout" data-background-color="var(--slate)" data-visibility="uncounted">
+<h2>&nbsp;</h2>
+<div class="standout-body">
+<p>Questions?</p>
+</div>
+</section>
+<section id="takeaways" class="slide level2">
+<h2>Takeaways</h2>
+<ul>
+<li>A first-order condition delivers the fundamental equation: <span class="math inline">\(P_t = \E_t[m_{t+1}\, x_{t+1}]\)</span></li>
+<li>The SDF is marginal utility growth: high in bad times, the same for every asset</li>
+<li>The risk-free rate is <span class="math inline">\(1/\E_t[m_{t+1}]\)</span></li>
+<li>Risk premia come from covariance with <span class="math inline">\(m\)</span>. Variance alone earns nothing</li>
+<li>Assets that pay off in bad times are expensive and have low expected returns</li>
+<li>State prices, the SDF and risk-neutral probabilities are three ways to write one price</li>
+<li>The risk-neutral measure shifts mass to bad states</li>
+<li>With complete markets, every investor has the same <span class="math inline">\(m\)</span></li>
+</ul>
+</section>
+<section id="section-4" class="slide level2 standout" data-background-color="var(--slate)" data-visibility="uncounted">
+<h2>&nbsp;</h2>
+<div class="standout-body">
+<p>Questions?</p>
+</div>
+</section>
+<section id="references" class="slide level2 scrollable smaller" data-visibility="uncounted">
+<h2>References</h2>
+<p><strong>Readings:</strong> (C), chapters 1 and 3</p>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-BollerslevTauchenZhou2009" class="csl-entry" role="listitem">
+Bollerslev, Tim, George Tauchen, and Hao Zhou. 2009. <span>“Expected Stock Returns and Variance Risk Premia.”</span> <em>Review of Financial Studies</em> 22 (11): 4463–92. <a href="https://doi.org/10.1093/rfs/hhp008">https://doi.org/10.1093/rfs/hhp008</a>.
+</div>
+<div id="ref-CarrWu2009" class="csl-entry" role="listitem">
+Carr, Peter, and Liuren Wu. 2009. <span>“Variance Risk Premiums.”</span> <em>Review of Financial Studies</em> 22 (3): 1311–41. <a href="https://doi.org/10.1093/rfs/hhn038">https://doi.org/10.1093/rfs/hhn038</a>.
+</div>
+<div id="ref-cochrane_presidential_2011" class="csl-entry" role="listitem">
+Cochrane, John H. 2011. <span>“Presidential <span>Address</span>: <span>Discount</span> <span>Rates</span>.”</span> <em>The Journal of Finance</em> 66 (4): 1047–108. <a href="https://doi.org/10.1111/j.1540-6261.2011.01671.x">https://doi.org/10.1111/j.1540-6261.2011.01671.x</a>.
+</div>
+</div>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="lecture02_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="lecture02_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="lecture02_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="lecture02_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="lecture02_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="lecture02_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="lecture02_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="lecture02_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="lecture02_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="lecture02_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 4.0e-2,
+
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+
+        maxScale: 2,
+
+        math: {
+          mathjax: '../_libs/mathjax/tex-chtml.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script type="ojs-module-contents">
+    eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIExvY2FsIGNvcGllcyBvZiB0aGUgT0pTIGxpYnJhcmllcywgc28gd2lkZ2V0cyB3b3JrIG9mZmxpbmUgKHNlZSBfbGlicy9SRUFETUUubWQpLlxuLy8gVGhlc2UgY2VsbHMgc2hhZG93IFF1YXJ0bydzIGJ1aWx0LWlucywgd2hpY2ggd291bGQgbG9hZCB0aGUgc2FtZSBmaWxlcyBmcm9tIGEgQ0ROLlxub2pzTG9jYWwgPSByZXF1aXJlLmFsaWFzKHtcbiAgXCJkM0A3LjguNS9kaXN0L2QzLm1pbi5qc1wiOiBcIi4uL19saWJzL29qcy9kMy03LjguNS5taW4uanNcIixcbiAgXCJodGxAMC4zLjEvZGlzdC9odGwubWluLmpzXCI6IFwiLi4vX2xpYnMvb2pzL2h0bC0wLjMuMS5taW4uanNcIlxufSlcbmQzID0gb2pzTG9jYWwoXCJkM0A3LjguNS9kaXN0L2QzLm1pbi5qc1wiKVxuaHRsID0gb2pzTG9jYWwoXCJodGxAMC4zLjEvZGlzdC9odGwubWluLmpzXCIpXG5odG1sID0gaHRsLmh0bWxcbnN2ZyA9IGh0bC5zdmdcblBsb3QgPSBvanNMb2NhbChcIi4uL19saWJzL29qcy9wbG90LTAuNi4xMS51bWQubWluLmpzXCIpXG5JbnB1dHMgPSBvanNMb2NhbChcIi4uL19saWJzL29qcy9pbnB1dHMtMC4xMC42Lm1pbi5qc1wiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHdhID0gSW5wdXRzLmZvcm0oe1xuICB4UjogSW5wdXRzLnJhbmdlKFswLCAyMDBdLCB7dmFsdWU6IDU1LCBzdGVwOiA1LCBsYWJlbDogXCJQYXlvZmYgaW4gdGhlIHJlY2Vzc2lvblwifSlcbn0sIHt0ZW1wbGF0ZTogKHt4Un0pID0+IHtcbiAgeFIuc3R5bGUuc2V0UHJvcGVydHkoXCItLWlucHV0LXdpZHRoXCIsIFwiMzgwcHhcIilcbiAgeFIuc3R5bGUuc2V0UHJvcGVydHkoXCItLWxhYmVsLXdpZHRoXCIsIFwiMjYwcHhcIilcbiAgeFIuc3R5bGUubWF4V2lkdGggPSBcIm5vbmVcIlxuICByZXR1cm4gaHRtbGA8ZGl2IHN0eWxlPVwiZGlzcGxheTogZmxleDsganVzdGlmeS1jb250ZW50OiBjZW50ZXJcIj4ke3hSfTwvZGl2PmBcbn19KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gVHdvIHN0YXRlczogcHJvYmFiaWxpdGllcyAoMC4xMCwgMC45MCkgYW5kIFNERiAoMi40LCAwLjgpLCBzbyBzdGF0ZSBwcmljZXMgYXJlICgwLjI0LCAwLjcyKVxud2FDYWxjID0geFIgPT4ge1xuICBjb25zdCB4QiA9ICgxMDAgLSAwLjEwICogeFIpIC8gMC45MFxuICBjb25zdCBQID0gMC4yNCAqIHhSICsgMC43MiAqIHhCXG4gIHJldHVybiB7eFIsIHhCLCBQLCBjb3Y6IFAgLSA5NiwgRVI6IDEwMCAvIFAgLSAxfVxufVxuXG4vLyBPbmUgZGVjaW1hbCwgd2l0aCBhIHRydWUgbWludXMgc2lnbiBhbmQgbm8gXCLiiJIwLjBcIlxuZm10MSA9IHggPT4gKE1hdGguYWJzKHgpIDwgMC4wNSA/IDAgOiB4KS50b0ZpeGVkKDEpLnJlcGxhY2UoXCItXCIsIFwi4oiSXCIpXG5cbndhTm93ID0gd2FDYWxjKHdhLnhSKVxuXG53YUN1cnZlID0gZDMucmFuZ2UoMCwgMjAxLCAyKS5tYXAod2FDYWxjKVxuXG53YUFzc2V0cyA9IFtcbiAge25hbWU6IFwiU3RvY2tcIiwgZHg6IDEyLCBkeTogLTE0LCBhbmNob3I6IFwic3RhcnRcIiwgLi4ud2FDYWxjKDU1KX0sXG4gIHtuYW1lOiBcIkJvbmRcIiwgZHg6IDEyLCBkeTogLTE2LCBhbmNob3I6IFwic3RhcnRcIiwgLi4ud2FDYWxjKDEwMCl9LFxuICB7bmFtZTogXCJJbnN1cmFuY2VcIiwgZHg6IDI0LCBkeTogLTM2LCBhbmNob3I6IFwiZW5kXCIsIC4uLndhQ2FsYygxOTApfVxuXVxuXG53YUJhcnMgPSBbXG4gIHtzdGF0ZTogXCJSZWNlc3Npb25cIiwgeDogMC43LCBwYXk6IHdhTm93LnhSLCBmaWxsOiBcIiNFQjgxMUJcIn0sXG4gIHtzdGF0ZTogXCJCb29tXCIsIHg6IDEuOCwgcGF5OiB3YU5vdy54QiwgZmlsbDogXCIjMDA3MkJDXCJ9XG5dXG5cbmh0bWxgPGRpdiBzdHlsZT1cInRleHQtYWxpZ246IGNlbnRlcjsgZm9udC1zaXplOiAyMXB4OyBtYXJnaW46IDRweCAwIDhweCAwXCI+XG4gIFByaWNlID0gOTYuMCArICR7d2FOb3cuY292IDwgLTAuMDUgPyBgKCR7Zm10MSh3YU5vdy5jb3YpfSlgIDogZm10MSh3YU5vdy5jb3YpfSA9IDxiPiR7Zm10MSh3YU5vdy5QKX08L2I+XG4gICZuYnNwO8K3Jm5ic3A7IEV4cGVjdGVkIHJldHVybjogPHNwYW4gc3R5bGU9XCJjb2xvcjogI0VCODExQjsgZm9udC13ZWlnaHQ6IGJvbGRcIj4ke2ZtdDEoMTAwICogd2FOb3cuRVIpfSU8L3NwYW4+XG4gICZuYnNwO8K3Jm5ic3A7IFJpc2stZnJlZSByYXRlOiA0LjIlXG48L2Rpdj5cbjxkaXYgc3R5bGU9XCJkaXNwbGF5OiBmbGV4OyBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjsgY29sdW1uLWdhcDogMjBweFwiPlxuJHtQbG90LnBsb3Qoe1xuICB3aWR0aDogMzgwLCBoZWlnaHQ6IDM4MCwgbWFyZ2luTGVmdDogNjUsIG1hcmdpbkJvdHRvbTogNTAsIG1hcmdpblJpZ2h0OiAxMCxcbiAgc3R5bGU6IHtmb250U2l6ZTogXCIxOHB4XCIsIGZvbnRGYW1pbHk6IFwiQXJpYWwsIEFyaW1vLCBzYW5zLXNlcmlmXCJ9LFxuICB4OiB7bGFiZWw6IG51bGwsIGRvbWFpbjogWzAuMSwgMy40XSwgdGlja3M6IHdhQmFycy5tYXAoZCA9PiBkLngpLCB0aWNrU2l6ZTogMCwgdGlja0Zvcm1hdDogdiA9PiB3YUJhcnMuZmluZChkID0+IGQueCA9PT0gdikuc3RhdGV9LFxuICB5OiB7bGFiZWw6IFwiUGF5b2ZmXCIsIGxhYmVsQW5jaG9yOiBcImNlbnRlclwiLCBsYWJlbEFycm93OiBcIm5vbmVcIiwgZG9tYWluOiBbMCwgMjIwXSwgdGlja3M6IFswLCA1MCwgMTAwLCAxNTAsIDIwMF19LFxuICBtYXJrczogW1xuICAgIFBsb3QuZnJhbWUoe3N0cm9rZTogXCJibGFja1wifSksXG4gICAgUGxvdC5yZWN0WSh3YUJhcnMsIHt4MTogZCA9PiBkLnggLSAwLjQyLCB4MjogZCA9PiBkLnggKyAwLjQyLCB5OiBcInBheVwiLCBmaWxsOiBcImZpbGxcIn0pLFxuICAgIFBsb3QucnVsZVkoWzEwMF0sIHtzdHJva2U6IFwiIzJEM0U1MFwiLCBzdHJva2VEYXNoYXJyYXk6IFwiNiw0XCIsIHN0cm9rZVdpZHRoOiAyfSksXG4gICAgLy8gQSBiYXIgdGhhdCBlbmRzIGp1c3QgYmVsb3cgMTAwIGdldHMgaXRzIHZhbHVlIGFib3ZlIHRoZSBkYXNoZWQgbGluZSwgbm90IG9uIGl0XG4gICAgUGxvdC50ZXh0KHdhQmFycywge3g6IFwieFwiLCB5OiBkID0+IGQucGF5ID4gODMgJiYgZC5wYXkgPCAxMDAgPyAxMDAgOiBkLnBheSwgZHk6IC0xMiwgdGV4dDogZCA9PiBmbXQxKGQucGF5KSwgZmlsbDogXCJmaWxsXCIsIGZvbnRXZWlnaHQ6IFwiYm9sZFwifSksXG4gICAgUGxvdC50ZXh0KFsxMDBdLCB7eDogMi44NCwgeTogZCA9PiBkLCBkeTogLTIyLCB0ZXh0OiAoKSA9PiBcIkV4cGVjdGVkXFxucGF5b2ZmXCIsIGZpbGw6IFwiIzJEM0U1MFwiLCBmb250V2VpZ2h0OiBcImJvbGRcIn0pXG4gIF1cbn0pfVxuJHtQbG90LnBsb3Qoe1xuICB3aWR0aDogNzIwLCBoZWlnaHQ6IDM4MCwgbWFyZ2luTGVmdDogNzUsIG1hcmdpbkJvdHRvbTogNTAsIG1hcmdpblJpZ2h0OiAyMCxcbiAgc3R5bGU6IHtmb250U2l6ZTogXCIxOHB4XCIsIGZvbnRGYW1pbHk6IFwiQXJpYWwsIEFyaW1vLCBzYW5zLXNlcmlmXCJ9LFxuICB4OiB7bGFiZWw6IFwiUGF5b2ZmIGluIHRoZSByZWNlc3Npb25cIiwgbGFiZWxBbmNob3I6IFwiY2VudGVyXCIsIGxhYmVsQXJyb3c6IFwibm9uZVwiLCBkb21haW46IFswLCAyMDBdLCB0aWNrczogNX0sXG4gIHk6IHtsYWJlbDogXCJFeHBlY3RlZCByZXR1cm5cIiwgbGFiZWxBbmNob3I6IFwiY2VudGVyXCIsIGxhYmVsQXJyb3c6IFwibm9uZVwiLCBkb21haW46IFstMC4xNSwgMC4zMF0sIHRpY2tGb3JtYXQ6IFwiJVwiLCB0aWNrczogNn0sXG4gIGdyaWQ6IHRydWUsXG4gIGNsaXA6IHRydWUsXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5mcmFtZSh7c3Ryb2tlOiBcImJsYWNrXCJ9KSxcbiAgICBQbG90LnJ1bGVZKFsxIC8gMC45NiAtIDFdLCB7c3Ryb2tlOiBcIiMyRDNFNTBcIiwgc3Ryb2tlRGFzaGFycmF5OiBcIjYsNFwiLCBzdHJva2VXaWR0aDogMn0pLFxuICAgIFBsb3QudGV4dChbMSAvIDAuOTYgLSAxXSwge3g6IDE5OCwgeTogZCA9PiBkLCBkeTogLTE0LCB0ZXh0QW5jaG9yOiBcImVuZFwiLCB0ZXh0OiAoKSA9PiBcIlJpc2stZnJlZSByYXRlXCIsIGZpbGw6IFwiIzJEM0U1MFwifSksXG4gICAgUGxvdC5saW5lKHdhQ3VydmUsIHt4OiBcInhSXCIsIHk6IFwiRVJcIiwgc3Ryb2tlOiBcIiMwMDcyQkNcIiwgc3Ryb2tlV2lkdGg6IDN9KSxcbiAgICBQbG90LnRleHQoW1wiUGF5cyBpbiB0aGUgYm9vbTogY2hlYXAsIGhpZ2ggZXhwZWN0ZWQgcmV0dXJuXCJdLCB7eDogMjgsIHk6IDAuMjUsIHRleHRBbmNob3I6IFwic3RhcnRcIiwgdGV4dDogZCA9PiBkLCBmaWxsOiBcIiMwMDcyQkNcIn0pLFxuICAgIFBsb3QudGV4dChbXCJQYXlzIGluIHRoZSByZWNlc3Npb246IGV4cGVuc2l2ZSwgbG93IGV4cGVjdGVkIHJldHVyblwiXSwge3g6IDE2OCwgeTogLTAuMTIsIHRleHRBbmNob3I6IFwiZW5kXCIsIHRleHQ6IGQgPT4gZCwgZmlsbDogXCIjMDA3MkJDXCJ9KSxcbiAgICBQbG90LmRvdCh3YUFzc2V0cywge3g6IFwieFJcIiwgeTogXCJFUlwiLCByOiA2LCBmaWxsOiBcIiMyRDNFNTBcIn0pLFxuICAgIHdhQXNzZXRzLm1hcChhID0+IFBsb3QudGV4dChbYV0sIHt4OiBcInhSXCIsIHk6IFwiRVJcIiwgdGV4dDogXCJuYW1lXCIsIGR4OiBhLmR4LCBkeTogYS5keSwgdGV4dEFuY2hvcjogYS5hbmNob3IsIGZpbGw6IFwiIzJEM0U1MFwiLCBmb250V2VpZ2h0OiBcImJvbGRcIn0pKSxcbiAgICBQbG90LmRvdChbd2FOb3ddLCB7eDogXCJ4UlwiLCB5OiBcIkVSXCIsIHI6IDEwLCBmaWxsOiBcIiNFQjgxMUJcIiwgc3Ryb2tlOiBcIndoaXRlXCIsIHN0cm9rZVdpZHRoOiAyLCBjbGlwOiBmYWxzZX0pXG4gIF1cbn0pfVxuPC9kaXY+YFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHdiID0gSW5wdXRzLmZvcm0oe1xuICBsYW06IElucHV0cy5yYW5nZShbMCwgMC41XSwge3ZhbHVlOiAwLCBzdGVwOiAwLjA1LCBsYWJlbDogXCJTdGVlcG5lc3Mgb2YgbVwifSlcbn0sIHt0ZW1wbGF0ZTogKHtsYW19KSA9PiB7XG4gIGxhbS5zdHlsZS5zZXRQcm9wZXJ0eShcIi0taW5wdXQtd2lkdGhcIiwgXCIzODBweFwiKVxuICBsYW0uc3R5bGUuc2V0UHJvcGVydHkoXCItLWxhYmVsLXdpZHRoXCIsIFwiMTgwcHhcIilcbiAgbGFtLnN0eWxlLm1heFdpZHRoID0gXCJub25lXCJcbiAgcmV0dXJuIGh0bWxgPGRpdiBzdHlsZT1cImRpc3BsYXk6IGZsZXg7IGp1c3RpZnktY29udGVudDogY2VudGVyXCI+JHtsYW19PC9kaXY+YFxufX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBTZXZlbiBzdGF0ZXMsIGZyb20gd29yc3QgKDEpIHRvIGJlc3QgKDcpLiBFW21dID0gMC45NiBmb3IgZXZlcnkgc2xvcGVcbndiU3RhdGVzID0ge1xuICBjb25zdCBwaSA9IFsxLCA2LCAxNSwgMjAsIDE1LCA2LCAxXS5tYXAoayA9PiBrIC8gNjQpXG4gIGNvbnN0IHcgPSBwaS5tYXAoKF8sIGkpID0+IE1hdGguZXhwKC13Yi5sYW0gKiAoaSAtIDMpKSlcbiAgY29uc3Qgbm9ybSA9IGQzLnN1bShwaSwgKHAsIGkpID0+IHAgKiB3W2ldKVxuICByZXR1cm4gcGkubWFwKChwLCBpKSA9PiAoe3M6IGkgKyAxLCBwaTogcCwgbTogMC45NiAqIHdbaV0gLyBub3JtLCBwaXN0YXI6IHAgKiB3W2ldIC8gbm9ybX0pKVxufVxuXG53YldvcnN0ID0ga2V5ID0+ICgxMDAgKiBkMy5zdW0od2JTdGF0ZXMuc2xpY2UoMCwgMyksIGQgPT4gZFtrZXldKSkudG9GaXhlZCgwKVxuXG5odG1sYDxkaXYgc3R5bGU9XCJ0ZXh0LWFsaWduOiBjZW50ZXI7IGZvbnQtc2l6ZTogMjFweDsgbWFyZ2luOiA0cHggMCA4cHggMFwiPlxuICBQcm9iYWJpbGl0eSBvZiB0aGUgdGhyZWUgd29yc3Qgc3RhdGVzOiBwaHlzaWNhbCA8Yj4ke3diV29yc3QoXCJwaVwiKX0lPC9iPixcbiAgcmlzay1uZXV0cmFsIDxzcGFuIHN0eWxlPVwiY29sb3I6ICNFQjgxMUI7IGZvbnQtd2VpZ2h0OiBib2xkXCI+JHt3YldvcnN0KFwicGlzdGFyXCIpfSU8L3NwYW4+XG48L2Rpdj5cbjxkaXYgc3R5bGU9XCJkaXNwbGF5OiBmbGV4OyBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjsgY29sdW1uLWdhcDogMjBweFwiPlxuJHtQbG90LnBsb3Qoe1xuICB3aWR0aDogNDIwLCBoZWlnaHQ6IDM2MCwgbWFyZ2luTGVmdDogNjAsIG1hcmdpbkJvdHRvbTogNTAsIG1hcmdpblJpZ2h0OiAxMCxcbiAgc3R5bGU6IHtmb250U2l6ZTogXCIxOHB4XCIsIGZvbnRGYW1pbHk6IFwiQXJpYWwsIEFyaW1vLCBzYW5zLXNlcmlmXCJ9LFxuICB4OiB7bGFiZWw6IFwiU3RhdGVzLCBmcm9tIHdvcnN0IHRvIGJlc3RcIiwgbGFiZWxBbmNob3I6IFwiY2VudGVyXCIsIGxhYmVsQXJyb3c6IFwibm9uZVwiLCBkb21haW46IFswLjQsIDcuNl0sIHRpY2tzOiBkMy5yYW5nZSgxLCA4KSwgdGlja0Zvcm1hdDogXCJkXCJ9LFxuICB5OiB7bGFiZWw6IFwiU0RGIG1cIiwgbGFiZWxBbmNob3I6IFwiY2VudGVyXCIsIGxhYmVsQXJyb3c6IFwibm9uZVwiLCBkb21haW46IFswLCAzLjhdLCB0aWNrczogNCwgdGlja0Zvcm1hdDogXCJkXCJ9LFxuICBtYXJrczogW1xuICAgIFBsb3QuZnJhbWUoe3N0cm9rZTogXCJibGFja1wifSksXG4gICAgUGxvdC5ydWxlWShbMC45Nl0sIHtzdHJva2U6IFwiIzJEM0U1MFwiLCBzdHJva2VEYXNoYXJyYXk6IFwiNiw0XCIsIHN0cm9rZVdpZHRoOiAxLjV9KSxcbiAgICBQbG90LnRleHQoWzAuOTZdLCB7eDogNy40NSwgeTogZCA9PiBkLCBkeTogLTIwLCB0ZXh0QW5jaG9yOiBcImVuZFwiLCB0ZXh0OiAoKSA9PiBcIkVbbV0gPSAwLjk2XCIsIGZpbGw6IFwiIzJEM0U1MFwifSksXG4gICAgUGxvdC5saW5lKHdiU3RhdGVzLCB7eDogXCJzXCIsIHk6IFwibVwiLCBzdHJva2U6IFwiIzJEM0U1MFwiLCBzdHJva2VXaWR0aDogM30pLFxuICAgIFBsb3QuZG90KHdiU3RhdGVzLCB7eDogXCJzXCIsIHk6IFwibVwiLCByOiA1LCBmaWxsOiBcIiMyRDNFNTBcIn0pXG4gIF1cbn0pfVxuJHtQbG90LnBsb3Qoe1xuICB3aWR0aDogNzAwLCBoZWlnaHQ6IDM2MCwgbWFyZ2luTGVmdDogNzUsIG1hcmdpbkJvdHRvbTogNTAsIG1hcmdpblJpZ2h0OiAxMCxcbiAgc3R5bGU6IHtmb250U2l6ZTogXCIxOHB4XCIsIGZvbnRGYW1pbHk6IFwiQXJpYWwsIEFyaW1vLCBzYW5zLXNlcmlmXCJ9LFxuICB4OiB7bGFiZWw6IFwiU3RhdGVzLCBmcm9tIHdvcnN0IHRvIGJlc3RcIiwgbGFiZWxBbmNob3I6IFwiY2VudGVyXCIsIGxhYmVsQXJyb3c6IFwibm9uZVwiLCBkb21haW46IFswLjQsIDcuNl0sIHRpY2tzOiBkMy5yYW5nZSgxLCA4KSwgdGlja0Zvcm1hdDogXCJkXCJ9LFxuICB5OiB7bGFiZWw6IFwiUHJvYmFiaWxpdHlcIiwgbGFiZWxBbmNob3I6IFwiY2VudGVyXCIsIGxhYmVsQXJyb3c6IFwibm9uZVwiLCBkb21haW46IFswLCAwLjM1XSwgdGlja0Zvcm1hdDogXCIlXCIsIHRpY2tzOiA3fSxcbiAgbWFya3M6IFtcbiAgICBQbG90LmZyYW1lKHtzdHJva2U6IFwiYmxhY2tcIn0pLFxuICAgIFBsb3QucmVjdFkod2JTdGF0ZXMsIHt4MTogZCA9PiBkLnMgLSAwLjQsIHgyOiBcInNcIiwgeTogXCJwaVwiLCBmaWxsOiBcIiM5QUE1QjFcIn0pLFxuICAgIFBsb3QucmVjdFkod2JTdGF0ZXMsIHt4MTogXCJzXCIsIHgyOiBkID0+IGQucyArIDAuNCwgeTogXCJwaXN0YXJcIiwgZmlsbDogXCIjRUI4MTFCXCJ9KSxcbiAgICBQbG90LnRleHQoW1wiUGh5c2ljYWxcIl0sIHt4OiA3LjQ1LCB5OiAwLjMyNSwgdGV4dEFuY2hvcjogXCJlbmRcIiwgdGV4dDogZCA9PiBkLCBmaWxsOiBcIiM5QUE1QjFcIiwgZm9udFdlaWdodDogXCJib2xkXCJ9KSxcbiAgICBQbG90LnRleHQoW1wiUmlzay1uZXV0cmFsXCJdLCB7eDogNy40NSwgeTogMC4yOTUsIHRleHRBbmNob3I6IFwiZW5kXCIsIHRleHQ6IGQgPT4gZCwgZmlsbDogXCIjRUI4MTFCXCIsIGZvbnRXZWlnaHQ6IFwiYm9sZFwifSlcbiAgXVxufSl9XG48L2Rpdj5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3dhJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3diJykifV19
+    </script>
+    <script type="module">
+    if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+    window._ojs.paths.runtimeToDoc = "../../..";
+    window._ojs.paths.runtimeToRoot = "../../../..";
+    window._ojs.paths.docToRoot = "..";
+    window._ojs.selfContained = false;
+    window._ojs.runtime.interpretFromScriptTags();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          const newWindowLabel = "(opens in a new tab)";
+          const newWindowNoteId = "quarto-ext-newwindow-label";
+          // Links reference one hidden label through aria-describedby, so the
+          // announcement never changes their accessible name.
+          var describeNewWindow = (link) => {
+            if (!window.document.getElementById(newWindowNoteId)) {
+              var newWindowNote = window.document.createElement("span");
+              newWindowNote.id = newWindowNoteId;
+              newWindowNote.hidden = true;
+              newWindowNote.textContent = newWindowLabel;
+              window.document.body.appendChild(newWindowNote);
+            }
+            var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+            if (!describedBy.includes(newWindowNoteId)) {
+              describedBy.push(newWindowNoteId);
+              link.setAttribute("aria-describedby", describedBy.join(" "));
+            }
+          }
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
+                describeNewWindow(link);
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

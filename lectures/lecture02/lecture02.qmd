@@ -1,0 +1,698 @@
+---
+title: "Lecture 2: Welcome to Class, Mr. SDF"
+talkdate: "January 2027"
+bibliography: ../asset_pricing_references.bib
+---
+
+## Intro
+
+- Where do prices come from?
+- If you ask your friend at an asset management company:
+
+$$
+P_t = \sum_{i=1}^{\infty} \frac{\E[D_{t+i} \mid \mathcal{F}_t]}{(1+r_t)^i}
+$$
+
+- Key question: what's the right $r_t$?
+
+. . .
+
+- Last class: prices move far more than dividends, so the action is in $r_t$
+- @cochrane_presidential_2011: the central question of asset pricing is what drives $r_t$
+- A theory about $P_t$ is a theory about $r_t$, given cash-flow expectations
+
+## Our Agenda
+
+Let's do this in proper EPGE style: microfounded first principles
+
+1. A two-period model to help us think about $P_t$ and $r_t$
+2. What the model says about returns and prices
+3. A contingent claims economy, to understand prices better
+4. Investors come back: marginal utility and risk sharing
+
+. . .
+
+**Food for thought**:
+
+- Why would you ever hold an asset that pays off in the future?
+- Why do you care about returns?
+- Why do you care about uncertainty?
+
+# A Two-Period Model {visibility="uncounted"}
+
+## Setup
+
+- A consumer lives for two periods and has an exogenous endowment process $e_t$
+- Preferences captured by expected utility, with Bernoulli utility $u(c)$ and discount factor $\beta$
+- There is a single risky asset that pays a random payoff $x_{t+1}$
+
+::::: {.columns}
+
+:::: {.column width="50%"}
+::: {.thm}
+::: {.thmhead}
+Today ($t$)
+:::
+- Receive $e_t$
+- Buy $\xi$ units of the asset at price $P_t$
+- Consume the rest
+:::
+::::
+
+:::: {.column width="50%"}
+::: {.fragment}
+::: {.thm}
+::: {.thmhead}
+Tomorrow ($t+1$)
+:::
+- Receive $e_{t+1}$
+- Each unit of the asset pays $x_{t+1}$
+- Consume everything
+:::
+:::
+::::
+
+:::::
+
+## The Consumer Problem
+
+$$
+\begin{aligned}
+\max_{c_t,\, c_{t+1},\, \xi} \quad & u(c_t) + \beta\, \E_t[u(c_{t+1})] \\
+\text{s.t.} \quad & c_t + P_t\, \xi = e_t \\
+& c_{t+1} = e_{t+1} + x_{t+1}\, \xi
+\end{aligned}
+$$
+
+. . .
+
+- The expectation is over the distribution of $(e_{t+1}, x_{t+1})$, given information at $t$
+- She takes the price $P_t$ as given
+
+## The First-Order Condition
+
+- She picks savings to equate marginal cost and marginal benefit:
+
+$$
+\underbrace{u'(c_t)\, P_t}_{\text{marginal cost today}} = \underbrace{\beta\, \E_t\left[u'(c_{t+1})\, x_{t+1}\right]}_{\text{expected marginal benefit tomorrow}}
+$$
+
+. . .
+
+- Solve for the price:
+
+$$
+P_t = \E_t\left[\beta\, \frac{u'(c_{t+1})}{u'(c_t)}\, x_{t+1}\right]
+$$
+
+. . .
+
+- In a full-blown model: aggregate demand, impose market clearing, find prices
+
+## The Fundamental Equation
+
+- Let $m_{t+1} \equiv \beta \frac{u'(c_{t+1})}{u'(c_t)}$. We call this guy the Stochastic Discount Factor (SDF)
+- This notation implies the most important equation in Asset Pricing:
+
+$$
+\boxed{P_t = \E_t[m_{t+1}\, x_{t+1}]}
+$$
+
+. . .
+
+- Important: $m_{t+1}$ is random. It varies with $c_{t+1}$
+- Important: $m_{t+1}$ is _not_ asset-specific
+- Corollary: all payoffs are priced the same way!
+
+. . .
+
+::: {.center}
+[This class is about $m_{t+1}$. Anything else is a sideshow.]{.alert}
+:::
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# Pricing Returns {visibility="uncounted"}
+
+## Another Version of the Fundamental Equation
+
+- Define the gross return on the asset as $R_{t+1} \equiv \frac{x_{t+1}}{P_t}$
+- Example of a stock: $x_{t+1} = D_{t+1} + P_{t+1}$
+- Divide the fundamental equation by $P_t$:
+
+$$
+\E_t[m_{t+1}\, R_{t+1}] = 1
+$$
+
+. . .
+
+- Now consider an asset with a _certain_ return $R_{f,t}$: a "risk-free" asset
+- It also holds that $\E_t[m_{t+1}]\, R_{f,t} = 1$
+
+. . .
+
+- For any asset, $R_{t+1} - R_{f,t}$ is its _excess return_. Its expectation is the _risk premium_
+- Subtract one equation from the other:
+
+$$
+\E_t[m_{t+1}(R_{t+1} - R_{f,t})] = 0
+$$
+
+## The Risk-Free Rate and the SDF
+
+- From $\E_t[m_{t+1}]\, R_{f,t} = 1$, we have:
+
+$$
+R_{f,t} = \frac{1}{\E_t[m_{t+1}]}
+$$
+
+- In _any economy_, the risk-free rate is tightly connected to $\E_t[m_{t+1}]$
+- Importance for the literature: models for the risk-free interest rate are super important!
+
+. . .
+
+- [Exercise: what happens to the price $P_t$ of the single risky asset if our consumer is risk-neutral? Tip: what would happen to her Bernoulli utility function?]{.alert}
+
+## When Do Assets Have High Returns?
+
+- Recall: $\E_t[m_{t+1}(R_{t+1} - R_{f,t})] = 0$ for any asset
+- Rearranging:
+
+$$
+\E_t[R_{t+1} - R_{f,t}] = -\frac{\Cov_t(m_{t+1}, R_{t+1})}{\E_t[m_{t+1}]} = -R_{f,t}\, \Cov_t(m_{t+1}, R_{t+1})
+$$
+
+. . .
+
+- The most important object here: $\Cov_t(m_{t+1}, R_{t+1})$
+- Recall: $m_{t+1} = \beta \frac{u'(c_{t+1})}{u'(c_t)}$. When is $m_{t+1}$ high? When $c_{t+1}$ is low (why?)
+
+. . .
+
+- If $\Cov_t(m_{t+1}, R_{t+1}) < 0 \implies \E_t[R_{t+1} - R_{f,t}] > 0$. Why? Can you give an example?
+- If $\Cov_t(m_{t+1}, R_{t+1}) > 0 \implies \E_t[R_{t+1} - R_{f,t}] < 0$. Why? Can you give an example?
+
+## When Do Assets Have High Prices?
+
+- Recall: $P_t = \E_t[m_{t+1}\, x_{t+1}]$ for any asset
+- Rearranging:
+
+$$
+P_t = \frac{\E_t[x_{t+1}]}{R_{f,t}} + \Cov_t(m_{t+1}, x_{t+1})
+$$
+
+- Given cash-flow expectations, assets have high prices when they have a lower risk premium
+- This happens when $\Cov_t(m_{t+1}, x_{t+1}) > 0$
+
+. . .
+
+- How is this related to what your friend at the asset management company does?
+
+## Same Expected Payoff, Three Prices
+
+Two states tomorrow. Marginal utility is high in the recession, so $m$ is high there
+
+|                     | Recession | Boom | Mean | $\Cov(m, x)$ | Price | Expected return |
+|:--------------------|:---------:|:----:|:----:|:------------:|:-----:|:---------------:|
+| Probability $\pi_s$ | 0.10 | 0.90 | | | | |
+| SDF $m_s$           | 2.4  | 0.8  | 0.96 | | | |
+| Bond payoff         | 100  | 100  | 100 | [0]{.fragment fragment-index=1} | [96.0]{.fragment fragment-index=1} | [4.2%]{.fragment fragment-index=1} |
+| Stock payoff        | 55   | 105  | 100 | [−7.2]{.fragment fragment-index=1} | [88.8]{.fragment fragment-index=1} | [12.6%]{.fragment fragment-index=1} |
+| Insurance payoff    | 190  | 90   | 100 | [+14.4]{.fragment fragment-index=1} | [110.4]{.fragment fragment-index=1} | [−9.4%]{.fragment fragment-index=1} |
+
+- [All three assets pay 100 on average. Which one is the most expensive?]{.alert}
+
+::: {.fragment fragment-index=1}
+- $P = \frac{\E[x]}{R_f} + \Cov(m, x) = 96 + \Cov(m, x)$, with $R_f = 1/0.96 \approx 1.042$
+:::
+
+## What Matters Is _When_ the Asset Pays
+
+{{< include ../_libs/ojs-local.qmd >}}
+
+Expected payoff fixed at 100. Move payoff from the boom to the recession
+
+```{ojs}
+//| echo: false
+viewof wa = Inputs.form({
+  xR: Inputs.range([0, 200], {value: 55, step: 5, label: "Payoff in the recession"})
+}, {template: ({xR}) => {
+  xR.style.setProperty("--input-width", "380px")
+  xR.style.setProperty("--label-width", "260px")
+  xR.style.maxWidth = "none"
+  return html`<div style="display: flex; justify-content: center">${xR}</div>`
+}})
+```
+
+```{ojs}
+//| echo: false
+// Two states: probabilities (0.10, 0.90) and SDF (2.4, 0.8), so state prices are (0.24, 0.72)
+waCalc = xR => {
+  const xB = (100 - 0.10 * xR) / 0.90
+  const P = 0.24 * xR + 0.72 * xB
+  return {xR, xB, P, cov: P - 96, ER: 100 / P - 1}
+}
+
+// One decimal, with a true minus sign and no "−0.0"
+fmt1 = x => (Math.abs(x) < 0.05 ? 0 : x).toFixed(1).replace("-", "−")
+
+waNow = waCalc(wa.xR)
+
+waCurve = d3.range(0, 201, 2).map(waCalc)
+
+waAssets = [
+  {name: "Stock", dx: 12, dy: -14, anchor: "start", ...waCalc(55)},
+  {name: "Bond", dx: 12, dy: -16, anchor: "start", ...waCalc(100)},
+  {name: "Insurance", dx: 24, dy: -36, anchor: "end", ...waCalc(190)}
+]
+
+waBars = [
+  {state: "Recession", x: 0.7, pay: waNow.xR, fill: "#EB811B"},
+  {state: "Boom", x: 1.8, pay: waNow.xB, fill: "#0072BC"}
+]
+
+html`<div style="text-align: center; font-size: 21px; margin: 4px 0 8px 0">
+  Price = 96.0 + ${waNow.cov < -0.05 ? `(${fmt1(waNow.cov)})` : fmt1(waNow.cov)} = <b>${fmt1(waNow.P)}</b>
+  &nbsp;·&nbsp; Expected return: <span style="color: #EB811B; font-weight: bold">${fmt1(100 * waNow.ER)}%</span>
+  &nbsp;·&nbsp; Risk-free rate: 4.2%
+</div>
+<div style="display: flex; justify-content: center; column-gap: 20px">
+${Plot.plot({
+  width: 380, height: 380, marginLeft: 65, marginBottom: 50, marginRight: 10,
+  style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
+  x: {label: null, domain: [0.1, 3.4], ticks: waBars.map(d => d.x), tickSize: 0, tickFormat: v => waBars.find(d => d.x === v).state},
+  y: {label: "Payoff", labelAnchor: "center", labelArrow: "none", domain: [0, 220], ticks: [0, 50, 100, 150, 200]},
+  marks: [
+    Plot.frame({stroke: "black"}),
+    Plot.rectY(waBars, {x1: d => d.x - 0.42, x2: d => d.x + 0.42, y: "pay", fill: "fill"}),
+    Plot.ruleY([100], {stroke: "#2D3E50", strokeDasharray: "6,4", strokeWidth: 2}),
+    // A bar that ends just below 100 gets its value above the dashed line, not on it
+    Plot.text(waBars, {x: "x", y: d => d.pay > 83 && d.pay < 100 ? 100 : d.pay, dy: -12, text: d => fmt1(d.pay), fill: "fill", fontWeight: "bold"}),
+    Plot.text([100], {x: 2.84, y: d => d, dy: -22, text: () => "Expected\npayoff", fill: "#2D3E50", fontWeight: "bold"})
+  ]
+})}
+${Plot.plot({
+  width: 720, height: 380, marginLeft: 75, marginBottom: 50, marginRight: 20,
+  style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
+  x: {label: "Payoff in the recession", labelAnchor: "center", labelArrow: "none", domain: [0, 200], ticks: 5},
+  y: {label: "Expected return", labelAnchor: "center", labelArrow: "none", domain: [-0.15, 0.30], tickFormat: "%", ticks: 6},
+  grid: true,
+  clip: true,
+  marks: [
+    Plot.frame({stroke: "black"}),
+    Plot.ruleY([1 / 0.96 - 1], {stroke: "#2D3E50", strokeDasharray: "6,4", strokeWidth: 2}),
+    Plot.text([1 / 0.96 - 1], {x: 198, y: d => d, dy: -14, textAnchor: "end", text: () => "Risk-free rate", fill: "#2D3E50"}),
+    Plot.line(waCurve, {x: "xR", y: "ER", stroke: "#0072BC", strokeWidth: 3}),
+    Plot.text(["Pays in the boom: cheap, high expected return"], {x: 28, y: 0.25, textAnchor: "start", text: d => d, fill: "#0072BC"}),
+    Plot.text(["Pays in the recession: expensive, low expected return"], {x: 168, y: -0.12, textAnchor: "end", text: d => d, fill: "#0072BC"}),
+    Plot.dot(waAssets, {x: "xR", y: "ER", r: 6, fill: "#2D3E50"}),
+    waAssets.map(a => Plot.text([a], {x: "xR", y: "ER", text: "name", dx: a.dx, dy: a.dy, textAnchor: a.anchor, fill: "#2D3E50", fontWeight: "bold"})),
+    Plot.dot([waNow], {x: "xR", y: "ER", r: 10, fill: "#EB811B", stroke: "white", strokeWidth: 2, clip: false})
+  ]
+})}
+</div>`
+```
+
+## Variance Is Not Risk
+
+- Take any payoff with $\Cov_t(m_{t+1}, x_{t+1}) = 0$:
+
+$$
+P_t = \frac{\E_t[x_{t+1}]}{R_{f,t}} \qquad \text{and} \qquad \E_t[R_{t+1}] = R_{f,t}
+$$
+
+- No risk premium, however volatile the payoff is
+
+. . .
+
+- Example: the bond plus a coin flip of $\pm 60$, independent of the state. Its price is still 96
+
+. . .
+
+::: {.thm .takeaway}
+::: {.thmhead}
+Risk is covariance with $m$
+:::
+Only the part of a payoff that moves with $m$ earns a premium. Idiosyncratic risk earns nothing.
+:::
+
+## Back to Your Friend
+
+- By the definition of a return, $P_t = \frac{\E_t[x_{t+1}]}{\E_t[R_{t+1}]}$. So the right discount rate is
+
+$$
+\E_t[R_{t+1}] = R_{f,t} \underbrace{-\, R_{f,t}\, \Cov_t(m_{t+1}, R_{t+1})}_{\text{risk premium}}
+$$
+
+. . .
+
+- Your friend discounts expected cash flows at a "risk-adjusted" rate $r_t$
+- The adjustment is a covariance with $m_{t+1}$
+- Each asset has its own $r_t$, but there is only one $m_{t+1}$
+
+## A Quick Look Into Infinite Periods {.tightmath}
+
+- The asset pays dividends $d_{t+1}, d_{t+2}, \ldots$, so its payoff at $t+1$ is now $x_{t+1} = d_{t+1} + P_{t+1}$
+- The consumer maximizes $\E_t\left[\sum_{j=0}^\infty \beta^j u(c_{t+j})\right]$
+- [Exercise: show that, under a certain limiting condition,]{.alert}
+
+$$
+P_t = \E_t\left[m_{t+1}\left(P_{t+1} + d_{t+1}\right)\right] = \E_t\left[\sum_{j=1}^\infty m_{t,t+j}\, d_{t+j}\right], \qquad m_{t,t+j} \equiv \prod_{k=1}^{j} m_{t+k}
+$$
+
+. . .
+
+- Split each term into a mean and a covariance:
+
+$$
+P_t = \sum_{j=1}^\infty \E_t[m_{t,t+j}]\, \E_t[d_{t+j}] + \sum_{j=1}^\infty \Cov_t(m_{t,t+j}, d_{t+j})
+$$
+
+- $\E_t[m_{t,t+j}]$ is today's price of one sure unit at $t+j$. Compare with your friend's formula
+
+## Real Returns vs Nominal Returns
+
+- $\E_t[m_{t+1}\, R_{t+1}] = 1$ holds for both real and nominal returns. The difference is the definition of $m_{t+1}$
+- There is a _real_ SDF (denominated in goods) and a _nominal_ SDF (denominated in dollars)
+- They differ due to inflation!
+
+. . .
+
+- If $P_t$ and $x_{t+1}$ are nominal variables and $\Pi_t$ is the price level:
+
+$$
+\frac{P_t}{\Pi_t} = \E_t\left[m_{t+1}\, \frac{x_{t+1}}{\Pi_{t+1}}\right] \implies P_t = \E_t\Big[\underbrace{m_{t+1}\, \frac{\Pi_t}{\Pi_{t+1}}}_{\text{nominal SDF}}\, x_{t+1}\Big]
+$$
+
+. . .
+
+- Markets trade both kinds of payoff: TIPS vs Treasuries in the US, NTN-B vs LTN in Brazil
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# A Contingent Claims Economy {visibility="uncounted"}
+
+## Do We Need Utility Functions?
+
+- We don't actually need utility functions to have an SDF
+- We don't need an equilibrium notion either
+- So what are the minimal conditions for an SDF to exist?
+- For now: what is the SDF with contingent claims?
+
+## Primitives
+
+- There are only two dates and $S$ states of nature
+- State $s$ occurs with probability $\pi_s > 0$
+
+. . .
+
+- There are $S$ Arrow-Debreu securities, or contingent claims
+- Security $s$ pays 1 unit of account if state $s$ occurs, 0 otherwise
+
+. . .
+
+- Let $\psi_s$ be the price of security $s$: a _state price_
+- We assume these prices exist, clear markets, and are positive. What would you do if ${\psi_s \le 0}$?
+- Crucial assumption: the Law of One Price holds
+
+## Pricing Any Asset {.tightmath}
+
+- An arbitrary asset pays $x_s$ in state $s$. We can replicate it with $x_s$ units of each security $s$
+- By the Law of One Price, its price is:
+
+$$
+P = \sum_{s=1}^S \psi_s\, x_s
+$$
+
+. . .
+
+- We can rewrite this as:
+
+$$
+P = \sum_{s=1}^S \pi_s \underbrace{\frac{\psi_s}{\pi_s}}_{\equiv\, m_s} x_s = \sum_{s=1}^S \pi_s\, m_s\, x_s = \E[m x]
+$$
+
+- We have found an SDF: $m_s = \psi_s / \pi_s$
+- [Exercise: show that this SDF is unique, given prices $\psi_s$ and probabilities $\pi_s$]{.alert}
+
+## A Synthetic Risk-Free Asset
+
+- Imagine an asset whose payoff is 1 in all states: $x_s = 1, \forall s$
+- How much would it cost?
+
+. . .
+
+- Let its price be denoted by $P^*$. By the Law of One Price:
+
+$$
+P^* = \sum_{s=1}^S \psi_s = \sum_{s=1}^S \pi_s\, m_s = \E[m]
+$$
+
+. . .
+
+- What's the return of this asset? $R^* \equiv \frac{1}{P^*} = \frac{1}{\E[m]} > 0$
+- This asset is risk-free by construction! So let's write $R^* = R_f$
+- In our example: $\psi = (0.10 \times 2.4,\ 0.90 \times 0.8) = (0.24,\ 0.72)$, so $P^* = 0.96$
+
+## Risk-Neutral Measure
+
+- Consider another probability distribution $\{\pi_1^*, \ldots, \pi_S^*\}$ such that:
+
+$$
+\pi^*_s \equiv R_f\, m_s\, \pi_s = R_f\, \psi_s = \frac{\psi_s}{\sum_{j=1}^S \psi_j}
+$$
+
+- Notice that $\pi_s^* > 0$ and $\sum_{s=1}^S \pi_s^* = 1$
+
+. . .
+
+- Importantly, this probability measure prices assets _as if_ everyone were risk-neutral:
+
+$$
+P = \sum_{s=1}^S \psi_s\, x_s = \sum_{s=1}^S \pi_s^*\, \frac{x_s}{R_f} = \E^*\left[\frac{x}{R_f}\right]
+$$
+
+- $\E^*$ is the expectation under the risk-neutral measure
+
+## Intuition for the Risk-Neutral Measure
+
+- Important: this is a _made up_ measure! _We_ created it
+- It depends on two things:
+    1. The _physical_ probabilities $\pi_s$
+    2. Attitude towards risk, encoded by either $\psi$ or $m$
+
+. . .
+
+- From the definition:
+
+$$
+\frac{\pi^*_s}{\pi_s} = R_f\, m_s
+$$
+
+- If $m_s$ is high (bad states), then $\pi^*_s > \pi_s$. If $m_s$ is low (good states), then $\pi^*_s < \pi_s$
+- In our example: the recession has $\pi_s = 0.10$ but $\pi^*_s = 0.24 / 0.96 = 0.25$
+
+. . .
+
+- [Exercise: show that $\E^*[R] = R_f$ for any asset. Also show that $\E\left[\frac{\pi^*_s}{\pi_s}\right] = 1$]{.alert}
+
+## The Risk-Neutral Measure Shifts Mass to Bad States
+
+```{ojs}
+//| echo: false
+viewof wb = Inputs.form({
+  lam: Inputs.range([0, 0.5], {value: 0, step: 0.05, label: "Steepness of m"})
+}, {template: ({lam}) => {
+  lam.style.setProperty("--input-width", "380px")
+  lam.style.setProperty("--label-width", "180px")
+  lam.style.maxWidth = "none"
+  return html`<div style="display: flex; justify-content: center">${lam}</div>`
+}})
+```
+
+```{ojs}
+//| echo: false
+// Seven states, from worst (1) to best (7). E[m] = 0.96 for every slope
+wbStates = {
+  const pi = [1, 6, 15, 20, 15, 6, 1].map(k => k / 64)
+  const w = pi.map((_, i) => Math.exp(-wb.lam * (i - 3)))
+  const norm = d3.sum(pi, (p, i) => p * w[i])
+  return pi.map((p, i) => ({s: i + 1, pi: p, m: 0.96 * w[i] / norm, pistar: p * w[i] / norm}))
+}
+
+wbWorst = key => (100 * d3.sum(wbStates.slice(0, 3), d => d[key])).toFixed(0)
+
+html`<div style="text-align: center; font-size: 21px; margin: 4px 0 8px 0">
+  Probability of the three worst states: physical <b>${wbWorst("pi")}%</b>,
+  risk-neutral <span style="color: #EB811B; font-weight: bold">${wbWorst("pistar")}%</span>
+</div>
+<div style="display: flex; justify-content: center; column-gap: 20px">
+${Plot.plot({
+  width: 420, height: 360, marginLeft: 60, marginBottom: 50, marginRight: 10,
+  style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
+  x: {label: "States, from worst to best", labelAnchor: "center", labelArrow: "none", domain: [0.4, 7.6], ticks: d3.range(1, 8), tickFormat: "d"},
+  y: {label: "SDF m", labelAnchor: "center", labelArrow: "none", domain: [0, 3.8], ticks: 4, tickFormat: "d"},
+  marks: [
+    Plot.frame({stroke: "black"}),
+    Plot.ruleY([0.96], {stroke: "#2D3E50", strokeDasharray: "6,4", strokeWidth: 1.5}),
+    Plot.text([0.96], {x: 7.45, y: d => d, dy: -20, textAnchor: "end", text: () => "E[m] = 0.96", fill: "#2D3E50"}),
+    Plot.line(wbStates, {x: "s", y: "m", stroke: "#2D3E50", strokeWidth: 3}),
+    Plot.dot(wbStates, {x: "s", y: "m", r: 5, fill: "#2D3E50"})
+  ]
+})}
+${Plot.plot({
+  width: 700, height: 360, marginLeft: 75, marginBottom: 50, marginRight: 10,
+  style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
+  x: {label: "States, from worst to best", labelAnchor: "center", labelArrow: "none", domain: [0.4, 7.6], ticks: d3.range(1, 8), tickFormat: "d"},
+  y: {label: "Probability", labelAnchor: "center", labelArrow: "none", domain: [0, 0.35], tickFormat: "%", ticks: 7},
+  marks: [
+    Plot.frame({stroke: "black"}),
+    Plot.rectY(wbStates, {x1: d => d.s - 0.4, x2: "s", y: "pi", fill: "#9AA5B1"}),
+    Plot.rectY(wbStates, {x1: "s", x2: d => d.s + 0.4, y: "pistar", fill: "#EB811B"}),
+    Plot.text(["Physical"], {x: 7.45, y: 0.325, textAnchor: "end", text: d => d, fill: "#9AA5B1", fontWeight: "bold"}),
+    Plot.text(["Risk-neutral"], {x: 7.45, y: 0.295, textAnchor: "end", text: d => d, fill: "#EB811B", fontWeight: "bold"})
+  ]
+})}
+</div>`
+```
+
+- Pay a lot of attention to states that are either very likely (high $\pi_s$) _or_ really bad (high $m_s$)
+
+## The VIX Is a Risk-Neutral Expectation
+
+- Option prices are state prices in disguise: they reveal $\pi^*$
+
+$$
+\text{VIX}_t^2 \approx \E^*_t\left[\text{variance of the market over the next 30 days}\right]
+$$
+
+. . .
+
+- Last class: the VIX sits above realized volatility on average [@CarrWu2009; @BollerslevTauchenZhou2009]
+- Volatility jumps in bad states, and bad states have $\pi^*_s > \pi_s$
+- So $\E^*_t[\text{variance}] > \E_t[\text{variance}]$: the gap is a risk premium, not a forecast error
+
+::: {.btnbar}
+[Last class's figure](../lecture01/lecture01.html#/insurance-against-volatility-is-expensive){.gotobtn target="_blank"}
+:::
+
+## One Price, Three Ways
+
+The stock pays 55 in the recession and 105 in the boom
+
+- With the SDF, $m = (2.4,\ 0.8)$ and $\pi = (0.10,\ 0.90)$:
+
+$$
+P = \E[m x] = 0.10 \times 2.4 \times 55 + 0.90 \times 0.8 \times 105 = 88.8
+$$
+
+. . .
+
+- With state prices, $\psi = (0.24,\ 0.72)$:
+
+$$
+P = \sum_s \psi_s\, x_s = 0.24 \times 55 + 0.72 \times 105 = 88.8
+$$
+
+. . .
+
+- With risk-neutral probabilities, $\pi^* = (0.25,\ 0.75)$ and $R_f = 1/0.96$:
+
+$$
+P = \frac{\E^*[x]}{R_f} = 0.96 \times (0.25 \times 55 + 0.75 \times 105) = 88.8
+$$
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# Bringing Investors Back {visibility="uncounted"}
+
+## The Consumer Problem With Contingent Claims
+
+- Go back to the two-period model, but allow for $S$ contingent securities
+- The consumer chooses consumption $c_t$ today _and_ consumption $c_{t+1}(s)$ in each state tomorrow
+
+$$
+\begin{aligned}
+\max_{c_t,\, \{c_{t+1}(s)\},\, \{\xi_s\}} \quad & u(c_t) + \beta \sum_{s=1}^S \pi_s\, u(c_{t+1}(s)) \\
+\text{s.t.} \quad & c_t + \sum_{s=1}^S \psi_s\, \xi_s = e_t \\
+& c_{t+1}(s) = e_{t+1}(s) + \xi_s \quad \text{for each state } s
+\end{aligned}
+$$
+
+. . .
+
+- [Exercise: show that $\psi_s = \beta\, \pi_s \frac{u'(c_{t+1}(s))}{u'(c_t)}$]{.alert}
+
+. . .
+
+- Using our definitions: $m_s = \frac{\psi_s}{\pi_s} = \beta \frac{u'(c_{t+1}(s))}{u'(c_t)}$. The same SDF as before!
+
+## State Prices Are Marginal Rates of Substitution
+
+$$
+\frac{m_s}{m_{s'}} = \frac{\psi_s / \pi_s}{\psi_{s'} / \pi_{s'}} = \frac{u'(c_{t+1}(s))}{u'(c_{t+1}(s'))}
+$$
+
+- Intuition?
+
+. . .
+
+- She moves consumption across states until her marginal rate of substitution equals the price ratio
+- A state with a high $m_s$ is a state where she ends up consuming little
+
+## Risk Sharing
+
+- Every investor $i$ faces the same state prices and the same probabilities:
+
+$$
+\beta_i\, \frac{u_i'(c^i_{t+1}(s))}{u_i'(c^i_t)} = \frac{\psi_s}{\pi_s} = m_s \qquad \text{for every } i
+$$
+
+. . .
+
+- Marginal utility growth is equalized across investors, state by state
+- Everyone consumes little in the same states: individual consumption moves with _aggregate_ consumption
+- Idiosyncratic endowment risk is traded away
+- This is the logic for putting aggregate consumption inside $m$
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+## Takeaways
+
+- A first-order condition delivers the fundamental equation: $P_t = \E_t[m_{t+1}\, x_{t+1}]$
+- The SDF is marginal utility growth: high in bad times, the same for every asset
+- The risk-free rate is $1/\E_t[m_{t+1}]$
+- Risk premia come from covariance with $m$. Variance alone earns nothing
+- Assets that pay off in bad times are expensive and have low expected returns
+- State prices, the SDF and risk-neutral probabilities are three ways to write one price
+- The risk-neutral measure shifts mass to bad states
+- With complete markets, every investor has the same $m$
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+## References {.scrollable visibility="uncounted"}
+
+**Readings:** (C), chapters 1 and 3
+
+::: {#refs}
+:::
