@@ -27,9 +27,8 @@ lectures/                 Quarto project; its contents become the site root
   _environment.local      QUARTO_PYTHON → the conda env (gitignored, machine-specific)
   _theme/
     custom.scss           slide theme (colors, .thm, .signlist, .gotobtn, list spacing, ...)
-    landing.scss          landing-page theme (layout, header equations, lecture list)
-    landing-header.html   landing page only: loads the local MathJax with its settings
-    landing-ink.html      landing page only: SVG filters for the worn-ink header equations
+    landing.scss          landing-page theme (layout, header, lecture list)
+    landing-hero.html     landing page only: script that draws the animated header (Rio's skyline)
     title-slide.html      title-slide template (title / presenter / affil / talkdate / venue)
     source-line.lua       filter: a paragraph starting "Source:" gets class .source (small, black)
     fonts.html            Google Fonts <link>: Arimo (Arial fallback) + Fira Mono
@@ -87,7 +86,7 @@ Pages must be set to "GitHub Actions" mode (Settings → Pages → Source). Don'
 Decks must work with no internet connection, so every library comes from `lectures/_libs/`. The only remaining remote request is Google Fonts (Arimo), which matters only where Arial is missing.
 
 - **Math:** `_quarto.yml` loads MathJax from `../_libs/mathjax/tex-chtml.js`, and `mathjax-font.html` points its fonts there. Only the `mathjax-tex` font is stored; switching fonts means adding that font package first.
-- **Landing-page math:** `landing-header.html` loads MathJax itself. Don't switch `index.qmd` to `html-math-method` or `$…$` math: Quarto then adds a polyfill from a CDN.
+- **Landing-page math:** the page has none and loads no MathJax. Don't add `$…$` math to `index.qmd`: Quarto then adds a polyfill from a CDN.
 - **OJS widgets:** add `{{< include ../_libs/ojs-local.qmd >}}` to the deck. It replaces Quarto's CDN copies of `d3`, `Plot`, `Inputs` and `html`.
 - **No `ojs_define`**, and no Jupyter HTML display output (`IPython.display.HTML`): either makes Quarto add RequireJS and jQuery from a CDN. Hand data to OJS as a `<script type="application/json">` printed from a cell with `output: asis` (see `ojs_json` in Lecture 1).
 - Built-ins such as `_` (lodash), `aq`, `vl`, `Plotly` or `DuckDB` still load from a CDN; store them in `_libs/` before using them.
@@ -123,7 +122,7 @@ These rules come from the 2026 course and still apply.
 - **Build-ups:** to reveal a line on a chart step by step, draw every step's figure with hidden lines at `alpha=0` (same axes and size) and stack them in `::: {.r-stack}` with `.fragment` layers (Lecture 1, slides 6 and 32).
 - **Exercises:** a problem posed to students on a slide reads `[Exercise: …]{.alert}`, so the whole prompt is bold orange.
 - **Landing page:** links to the repo, the syllabus, Topics.md and the two instruction files on GitHub; none of those get their own page.
-- **Landing-page header:** the fundamental equation in worn ink, with other Lecture 2 results around it, static (no animation). The equations are raw HTML in `index.qmd`; positions and sizes are set by hand in `landing.scss` (`.ink`), with a separate phone layout below 640 px. After changing one, check for overlaps at 320, 390, 820, 1024 and 1280 px.
+- **Landing-page header:** Rio's skyline emerging as the average of noisy price paths. No equations. It plays once on load, in under 3 seconds, then stays still; with reduced motion only the final frame is drawn. Everything is in `landing-hero.html` (settings at the top), with the layout in `landing.scss` (`.hero`). The 860 px breakpoint, where the title moves above the drawing, is set in both files. After changing it, check 320, 390, 640, 860, 861, 1024 and 1280 px. A hidden browser pane throttles the animation, so wait for the last frame before judging it.
 - **`[text]{.todo}`** renders as a loud "TODO:" box for facts still to confirm. Never publish a deck that still has one.
 
 ## File-specific rules
@@ -136,7 +135,7 @@ These rules come from the 2026 course and still apply.
 
 - **Google Fonts rejects the whole CSS URL (HTTP 400)** if you request a weight a family doesn't have. Arimo has no 300. Test a changed URL with `curl`.
 - **Font names containing a digit** (e.g. "Source Sans 3") must be written `unquote("\"Name\"")` in SCSS. Quarto's Sass strips the quotes, and the browser then drops the whole declaration.
-- **No `url(#id)` in a theme `.scss`.** Quarto reads it as a file to copy and the render fails. Rules that use an SVG filter go in an HTML include (`landing-ink.html`).
+- **No `url(#id)` in a theme `.scss`.** Quarto reads it as a file to copy and the render fails. Rules that use an SVG filter or clip path go in an HTML include.
 - **`mathjax-font.html` depends on Quarto internals** (tested on Quarto 1.10.18 and 1.11.10). After upgrading Quarto, check that math still renders and still loads from `_libs/` (the font path depends on decks sitting one folder below `lectures/`). The console error "Cannot read properties of undefined (reading 'Config')" from `math.js` is a known side effect and harmless.
 - **The local preview server lets the browser cache pages.** After a re-render, add a query string (`lecture01.html?v=2`) or hard-reload, or you may check a stale page. A query string refreshes only the HTML: figures are named by cell order (`cell-25-output-1.svg`), so after adding a slide a cached image can show up on the wrong slide. Refetch them too, e.g. `fetch(img.src, {cache: "reload"})` for every image, then reload.
 - **Reveal.js ignores `#/slide-id` inside an iframe.** It works in a normal tab.
