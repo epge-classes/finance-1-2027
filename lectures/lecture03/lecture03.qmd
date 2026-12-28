@@ -138,29 +138,6 @@ def cone_fig(show_normal):
     fig.tight_layout(w_pad=3)
 
 
-def triangle_fig(step):
-    """Three states. The bond alone leaves a triangle of state prices; the stock cuts a segment."""
-    a = 1.0 if step >= 1 else 0.0
-    fig, ax = plt.subplots(figsize=(6.2, 5.0))
-    ax.add_patch(Polygon([(0, 0), (0.96, 0), (0, 0.96)], closed=True, facecolor=grey, alpha=0.30, lw=0))
-    ax.plot([0.96, 0], [0, 0.96], color=grey, lw=1.6)
-    ax.text(0.26, 0.05, "Bond alone: any point in the triangle", color=slate, fontsize=12.5, ha="left", va="bottom")
-    x = np.array([0.16, 0.36])
-    ax.plot([0.10, 0.48], [3 * 0.10 - 0.48, 3 * 0.48 - 0.48], color=blue, lw=1.2, ls=(0, (4, 3)), alpha=a)
-    ax.plot(x, 3 * x - 0.48, color=blue, lw=4.0, alpha=a, solid_capstyle="round")
-    ax.plot(x, 3 * x - 0.48, "o", color="white", mec=blue, mew=2.0, ms=8, alpha=a, clip_on=False, zorder=5)
-    ax.plot([0.24], [0.24], "o", color=orange, ms=9, alpha=a, zorder=6)
-    ax.text(0.265, 0.215, "Last class", color=orange, fontsize=12.5, fontweight="bold", alpha=a, va="center")
-    ax.text(0.02, 0.44, "Bond and stock:\na segment", color=blue, fontsize=12.5, fontweight="bold", alpha=a, ha="left", va="center")
-    ax.text(0.60, 0.40, r"$\psi_1 + \psi_3 = 0.96$", color=slate, fontsize=13, ha="left", va="bottom")
-    ax.text(0.50, 0.90, r"$\psi_3 = 3\psi_1 - 0.48$", color=blue, fontsize=13, alpha=a, ha="left", va="center")
-    ax.set_xlim(0, 1.0)
-    ax.set_ylim(0, 1.0)
-    ax.set_xlabel(r"State price of the recession, $\psi_1$")
-    ax.set_ylabel(r"State price of the boom, $\psi_3$")
-    fig.tight_layout()
-
-
 def cup_fig(step):
     """Hansen-Jagannathan frontiers. step 0: US market; 1: plus 25 portfolios; 2: plus Brazil."""
     series = [("us_mkt", blue, 1.0, "US, market and bills", 2.28, -0.20),
@@ -585,40 +562,216 @@ Last class's boom is now two states: normal times and a boom
 
 - $\psi_3 > 0$ needs $\psi_1 > 0.16$. And ${\psi_2 = 1.44 - 4\, \psi_1 > 0}$ needs $\psi_1 < 0.36$
 
-## A Segment of State Prices
+## Completing the Market
+
+Each asset is a plane, ${q_i = d_{i1}\, \psi_1 + d_{i2}\, \psi_2 + d_{i3}\, \psi_3}$
 
 :::::: {.columns}
 
-::::: {.column width="46%"}
-- Bond: a triangle, ${\psi_1 + \psi_3 < 0.96}$
+::::: {.column width="52%"}
+- No assets: any $\psi \gg 0$ works
 
-::: {.fragment fragment-index=1}
-- Stock: a line, ${\psi_3 = 3\, \psi_1 - 0.48}$
-- Any point on the segment works
+::: {.fragment .w3-step fragment-index=1}
+- Bond: ${100\, \psi_1 + 100\, \psi_2 + 100\, \psi_3 = 96}$
 :::
 
-::: {.fragment fragment-index=2}
-- Crash insurance: 100 in the recession
-- Its price, $100\, \psi_1$: from 16 to 36
+::: {.fragment .w3-step fragment-index=2}
+- Stock: ${55\, \psi_1 + 100\, \psi_2 + 115\, \psi_3 = 88.8}$
+:::
+
+::: {.fragment .w3-step fragment-index=3}
+- Call: ${0\, \psi_1 + 0\, \psi_2 + 15\, \psi_3 = q_3}$
+
+```{ojs}
+//| echo: false
+viewof w3 = Inputs.form({
+  qC: Inputs.range([0, 10.8], {value: 3.6, step: 0.3, label: html`Price <i>q</i><sub>3</sub> (strike 100)`})
+}, {template: ({qC}) => {
+  qC.style.setProperty("--input-width", "230px")
+  qC.style.setProperty("--label-width", "215px")
+  qC.style.maxWidth = "none"
+  return html`<div style="margin-left: 24px">${qC}</div>`
+}})
+```
+
+```{ojs}
+//| echo: false
+// The call pays (0, 0, 15), so its price gives the boom's state price. The bond (100, 100, 100)
+// at 96 and the stock (55, 100, 115) at 88.8 then give the other two, of any sign.
+w3Solve = qC => {
+  const boom = qC / 15, recession = (boom + 0.48) / 3, normal = 0.96 - recession - boom
+  return {psi: [recession, normal, boom], na: Math.min(recession, normal, boom) > 1e-9}
+}
+
+w3Now = w3Solve(w3.qC)
+
+html`<div style="margin-left: 24px; font-size: 22px; line-height: 1.6">
+  <div>State prices: ${w3Now.psi.map((p, s) => html`${s ? ", " : ""}${w1Psi(p)}`)}</div>
+  <div>No Arbitrage: ${w3Now.na ? w1Good("holds") : w1Bad("fails")}</div>
+</div>`
+```
 :::
 :::::
 
-::::: {.column width="54%"}
-:::: {.r-stack}
-```{python}
-#| fig-align: center
-#| fig-alt: "State price of the recession against state price of the boom. The bond alone allows any point in a shaded triangle with corners at the origin, 0.96 on one axis and 0.96 on the other."
-triangle_fig(0)
-```
+::::: {.column width="48%"}
+```{ojs}
+//| echo: false
+// State-price space in 3D, drawn with d3 and a small orthographic projection.
+// Points are [recession, normal, boom]. The number of visible .w3-step fragments sets how many
+// assets are drawn. Drag to rotate. Looking down the normal axis gives the 2D figure.
+w3Scene = {
+  const slate = "#2D3E50", blue = "#0072BC", orange = "#EB811B", red = "#C62828", grey = "#9AA5B1"
+  const W = 552, H = 470, S = 274, L = 1.1, rad = Math.PI / 180
+  const home = {yaw: -38, pitch: 24}, down = {yaw: 0, pitch: 0}
+  let view = {...home}, stage = 0
 
-::: {.fragment fragment-index=1}
-```{python}
-#| fig-align: center
-#| fig-alt: "Same triangle. The stock adds a line that crosses it from 0.16 on the recession axis to the point 0.36, 0.60 on the opposite edge. That segment is highlighted, and a dot on it at 0.24, 0.24 marks last class's state prices."
-triangle_fig(1)
+  const turn = ([r, n, b]) => {
+    const a = view.yaw * rad, p = view.pitch * rad
+    const x = r * Math.cos(a) + n * Math.sin(a), z = n * Math.cos(a) - r * Math.sin(a)
+    return [x, b * Math.cos(p) - z * Math.sin(p)]
+  }
+  const at = pt => {
+    const [x, y] = turn(pt), [cx, cy] = turn([0.42, 0.42, 0.42])
+    return [W / 2 - 40 + S * (x - cx), H / 2 + 20 - S * (y - cy)]
+  }
+
+  const root = d3.create("svg").attr("width", W).attr("height", H).attr("viewBox", [0, 0, W, H])
+    .attr("data-prevent-swipe", "").attr("role", "img")
+    .attr("aria-label", "State prices of the recession, normal times and the boom as three axes. The bond leaves a triangle, the stock cuts it to a segment, and the call cuts the segment to a point.")
+    .style("display", "block").style("margin", "0 auto").style("overflow", "visible")
+    .style("cursor", "grab").style("touch-action", "none").style("user-select", "none")
+    .style("font-family", "Arial, Arimo, sans-serif").style("font-size", "18px")
+  root.append("rect").attr("width", W).attr("height", H).attr("fill", "transparent")
+
+  // Every mark keeps its 3D points and the stages in which it shows, with an opacity per stage
+  const marks = []
+  const add = (tag, pts, opacity, style = {}) => {
+    const el = root.append(tag).style("transition", "opacity 0.6s").style("pointer-events", "none")
+    for (const k in style) el.attr(k, style[k])
+    marks.push({el, tag, pts, opacity})
+    return el
+  }
+  const label = (pt, opacity, text, sub, style = {}) => {
+    const el = add("text", [pt], opacity, {fill: slate, "text-anchor": "middle", ...style})
+    el.text(text)
+    if (sub) el.append("tspan").attr("dy", 5).attr("font-size", 13).text(sub)
+    return el
+  }
+  const always = [1, 1, 1, 1]
+
+  // The positive octant: three faint walls with a grid
+  const walls = [(u, v) => [u, v, 0], (u, v) => [u, 0, v], (u, v) => [0, u, v]]
+  for (const w of walls) {
+    add("path", [w(0, 0), w(1, 0), w(1, 1), w(0, 1)], [1, 0.5, 0.5, 0.5], {fill: grey, "fill-opacity": 0.12})
+    for (const t of [0.25, 0.5, 0.75, 1]) {
+      add("line", [w(t, 0), w(t, 1)], always, {stroke: grey, "stroke-opacity": 0.35})
+      add("line", [w(0, t), w(1, t)], always, {stroke: grey, "stroke-opacity": 0.35})
+    }
+  }
+  for (const end of [[L, 0, 0], [0, L, 0], [0, 0, L]])
+    add("line", [[0, 0, 0], end], always, {stroke: slate, "stroke-width": 1.6})
+
+  // The assets' planes, inside the octant
+  add("path", [[0.96, 0, 0], [0, 0.96, 0], [0, 0, 0.96]], [0, 1, 1, 0.6],
+    {fill: slate, "fill-opacity": 0.2, stroke: slate, "stroke-width": 1.8})
+  add("path", [[0, 0.888, 0], [L, 0.283, 0], [L, 0, 28.3 / 115], [0, 0, 88.8 / 115]], [0, 0, 1, 0.35],
+    {fill: blue, "fill-opacity": 0.3, stroke: blue, "stroke-width": 1.8})
+  const call = add("path", [], [0, 0, 0, 1], {fill: orange, "fill-opacity": 0.16, stroke: orange, "stroke-width": 1.2})
+
+  // The segment, and what it says about the recession's state price
+  const ends = [[0.16, 0.8, 0], [0.36, 0, 0.6]]
+  for (const e of ends) add("line", [e, [e[0], 0, 0]], [0, 0, 1, 0], {stroke: blue, "stroke-width": 1.6, "stroke-dasharray": "5,4"})
+  add("line", ends, [0, 0, 1, 1], {stroke: blue, "stroke-width": 5})
+  for (const e of ends) add("circle", [e], [0, 0, 1, 1], {r: 5.5, fill: "white", stroke: blue, "stroke-width": 2})
+  for (const e of ends) label([e[0], 0, 0], [0, 0, 1, 0], e[0].toFixed(2), null, {fill: blue, dy: 22, "font-size": 16})
+
+  const drop = add("line", [], [0, 0, 0, 1], {stroke: orange, "stroke-width": 1.8, "stroke-dasharray": "5,4"})
+  const dropText = label([0, 0, 0], [0, 0, 0, 1], "", null, {fill: orange, dy: 22, "font-size": 16, "font-weight": "bold"})
+  const dot = add("circle", [], [0, 0, 0, 1], {r: 9, stroke: "white", "stroke-width": 2})
+
+  const names = [
+    label([L + 0.02, 0, 0], always, "Recession ψ", "1", {"text-anchor": "start", dx: -14, dy: 24}),
+    label([0, L + 0.05, 0], always, "Normal ψ", "2", {dy: 20}),
+    label([0, 0, L + 0.03], always, "Boom ψ", "3", {dy: -4})
+  ]
+  label([0, 0.3, 0.66], [0, 1, 1, 0.6], "Bond", null, {"font-weight": "bold", "text-anchor": "end", dx: -10})
+  label([0.75, 0, 0.4135], [0, 0, 1, 0.6], "Stock", null, {fill: blue, "font-weight": "bold", "text-anchor": "start", dx: 8})
+  const callText = label([0, 0, 0], [0, 0, 0, 1], "Call", null, {fill: orange, "font-weight": "bold", dy: 20})
+
+  const find = el => marks.find(m => m.el === el)
+  const draw = () => {
+    for (const {el, tag, pts} of marks) {
+      const p = pts.map(at)
+      if (tag === "path") el.attr("d", "M" + p.map(q => q.join(",")).join("L") + "Z")
+      else if (tag === "line") el.attr("x1", p[0][0]).attr("y1", p[0][1]).attr("x2", p[1][0]).attr("y2", p[1][1])
+      else if (tag === "circle") el.attr("cx", p[0][0]).attr("cy", p[0][1])
+      else el.attr("x", p[0][0]).attr("y", p[0][1])
+    }
+    // An axis that points at the viewer loses its name
+    const [ox, oy] = at([0, 0, 0])
+    for (const el of names) el.attr("fill-opacity", Math.hypot(...at(find(el).pts[0]).map((v, i) => v - [ox, oy][i])) > 60 ? 1 : 0)
+  }
+  const setCall = () => {
+    const {psi, na} = w3Solve(viewofW3.value.qC), h = psi[2]
+    find(call).pts = [[0, 0, h], [1, 0, h], [1, 1, h], [0, 1, h]]
+    find(callText).pts = [[1, 1, h]]
+    find(drop).pts = [psi, [psi[0], 0, 0]]
+    find(dot).pts = [psi]
+    find(dropText).pts = [[psi[0], 0, 0]]
+    dropText.text(psi[0].toFixed(2))
+    dot.attr("fill", na ? orange : red)
+    draw()
+  }
+  const setStage = () => {
+    const steps = [...document.querySelectorAll(".w3-step")]
+    // The print view shows every fragment, and detaches the slides while it builds the pages
+    stage = /print-pdf/.test(location.search) ? 3 : steps.filter(s => s.classList.contains("visible")).length
+    for (const {el, opacity} of marks) el.style("opacity", opacity[stage])
+  }
+
+  const goTo = target => {
+    const from = {...view, yaw: ((view.yaw + 180) % 360 + 360) % 360 - 180}
+    const mix = d3.interpolate(from, target)
+    root.transition().duration(1100).ease(d3.easeCubicInOut).tween("view", () => t => { view = mix(t); draw() })
+  }
+  let last = null
+  root.on("pointerdown", e => {
+    root.interrupt()
+    last = [e.clientX, e.clientY]
+    root.node().setPointerCapture(e.pointerId)
+    root.style("cursor", "grabbing")
+  }).on("pointermove", e => {
+    if (!last) return
+    view = {
+      yaw: view.yaw + 0.5 * (e.clientX - last[0]),
+      pitch: Math.max(-10, Math.min(90, view.pitch + 0.5 * (e.clientY - last[1])))
+    }
+    last = [e.clientX, e.clientY]
+    draw()
+  }).on("pointerup pointercancel", () => { last = null; root.style("cursor", "grab") })
+
+  const button = (text, target) => {
+    const b = html`<button style="font: 18px Arial, Arimo, sans-serif; color: #0072BC; background: white; border: 1.5px solid #0072BC; border-radius: 16px; padding: 4px 14px; cursor: pointer">${text}</button>`
+    b.onclick = () => { goTo(target); b.blur() }
+    return b
+  }
+
+  const viewofW3 = viewof w3
+  viewofW3.addEventListener("input", setCall)
+  const watch = new MutationObserver(setStage)
+  for (const s of document.querySelectorAll(".w3-step")) watch.observe(s, {attributes: true, attributeFilter: ["class"]})
+  invalidation.then(() => { watch.disconnect(); viewofW3.removeEventListener("input", setCall) })
+
+  setCall()
+  setStage()
+  return html`<div>
+    <style>#completing-the-market .column div { overflow: visible }</style>
+    ${root.node()}
+    <div style="display: flex; justify-content: center; align-items: center; column-gap: 14px; font-size: 18px; margin-top: 6px">
+      <span>Drag to rotate</span>${button("3D view", home)}${button(html`Look down ψ<sub>2</sub>`, down)}
+    </div></div>`
+}
 ```
-:::
-::::
 :::::
 
 ::::::
@@ -866,7 +1019,7 @@ Any model that prices these assets projects onto $m^*$. It must explain why $m^*
 
 ## Many SDFs, One Bound
 
-Three states again. Each admissible price of crash insurance picks one SDF
+Crash insurance pays 100 in the recession. Each admissible price picks one SDF
 
 ```{ojs}
 //| echo: false
