@@ -491,9 +491,31 @@ $padx: 40px;
 // Uncounted slides (section headers, "Questions?", References, appendix) would
 // repeat the last counted number, so hide the counter there, on screen and in print.
 // !important beats the inline display:block that reveal.js sets on every slide change.
-.reveal:has(.slides section.present[data-visibility="uncounted"]) .slide-number,
+// In print every slide is "present", so the first selector must skip the printed
+// numbers: otherwise one uncounted slide hides the number on every page.
+.reveal:has(.slides section.present[data-visibility="uncounted"]) .slide-number:not(.slide-number-pdf),
 .reveal .pdf-page:has(section[data-visibility="uncounted"]) .slide-number-pdf {
   display: none !important;
+}
+
+// reveal.js numbers printed pages by counting all of them, uncounted slides
+// included. Replace its number with a counter that skips those, so a slide has
+// the same number in print and on screen.
+.reveal .slides {
+  counter-reset: printed-slide;
+}
+
+.reveal .pdf-page:not(:has(section[data-visibility="uncounted"])) {
+  counter-increment: printed-slide;
+}
+
+html.reveal-print .reveal .slide-number-pdf {
+  font-size: 0;
+}
+
+html.reveal-print .reveal .slide-number-pdf::before {
+  content: counter(printed-slide);
+  font-size: 14px;
 }
 
 .reveal .progress {
