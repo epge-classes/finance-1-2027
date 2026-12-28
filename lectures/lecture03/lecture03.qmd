@@ -73,12 +73,13 @@ infl = np.log(cpi_dec[cpi_dec.index.month == 12]).diff()
 infl.index = infl.index.year
 c_years = cons_g.dropna().index.intersection(infl.dropna().index).intersection(us_ann.index)
 
-us_sr = num(us_xs.mean() / us_xs.std())
-br_sr = num(br_xs.mean() / br_xs.std())
-vol_c = pct(cons_g.loc[c_years].std())
-# 95% interval for Brazil's Sharpe ratio: Lecture 1's interval for the mean, over the volatility
-br_lo, br_hi = (num(br_xs.mean() / br_xs.std() + z / np.sqrt(len(br_xs))) for z in (-1.96, 1.96))
+us_sr = num(abs(us_xs.mean()) / us_xs.std())
+us_real_xs = us_xs.loc[c_years] / np.exp(infl.loc[c_years])
+us_real_sr = num(abs(us_real_xs.mean()) / us_real_xs.std())
+vol_c = pct(cons_g.loc[c_years].std(), 2)
+# Rough 95% interval for the signed Sharpe ratio, treating the estimated SD as fixed
 br_T = len(br_xs)
+br_lo, br_hi = (num(br_xs.mean() / br_xs.std() + z / np.sqrt(br_T)) for z in (-1.96, 1.96))
 
 
 # ---- Hansen-Jagannathan frontier: annual nominal gross returns, full sample ----
@@ -139,7 +140,7 @@ def cone_fig(show_normal):
 
 
 def cup_fig(step):
-    """Hansen-Jagannathan frontiers. step 0: US market; 1: plus 25 portfolios; 2: plus Brazil."""
+    """Show market and bills, then 25 portfolios and bills, then Brazil."""
     series = [("us_mkt", blue, 1.0, "US, market and bills", 2.28, -0.20),
               ("us_25", slate, 1.0 if step >= 1 else 0.0, "US, 25 portfolios and bills", 2.06, -0.20),
               ("br", orange, 1.0 if step >= 2 else 0.0, "Brazil, Ibovespa and CDI", 1.84, 0.14)]
@@ -166,15 +167,15 @@ def cup_fig(step):
 . . .
 
 - The answer is a sharp **No**
-- The cornerstone assumption is **No Arbitrage**
+- In our finite, one-period market the cornerstone assumption is **No Arbitrage**
 - It guarantees at least one strictly positive SDF that prices all assets correctly
 - Uniqueness will be more subtle
 
 ## Our Agenda
 
-- **No Arbitrage implies state prices exist**, under very weak assumptions
+- **No Arbitrage implies state prices exist** in our finite market
 - **Uniqueness of SDFs depends on market completeness**
-- **Hansen-Jagannathan bound**: observable Sharpe ratios constrain SDF volatility
+- **Hansen-Jagannathan bound**: Sharpe ratios constrain relative SDF volatility
 - **Minimum-variance SDF** and its role in asset pricing
 
 # No Arbitrage and State Prices {visibility="uncounted"}
@@ -216,7 +217,7 @@ If no such portfolio exists, the market satisfies _No Arbitrage_ (NA).
 . . .
 
 - First kind: get paid today and never pay later
-- Second kind: pay nothing, ever, and get paid in at least one state
+- Second kind: pay nothing, ever, and get paid in at least one state. The two cases can overlap
 - You cannot get money and never pay anything
 
 ## The Law of One Price
@@ -341,14 +342,14 @@ html`<div style="display: flex; justify-content: center; column-gap: 28px; align
 ::: {.thmhead}
 Theorem
 :::
-The market satisfies No Arbitrage if, and only if, there exists a state-price vector.
+In our one-period market with finitely many states and unrestricted portfolios, No Arbitrage holds if, and only if, there exists a state-price vector.
 :::
 
 . . .
 
 - No utility function and no equilibrium. Not even probabilities: $\pi$ appears nowhere
-- Also holds with many periods or continuous time [@Ross1978; @HarrisonKreps1979]
-- With infinitely many states, No Arbitrage must be strengthened a bit
+- For extensions to many periods, see [@Ross1978; @HarrisonKreps1979]
+- In continuous time, the theorem depends on the trading strategies and the notion of arbitrage
 
 . . .
 
@@ -499,10 +500,10 @@ Questions?
 ## The Theorem in Last Class's Language
 
 - SDF: $m_s = \frac{\psi_s}{\pi_s}$. Since $\pi_s > 0$, state prices are strictly positive exactly when $m$ is
-- Risk-neutral probabilities: $\pi^*_s = \frac{\psi_s}{\sum_{j=1}^S \psi_j}$. For asset $i$, with payoff $d_i$:
+- Risk-neutral probabilities: set $B = \sum_s \psi_s = \E[m]$ and $\pi_s^* = \psi_s / B$. Then $\psi = B\pi^*$
 
 $$
-q_i = \Big(\sum_{j=1}^S \psi_j\Big)\, \E^*[d_i] = \frac{\E^*[d_i]}{R_f} \quad \text{if a risk-free asset is traded}
+q_i = B\, \E^*[d_i], \qquad B = \frac{1}{R_f} \quad \text{if we can replicate a sure unit payoff}
 $$
 
 . . .
@@ -511,7 +512,7 @@ $$
 ::: {.thmhead}
 The Fundamental Theorem of Asset Pricing
 :::
-No Arbitrage $\iff$ strictly positive state prices $\iff$ a strictly positive SDF $\iff$ a risk-neutral measure that gives positive probability to every state.
+In our finite one-period market, No Arbitrage $\iff$ strictly positive state prices $\iff$ a strictly positive SDF pricing all assets $\iff$ there exist $B > 0$ and probabilities $\pi_s^* > 0$ with $q_i = B\,\E^*[d_i]$ for every asset.
 :::
 
 ## Uniqueness of State-Price Vectors
@@ -537,7 +538,7 @@ $$
 
 . . .
 
-- [Exercise: show that incomplete markets have many $\psi \gg 0$. Tip: perturb one]{.alert}
+- [Exercise: under NA, show that incomplete markets have many $\psi \gg 0$. Tip: perturb one]{.alert}
 
 ## Three States, Two Assets
 
@@ -779,8 +780,8 @@ w3Scene = {
 ## Comments on Incomplete Markets
 
 - We need at least $S$ linearly independent assets to span the state space
-- With incomplete markets, there are many SDFs that price assets correctly
-- They _will_ disagree about the payoffs we do not trade
+- Under NA, incomplete markets have many SDFs that price assets correctly
+- For each payoff we cannot replicate, some pair of SDFs gives different prices
 - That makes sense: how would we price by no-arbitrage something we cannot _replicate_?
 
 . . .
@@ -798,62 +799,57 @@ Questions?
 
 ## What Do Returns Say About the SDF? {.tightmath}
 
-- The SDF is not observable, and the incomplete market case is the realistic scenario
-- Are there any restrictions on the SDF we can learn from observed asset returns?
-- From now on: gross returns $R$ and a traded risk-free asset. We observe ${R_f = \frac{1}{\E[m]}}$
+- What can we learn about the SDF from observed returns?
+- Take two traded gross returns, $R$ and $R_0$. Let $X = R - R_0$ and assume $\E[m] > 0$
+- Long one dollar of the first, short one dollar of the second. What does it cost?
 
 . . .
 
-- Recall that, for any return $R$, we can write:
-
 $$
-\E[m(R - R_f)] = 0 \implies \E[R - R_f] = -\frac{\Cov(m, R)}{\E[m]}
+\E[mX] = 0 \implies \E[X] = -\frac{\Cov(m, X)}{\E[m]}
 $$
 
 . . .
 
-- Let $\rho(m, R - R_f)$ be the correlation between $m$ and $R - R_f$. Then:
-
-$$
-\E[R - R_f] = -\rho(m, R - R_f) \cdot \sigma(m) \cdot \sigma(R - R_f) \cdot \frac{1}{\E[m]}
-$$
+- If $R_0 = R_f$ is sure, $\Cov(m, X) = \Cov(m, R)$ and $R_f = 1/\E[m]$
+- What if both returns are risky?
 
 ## The Hansen-Jagannathan Bound
 
-- Rearranging, we get:
+- By Cauchy-Schwarz:
 
 $$
-\frac{\E[R - R_f]}{\sigma(R - R_f)} = -\rho(m, R - R_f) \cdot \sigma(m) \cdot \frac{1}{\E[m]}
+\E[m]\,|\E[X]| = |\Cov(m,X)| \leq \sigma(m)\,\sigma(X)
 $$
 
 . . .
 
-- Using that $|\rho(\cdot, \cdot)| \leq 1$, we get the **Hansen-Jagannathan** bound:
+- For any excess return with $\sigma(X) > 0$, we get the **Hansen-Jagannathan** bound:
 
 $$
-\underbrace{\left| \frac{\E[R - R_f]}{\sigma(R - R_f)} \right|}_{\text{absolute Sharpe ratio}} \leq \frac{\sigma(m)}{\E[m]} \qquad \text{for every return } R \text{ and every SDF } m
+\underbrace{\left| \frac{\E[X]}{\sigma(X)} \right|}_{\text{absolute Sharpe ratio}} \leq \underbrace{\frac{\sigma(m)}{\E[m]}}_{\text{coefficient of variation}}
 $$
 
-- Stare at it again and reflect how powerful this is
-- First derived in @Hansen1991
+- If $m$ is constant, all excess means vanish and correlation is undefined
+- See @Hansen1991 for the multi-asset frontier
 
 ## Maximal Sharpe Ratio Portfolio
 
-- Take the $\sup$ over traded returns $R$ and the $\inf$ over SDFs $m$ that price them:
+- With a traded risk-free asset, take $X = R - R_f$ for every portfolio with $\sigma(X)>0$:
 
 $$
-\sup_{R} \left| \frac{\E[R - R_f]}{\sigma(R - R_f)} \right| \leq \inf_{m} \left[\frac{\sigma(m)}{\E[m]}\right]
+\sup_{R:\,\sigma(X)>0} \left| \frac{\E[X]}{\sigma(X)} \right| \leq \inf_{m} \left[\frac{\sigma(m)}{\E[m]}\right]
 $$
 
 . . .
 
-- The maximum Sharpe ratio attained by a portfolio is bounded by the volatility of the SDF
+- The infimum is over all SDFs that price these returns
 - This is very general: we only used the pricing equation!
-- To mimic the high Sharpe ratios in the data, the SDF must be very volatile
+- High Sharpe ratios require a large $\sigma(m)$ relative to $\E[m]$
 
 . . .
 
-- Equality needs $\rho(m, R - R_f) = \pm 1$, that is, $R - R_f = a + b \cdot m$
+- For nonconstant $m$, a portfolio hits the bound exactly when $X = a + b\,m$
 - What's the intuition?
 
 ## The Bound in Last Class's Example
@@ -869,9 +865,9 @@ Two states, with $m = (2.4,\ 0.8)$ and $\pi = (0.10,\ 0.90)$: $\ \frac{\sigma(m)
 
 . . .
 
-- With two states, every payoff is affine in $m$. So $|\rho| = 1$ for every risky asset
+- With two states and nonconstant $m$, every payoff is affine in $m$. So $|\rho| = 1$ for every risky asset
 - [Exercise: prove it]{.alert}
-- A third state breaks this
+- With three states, which payoffs still hit the bound?
 
 ## The Bound in the Data
 
@@ -889,15 +885,15 @@ prem = pd.DataFrame([
 print(prem.to_markdown(index=False, disable_numparse=True, colalign=["left"] + ["right"] * 3))
 ```
 
-- US: every valid SDF has $\sigma(m) / \E[m]$ of at least `{python} us_sr`
-- $m$ is marginal utility growth, but consumption has a volatility of only `{python} vol_c`
-- How can marginal utility move that much?
+- Annual nominal stock returns minus rolling T-bills or CDI. Both benchmarks vary
+- US: the estimated lower bound on $\sigma(m)/\E[m]$ is `{python} us_sr`
+- How can consumption and inflation generate that much variation in the nominal SDF?
 
 . . .
 
-- Brazil: the bound is only `{python} br_sr`, but its 95% interval goes from `{python} br_lo` to `{python} br_hi`
-- Conclusion: `{python} br_T` years of returns say almost nothing about Brazil's SDF
-- A low bound does not mean a smooth SDF
+- Brazil: a rough 95% interval for the **signed** Sharpe ratio is [`{python} br_lo`, `{python} br_hi`]
+- We treat the `{python} br_T` years as independent and the estimated SD as fixed
+- A low Sharpe ratio still allows a very volatile SDF
 
 ::: {.btnbar}
 [Last class's figure](../lecture01/lecture01.html#/consumption-is-smooth-stocks-are-not){.gotobtn target="_blank"}
@@ -916,8 +912,8 @@ Questions?
 ## What's the Least Volatile SDF?
 
 - Consider $N$ risky assets with returns $R = (R_1, \ldots, R_N)^\top$ and a risk-free rate $R_f$
-- Consider finding the SDF with the smallest variance that prices these assets correctly
-- This is _the_ SDF that _attains_ the HJ bound
+- Assume at least one risky return and nonsingular excess-return covariance
+- Find the least volatile SDF pricing these assets. For now, allow either sign
 
 . . .
 
@@ -974,8 +970,8 @@ $$
 
 ## The Best Portfolio in Disguise {.tightmath}
 
-- Hold $\Sigma^{-1} \mu$ units of the risky assets, financed at $R_f$. Excess return: ${\mu^\top \Sigma^{-1} (R - R_f \mathbf{1})}$
-- Its Sharpe ratio is $\sqrt{\mu^\top \Sigma^{-1} \mu}$: the maximum
+- If $\mu \neq 0$, invest weights $\Sigma^{-1}\mu$ in risky assets and the rest at $R_f$
+- Excess return: $\mu^\top \Sigma^{-1} (R - R_f \mathbf{1})$. Its Sharpe ratio is $\sqrt{\mu^\top \Sigma^{-1} \mu}$: the maximum
 
 . . .
 
@@ -996,7 +992,7 @@ One problem, two faces
 The least volatile SDF and the highest Sharpe ratio are the same problem.
 :::
 
-- What if that portfolio were the market portfolio?
+- If $\mu = 0$, every risky portfolio has Sharpe ratio zero and $m^*$ is constant
 
 ## Why Does the Minimum-Variance SDF Matter?
 
@@ -1006,7 +1002,7 @@ The least volatile SDF and the highest Sharpe ratio are the same problem.
 . . .
 
 - It is a yardstick: a model with $\sigma(m) < \sigma(m^*)$ must misprice some traded asset
-- It turns pricing $N$ assets into finding _one_ portfolio: the highest-Sharpe one
+- The maximum-Sharpe portfolio tells us how the projection moves
 
 . . .
 
@@ -1098,7 +1094,7 @@ ${Plot.plot({
 
 ## Without a Risk-Free Asset
 
-- With no risk-free asset, returns do not pin down $\E[m]$
+- Suppose no portfolio delivers a sure unit payoff. Then returns alone leave $\E[m]$ free
 - Fix a candidate $\E[m] = v$ and repeat the projection argument:
 
 $$
@@ -1107,9 +1103,9 @@ $$
 
 . . .
 
-- Here $R$ stacks all the returns, and $\Sigma$ is their covariance matrix
+- Here $R$ stacks all returns and $\Sigma$ is their invertible covariance matrix
 - One bound for each $v$: the Hansen-Jagannathan _frontier_ [@Hansen1991]
-- In the data, T-bills are one more asset: their return moves over time
+- Annual returns on rolling T-bills and CDI vary. Each is one more asset
 
 . . .
 
@@ -1142,33 +1138,33 @@ cup_fig(2)
 ::::
 
 ::: {.fragment fragment-index=1}
-- With 25 size and value portfolios, the bound rises from `{python} us_mkt_min` to `{python} us_25_min`
-- But that is `{python} n_25` assets and `{python} t_us` years: the bound is biased up. Why?
+- Replace the market with 25 portfolios. The estimated minimum SD rises from `{python} us_mkt_min` to `{python} us_25_min`
+- With `{python} n_25` assets and `{python} t_us` years, estimation noise can inflate the bound. Why?
 :::
 
 ::: {.fragment fragment-index=2}
-- Brazil: almost no restriction, with $\E[m]$ near `{python} br_v`. The CDI averaged `{python} cdi_mean`
+- Brazil: the minimum is `{python} br_min` at $\E[m] \approx$ `{python} br_v`. The CDI averaged `{python} cdi_mean`
 :::
 
 Source: Ken French, `{python} us_y0`–`{python} us_y1`; B3 and BCB, 1995–`{python} br_y1`
 
 ## What Do We Learn from the Frontier?
 
-- A model is one point, $(\E[m],\ \sigma(m))$. It must land on or above the curve
-- It must match interest rates, through $\E[m]$, _and_ risk premia, through $\sigma(m)$
+- A model that prices the assets must land on or above the population frontier
+- It must also match $\Cov(m, R) = \mathbf{1} - \E[m]\,\E[R]$ asset by asset
 
 . . .
 
-- US: low rates and large premia need $\E[m]$ near 1 _and_ a volatile $m$
-- An SDF as smooth as consumption (`{python} vol_c`) is nowhere near the curve
+- Adding assets can only raise the frontier or leave it unchanged at each $\E[m]$
+- Our two US curves use different sets. Both include bills
 
 . . .
 
-- More assets, higher bound: some portfolios beat the market's Sharpe ratio
+- US, `{python} int(c_years.min())`–`{python} int(c_years.max())`: deflate stock and bill returns using December-to-December CPI inflation
+- Real excess returns imply an estimated bound of `{python} us_real_sr` on $\sigma(m^{\mathrm{real}})/\E[m^{\mathrm{real}}]$
+- Real per capita consumption log growth has SD `{python} vol_c`. How volatile is marginal utility?
 
-. . .
-
-- Brazil: high interest rates push the curve left, a small premium keeps it low
+Source: Ken French and FRED, `{python} int(c_years.min())`–`{python} int(c_years.max())`
 
 ## Comments on the Minimum-Variance SDF
 
@@ -1178,7 +1174,7 @@ Source: Ken French, `{python} us_y0`–`{python} us_y1`; B3 and BCB, 1995–`{py
 
 . . .
 
-- Does it need to be positive? No: $m^* < 0$ when the best portfolio does very well
+- Can $m^*$ be negative? Yes, if the best portfolio does well enough
 - Is that an arbitrage? No. NA promises _one_ positive SDF, not that all are positive
 - Requiring $m > 0$ can only tighten the bound [@Hansen1991]
 
@@ -1188,13 +1184,14 @@ Source: Ken French, `{python} us_y0`–`{python} us_y1`; B3 and BCB, 1995–`{py
 
 ## Takeaways
 
-- The Law of One Price gives an SDF. No Arbitrage gives a strictly positive one
-- No Arbitrage $\iff$ strictly positive state prices $\iff$ a risk-neutral measure
-- State prices are unique $\iff$ markets are complete
-- Hansen-Jagannathan bound: $\left| \frac{\E[R - R_f]}{\sigma(R - R_f)} \right| \leq \frac{\sigma(m)}{\E[m]}$
-- High Sharpe ratios need a volatile SDF: above 40% a year in US data
-- The least volatile SDF, $m^*$, is in the span of returns. Every SDF projects onto it
-- $m^*$ is affine in the return on the maximum-Sharpe portfolio
+- In our finite one-period market, the Law of One Price gives an SDF
+- No Arbitrage $\iff$ strictly positive state prices $\iff$ a strictly positive pricing SDF
+- Equivalently, $q_i = B\,\E^*[d_i]$ for all assets, with $B>0$ and all $\pi_s^*>0$
+- Under NA, state prices are unique $\iff$ markets are complete
+- For $\sigma(X)>0$ and $\E[m]>0$, the HJ bound is $\left| \frac{\E[X]}{\sigma(X)} \right| \leq \frac{\sigma(m)}{\E[m]}$
+- US nominal returns put the estimated lower bound at `{python} us_sr`
+- With a sure return, all pricing SDFs project onto the same $m^*$ in the return span
+- When $\mu \neq 0$, $m^*$ is affine in the maximum-Sharpe portfolio return
 
 ## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
 
