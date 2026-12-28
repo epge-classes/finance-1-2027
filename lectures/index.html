@@ -39,7 +39,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="index_files/libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="index_files/libs/bootstrap/bootstrap-078f2f4afc47d0534108d350026114a9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/bootstrap/bootstrap-df2ec9f4d6c52cd2c6f9e467c18fc680.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <!-- Text is set in Arial. Arimo (metric-compatible with Arial) downloads only as a
      fallback where Arial is not installed; browsers skip it when Arial is present.
      Arimo has no 300 weight, so do not request one: Google Fonts rejects the whole URL.
@@ -47,15 +47,55 @@ ul.task-list li input[type="checkbox"] {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Fira+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<!-- Landing page only (index.qmd): MathJax settings for the equations in the header.
+     Same local MathJax and Computer Modern font as the decks, but the page sits at the
+     site root, so the paths have no "../". The menu and the equation explorer are off:
+     the equations are a drawing, described once by the aria-label in index.qmd.
+     Loaded here rather than with html-math-method, which adds a polyfill from a CDN. -->
+<script>
+window.MathJax = {
+  startup: { elements: ['.ink'] },
+  loader: { paths: { fonts: new URL('_libs/mathjax/fonts', location.href).href } },
+  tex: { macros: { E: '\\mathbb{E}', Cov: '\\mathrm{Cov}' } },
+  output: { font: 'mathjax-tex', matchFontHeight: false, linebreaks: { inline: false } },
+  options: {
+    enableMenu: false, enableExplorer: false, enableEnrichment: false,
+    enableSpeech: false, enableBraille: false, enableAssistiveMml: false,
+    menuOptions: { settings: { enrich: false, speech: false, braille: false, assistiveMml: false } }
+  }
+};
+</script>
+<script defer="" src="_libs/mathjax/tex-chtml.js"></script>
 
 
 </head>
 
 <body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
-<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
-<main class="content" id="quarto-document-content" tabindex="-1">
+<div class="page-layout-custom" id="quarto-document-content" tabindex="-1">  
+<!-- Worn-ink filters for the header equations (used by .ink in landing.scss).
+     Noise wears patches of the ink away and roughens the edges. ink-strong is for the
+     fundamental equation, ink-soft for the smaller ones around it. -->
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<filter id="ink-strong" x="-5%" y="-25%" width="110%" height="150%" color-interpolation-filters="sRGB">
+<feturbulence type="fractalNoise" basefrequency="0.045 0.07" numoctaves="3" seed="11" result="n"></feturbulence>
+<fedisplacementmap in="SourceGraphic" in2="n" scale="2.2" xchannelselector="R" ychannelselector="G" result="d"></fedisplacementmap>
+<fecolormatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 0 1.85" result="m"></fecolormatrix>
+<fecomposite in="d" in2="m" operator="in"></fecomposite>
+</filter>
+<filter id="ink-soft" x="-5%" y="-25%" width="110%" height="150%" color-interpolation-filters="sRGB">
+<feturbulence type="fractalNoise" basefrequency="0.045 0.07" numoctaves="3" seed="23" result="n"></feturbulence>
+<fedisplacementmap in="SourceGraphic" in2="n" scale="1.1" xchannelselector="R" ychannelselector="G" result="d"></fedisplacementmap>
+<fecolormatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.3 0 0 0 1.6" result="m"></fecolormatrix>
+<fecomposite in="d" in2="m" operator="in"></fecomposite>
+</filter>
+</defs>
+</svg>
+<style>
+.ink mjx-container { display: inline-block; filter: url(#ink-soft); }
+.ink .fundamental mjx-container { filter: url(#ink-strong); }
+</style>
 
 
 
@@ -64,14 +104,32 @@ ul.task-list li input[type="checkbox"] {
      To release a lecture, replace its [coming soon]{.soon} with this span
      (change both folder names):
      [[Slides](lecture00/lecture00.html){.pill} [PDF](lecture00/lecture00.html?print-pdf "Print-ready view: use your browser's Print → Save as PDF"){.pill}]{.links}
+     The highlighted "latest" row and the "N of 19 released" count follow by themselves
+     (landing.scss); [coming soon]{.soon} is not shown, the row just greys out.
      Lecture titles follow the 2026 iteration; update each one to match its deck when it is ported. -->
-<section id="finance-i" class="level1 hero">
+<!-- Header: the fundamental equation with other Lecture 2 results around it. Positions,
+     sizes and the worn-ink look are in landing.scss (.ink); phones hide three of them. -->
+<div class="hero">
+<section id="finance-i" class="level1 hero-title">
 <h1>Finance I</h1>
-<p><span class="sub"><a href="https://rgriva.github.io/"><strong>Raul Riva</strong></a></span></p>
-<p><span class="sub"><span class="fgv">FGV EPGE</span> · 2027</span></p>
+<p><a href="https://rgriva.github.io/"><strong>Raul Riva</strong></a> · <span class="fgv">FGV EPGE</span> · 2027</p>
 </section>
+<div class="ink" role="img" aria-label="The fundamental equation: the price at t equals the conditional expectation of m times x at t plus 1. Around it, fainter, other results from Lecture 2 that build on it.">
+<span class="eq fundamental">\(P_t = \E_t[m_{t+1}\, x_{t+1}]\)</span>
+<span class="eq returns">\(\E_t[m_{t+1}\, R_{t+1}] = 1\)</span>
+<span class="eq riskfree">\(R_{f,t} = \dfrac{1}{\E_t[m_{t+1}]}\)</span>
+<span class="eq premium">\(\E_t[R_{t+1} - R_{f,t}] = -R_{f,t}\, \Cov_t(m_{t+1}, R_{t+1})\)</span>
+<span class="eq excess">\(\E_t[m_{t+1}(R_{t+1} - R_{f,t})] = 0\)</span>
+<span class="eq price-cov">\(P_t = \dfrac{\E_t[x_{t+1}]}{R_{f,t}} + \Cov_t(m_{t+1}, x_{t+1})\)</span>
+<span class="eq state-prices">\(P = \sum_s \psi_s\, x_s\)</span>
+<span class="eq risk-neutral">\(P = \dfrac{\E^*[x]}{R_f}\)</span>
+<span class="eq sdf-state">\(m_s \equiv \dfrac{\psi_s}{\pi_s}\)</span>
+<span class="eq dividends">\(P_t = \E_t[m_{t+1}(P_{t+1} + d_{t+1})]\)</span>
+<span class="eq consumption">\(P_t = \E_t\left[\beta\, \dfrac{u'(c_{t+1})}{u'(c_t)}\, x_{t+1}\right]\)</span>
+</div>
+</div>
 <div class="navlinks">
-<p><a href="https://github.com/epge-classes/finance-1-2027" class="pill">Course repository</a> <a href="https://github.com/epge-classes/finance-1-2027#readme" class="pill">Syllabus</a> <a href="https://github.com/epge-classes/finance-1-2027/blob/main/Topics.md" class="pill">Topics and readings</a> <a href="https://github.com/epge-classes/finance-1-2027/blob/main/Instructions_Research_Proposal.md" class="pill">Research proposal</a> <a href="https://github.com/epge-classes/finance-1-2027/blob/main/Instructions_Paper_Presentation.md" class="pill">Paper presentation</a></p>
+<p><a href="https://github.com/epge-classes/finance-1-2027">Course repository</a> <a href="https://github.com/epge-classes/finance-1-2027#readme">Syllabus</a> <a href="https://github.com/epge-classes/finance-1-2027/blob/main/Topics.md">Topics and readings</a> <a href="https://github.com/epge-classes/finance-1-2027/blob/main/Instructions_Research_Proposal.md">Research proposal</a> <a href="https://github.com/epge-classes/finance-1-2027/blob/main/Instructions_Paper_Presentation.md">Paper presentation</a></p>
 </div>
 <section id="lectures" class="level2">
 <h2 data-anchor-id="lectures">Lectures</h2>
@@ -98,16 +156,13 @@ ul.task-list li input[type="checkbox"] {
 <li><span class="num">18</span> <span class="ttl">Exponentially Affine Models in Discrete Time</span> <span class="soon">coming soon</span></li>
 </ul>
 </div>
-<div class="pdfnote">
-<p><strong>PDF</strong> opens a print-ready version of the slides. Use your browser’s <em>Print → Save as PDF</em> (works best in Chrome).</p>
-</div>
 <div class="footer-note">
-<p>Materials licensed under <a href="https://github.com/epge-classes/finance-1-2027/blob/main/LICENSE">CC BY 4.0</a>. You can freely use, share, and adapt them, provided you give appropriate credit.</p>
+<p><strong>PDF</strong> opens a print-ready view of the slides. Use your browser’s <em>Print → Save as PDF</em> (works best in Chrome).</p>
+<p>Materials licensed under <a href="https://github.com/epge-classes/finance-1-2027/blob/main/LICENSE">CC BY 4.0</a>.</p>
 </div>
 </section>
 
-</main>
-<!-- /main column -->
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {
@@ -577,7 +632,7 @@ ul.task-list li input[type="checkbox"] {
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
-</div> <!-- /content -->
+</div> <!-- /container fluid -->
 
 
 

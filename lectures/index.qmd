@@ -3,8 +3,11 @@ pagetitle: "Finance I - FGV EPGE 2027"
 format:
   html:
     theme: [default, _theme/landing.scss]
-    include-in-header: _theme/fonts.html
-    page-layout: article
+    include-in-header:
+      - _theme/fonts.html
+      - _theme/landing-header.html
+    include-before-body: _theme/landing-ink.html
+    page-layout: custom
     anchor-sections: false
 ---
 
@@ -12,22 +15,42 @@ format:
      To release a lecture, replace its [coming soon]{.soon} with this span
      (change both folder names):
      [[Slides](lecture00/lecture00.html){.pill} [PDF](lecture00/lecture00.html?print-pdf "Print-ready view: use your browser's Print → Save as PDF"){.pill}]{.links}
+     The highlighted "latest" row and the "N of 19 released" count follow by themselves
+     (landing.scss); [coming soon]{.soon} is not shown, the row just greys out.
      Lecture titles follow the 2026 iteration; update each one to match its deck when it is ported. -->
 
-::: {.hero}
+<!-- Header: the fundamental equation with other Lecture 2 results around it. Positions,
+     sizes and the worn-ink look are in landing.scss (.ink); phones hide three of them. -->
+:::: {.hero}
+::: {.hero-title}
 # Finance I
 
-[[**Raul Riva**](https://rgriva.github.io/)]{.sub}
-
-[[FGV EPGE]{.fgv} · 2027]{.sub}
+[**Raul Riva**](https://rgriva.github.io/) · [FGV EPGE]{.fgv} · 2027
 :::
 
+```{=html}
+<div class="ink" role="img" aria-label="The fundamental equation: the price at t equals the conditional expectation of m times x at t plus 1. Around it, fainter, other results from Lecture 2 that build on it.">
+<span class="eq fundamental">\(P_t = \E_t[m_{t+1}\, x_{t+1}]\)</span>
+<span class="eq returns">\(\E_t[m_{t+1}\, R_{t+1}] = 1\)</span>
+<span class="eq riskfree">\(R_{f,t} = \dfrac{1}{\E_t[m_{t+1}]}\)</span>
+<span class="eq premium">\(\E_t[R_{t+1} - R_{f,t}] = -R_{f,t}\, \Cov_t(m_{t+1}, R_{t+1})\)</span>
+<span class="eq excess">\(\E_t[m_{t+1}(R_{t+1} - R_{f,t})] = 0\)</span>
+<span class="eq price-cov">\(P_t = \dfrac{\E_t[x_{t+1}]}{R_{f,t}} + \Cov_t(m_{t+1}, x_{t+1})\)</span>
+<span class="eq state-prices">\(P = \sum_s \psi_s\, x_s\)</span>
+<span class="eq risk-neutral">\(P = \dfrac{\E^*[x]}{R_f}\)</span>
+<span class="eq sdf-state">\(m_s \equiv \dfrac{\psi_s}{\pi_s}\)</span>
+<span class="eq dividends">\(P_t = \E_t[m_{t+1}(P_{t+1} + d_{t+1})]\)</span>
+<span class="eq consumption">\(P_t = \E_t\left[\beta\, \dfrac{u'(c_{t+1})}{u'(c_t)}\, x_{t+1}\right]\)</span>
+</div>
+```
+::::
+
 ::: {.navlinks}
-[Course repository](https://github.com/epge-classes/finance-1-2027){.pill}
-[Syllabus](https://github.com/epge-classes/finance-1-2027#readme){.pill}
-[Topics and readings](https://github.com/epge-classes/finance-1-2027/blob/main/Topics.md){.pill}
-[Research proposal](https://github.com/epge-classes/finance-1-2027/blob/main/Instructions_Research_Proposal.md){.pill}
-[Paper presentation](https://github.com/epge-classes/finance-1-2027/blob/main/Instructions_Paper_Presentation.md){.pill}
+[Course repository](https://github.com/epge-classes/finance-1-2027)
+[Syllabus](https://github.com/epge-classes/finance-1-2027#readme)
+[Topics and readings](https://github.com/epge-classes/finance-1-2027/blob/main/Topics.md)
+[Research proposal](https://github.com/epge-classes/finance-1-2027/blob/main/Instructions_Research_Proposal.md)
+[Paper presentation](https://github.com/epge-classes/finance-1-2027/blob/main/Instructions_Paper_Presentation.md)
 :::
 
 ## Lectures
@@ -54,10 +77,8 @@ format:
 - [18]{.num} [Exponentially Affine Models in Discrete Time]{.ttl} [coming soon]{.soon}
 :::
 
-::: {.pdfnote}
-**PDF** opens a print-ready version of the slides. Use your browser's *Print → Save as PDF* (works best in Chrome).
-:::
-
 ::: {.footer-note}
-Materials licensed under [CC BY 4.0](https://github.com/epge-classes/finance-1-2027/blob/main/LICENSE). You can freely use, share, and adapt them, provided you give appropriate credit.
+**PDF** opens a print-ready view of the slides. Use your browser's *Print → Save as PDF* (works best in Chrome).
+
+Materials licensed under [CC BY 4.0](https://github.com/epge-classes/finance-1-2027/blob/main/LICENSE).
 :::

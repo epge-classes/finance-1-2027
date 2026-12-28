@@ -3,9 +3,8 @@
 // Landing page (index.qmd). Same palette and type as the slides (custom.scss).
 $FGVBlue: #0072BC;
 $slate: #2D3E50; // keep in sync with custom.scss
-$muted: #8A94A6;
+$muted: #5F6B7A; // dark enough to read on white
 $rule: #D8DEE5;
-$fill: #F2F5F8;
 
 $font-family-sans-serif: Arial, Arimo, "Helvetica Neue", Helvetica, sans-serif;
 $body-color: #1A1A1A;
@@ -15,155 +14,352 @@ $headings-font-weight: 600;
 
 /*-- scss:rules --*/
 
+// ---------- Page ----------
+body {
+  border-top: 6px solid $slate;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+#quarto-document-content {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 44px clamp(20px, 5vw, 40px) 36px;
+}
+
+a:focus-visible {
+  outline: 3px solid lighten($FGVBlue, 30%);
+  outline-offset: 2px;
+}
+
+// ---------- Header: title on the left, equations on the right (below it on phones) ----------
 .hero {
-  border-bottom: 3px solid $FGVBlue;
-  padding-bottom: 0.9rem;
-  margin: 1.5rem 0 1.2rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px 48px;
+  margin-bottom: 30px;
 }
 
-.hero h1 {
-  font-size: 2.1rem;
-  margin: 0;
+.hero-title {
+  flex: 1 1 300px;
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(44px, 17.5vw, 68px);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  p {
+    margin: 0;
+    font-size: 18px;
+    color: #3F4A57;
+    white-space: nowrap;
+  }
+
+  a {
+    color: $body-color;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: $FGVBlue;
+  }
+
+  .fgv {
+    color: $FGVBlue;
+    font-weight: 700;
+  }
 }
 
-.hero .sub {
-  color: #4A4A4A;
-  font-size: 1.05rem;
-  margin: 0.3rem 0 0 0;
+// The equations are placed by hand: inset is top/right/bottom/left in % of the .ink box,
+// font sizes are in cqw (1% of its width), so the drawing scales as one piece.
+// The worn-ink filters, and the rules that apply them, are in landing-ink.html: Quarto
+// reads url(#...) in a theme as a file to copy, and the render fails.
+.ink {
+  flex: 1.4 1 420px;
+  min-width: 0;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 100 / 38;
+  color: $slate;
+
+  .eq {
+    position: absolute;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+
+  // No flash of raw TeX while MathJax loads
+  .eq:not(:has(mjx-container)) {
+    visibility: hidden;
+  }
+
+  .fundamental {
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: max(26px, 6.9cqw);
+  }
+
+  .returns      { inset: 1% auto auto 1%;    font-size: 2.8cqw;  opacity: 0.68; transform: rotate(-3deg); }
+  .dividends    { inset: 0 auto auto 46%;    font-size: 2.35cqw; opacity: 0.55; transform: rotate(-1.5deg); }
+  .riskfree     { inset: 6% 1% auto auto;    font-size: 2.7cqw;  opacity: 0.62; transform: rotate(2.5deg); }
+  .state-prices { inset: 13% auto auto 29%;  font-size: 2.45cqw; opacity: 0.62; transform: rotate(2deg); }
+  .sdf-state    { inset: 29% auto auto 3%;   font-size: 2.65cqw; opacity: 0.58; transform: rotate(3deg); }
+  .risk-neutral { inset: 42% 2% auto auto;   font-size: 2.5cqw;  opacity: 0.58; transform: rotate(-2deg); }
+  .consumption  { inset: 63% auto auto 0.5%; font-size: 2.15cqw; opacity: 0.55; transform: rotate(-2deg); }
+  .price-cov    { inset: 66% auto auto 32%;  font-size: 2.35cqw; opacity: 0.62; transform: rotate(1.5deg); }
+  .premium      { inset: auto auto 0 27%;    font-size: 2.7cqw;  opacity: 0.72; transform: rotate(-1.2deg); }
+  .excess       { inset: auto 1% 14% auto;   font-size: 2.25cqw; opacity: 0.58; transform: rotate(2deg); }
 }
 
-.hero p {
-  margin: 0;
-}
-
-.hero .sub a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.hero .sub a:hover {
-  color: $FGVBlue;
-  text-decoration: underline;
-}
-
-.hero .fgv {
-  color: $FGVBlue;
-  font-weight: 600;
-}
-
-// ---------- Pill links (same look as .gotobtn in the slides) ----------
-.pill {
-  display: inline-block;
-  font-size: 0.85rem;
-  line-height: 1;
-  padding: 0.42em 0.8em;
-  margin: 0 0.3em 0.3em 0;
-  border: 1.5px solid $FGVBlue;
-  border-radius: 999px;
-  color: $FGVBlue;
-  background: rgba($FGVBlue, 0.06);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.pill:hover {
-  background: $FGVBlue;
-  color: #fff;
-}
-
-// Quarto rules off every h2; the lecture list already opens with its own rule.
-h2 {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
+// ---------- Course links ----------
 .navlinks {
-  margin-bottom: 1.8rem;
+  border-top: 2px solid $slate;
+  border-bottom: 1px solid $rule;
+  margin-bottom: 30px;
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 28px;
+    margin: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    font-size: 15px;
+    font-weight: 700;
+    color: $slate;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: $FGVBlue;
+  }
+
+  a::after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230072BC' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
 }
 
 // ---------- Lecture list ----------
 // Each lecture is one list item: [NN]{.num} [Title]{.ttl} then either
 // [[Slides](..){.pill} [PDF](..){.pill}]{.links} or [coming soon]{.soon}.
-.lectures ul {
-  list-style: none;
-  padding: 0;
+h2 {
   margin: 0;
-  border-top: 1.6px solid $slate;
-  border-bottom: 1.6px solid $slate;
+  padding: 0 0 10px;
+  border: none;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 700;
 }
 
-.lectures li {
-  display: grid;
-  grid-template-columns: 2.6rem 1fr auto;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 0.55rem 0.4rem;
-  margin: 0;
-  border-bottom: 1px solid $rule;
-}
+.lectures {
+  position: relative;
+  counter-reset: released total;
 
-.lectures li:last-child {
-  border-bottom: none;
-}
+  ul {
+    display: grid;
+    grid-template-rows: repeat(10, auto); // 00-09 on the left, 10-18 on the right
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: column;
+    column-gap: 40px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid $slate;
+  }
 
-.lectures li:nth-child(even) {
-  background: rgba($FGVBlue, 0.035);
-}
+  li {
+    position: relative;
+    margin: 0;
+    padding: 7px 10px 7px 48px;
+    border-bottom: 1px solid #E3E8EE;
+    font-size: 15px;
+    line-height: 20px;
+    color: $muted;
+    counter-increment: total;
+  }
 
-.lectures .num {
-  font-weight: 600;
-  color: $slate;
-  font-variant-numeric: tabular-nums;
-}
+  li, li > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0 14px;
+  }
 
-.lectures .ttl {
-  font-weight: 500;
-}
+  li:has(.links) {
+    color: $body-color;
+    counter-increment: released total;
+  }
 
-.lectures .links .pill {
-  margin: 0 0 0 0.3em;
-}
+  li:has(.links):hover {
+    background: #F4F8FB;
+  }
 
-// Upcoming lectures: the whole row greys out.
-.lectures li:has(.soon) {
-  color: $muted;
-}
+  .num {
+    position: absolute;
+    left: 10px;
+    top: 14px;
+    font-family: "Fira Mono", ui-monospace, Menlo, monospace;
+    font-size: 14px;
+    font-weight: 500;
+  }
 
-.lectures li:has(.soon) .num {
-  color: $muted;
-}
+  li:has(.links) .num {
+    color: $slate;
+  }
 
-.lectures .soon {
-  font-size: 0.85rem;
-  font-style: italic;
-}
+  .ttl {
+    flex: 1 1 200px;
+    min-width: 0;
+    padding: 7px 0;
+  }
 
-.pdfnote {
-  font-size: 0.85rem;
-  color: #6B6B6B;
-  margin-top: 0.7rem;
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 8px;
+    border: 1.5px solid transparent;
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: $FGVBlue;
+    text-decoration: none;
+  }
+
+  .pill:hover {
+    text-decoration: underline;
+  }
+
+  .pill:first-child { // Slides
+    padding: 0 12px;
+    border-color: $FGVBlue;
+  }
+
+  .pill:first-child:hover {
+    background: $FGVBlue;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  // Latest lecture: the last released row
+  li:has(.links):not(:has(~ li .links)) {
+    background: #EEF5FA;
+
+    .pill:first-child {
+      background: $FGVBlue;
+      color: #fff;
+    }
+
+    .pill:first-child:hover {
+      background: darken($FGVBlue, 7%);
+    }
+  }
+
+  // Upcoming lectures: the grey row says it; the words stay for screen readers
+  .soon {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  // "4 of 19 released", counted from the rows above and shown next to the heading
+  &::after {
+    content: counter(released) " of " counter(total) " released";
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    font-size: 14px;
+    line-height: 20px;
+    color: $muted;
+  }
+
+  &:has(.soon)::after {
+    content: counter(released) " of " counter(total) " released · the rest are coming soon";
+  }
 }
 
 .footer-note {
-  font-size: 0.8rem;
-  color: #6B6B6B;
-  border-top: 1px solid $rule;
-  margin-top: 2.5rem;
-  padding-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: 30px;
+  font-size: 13px;
+  color: $muted;
+
+  p {
+    margin: 0;
+  }
+
+  strong {
+    color: #3F4A57;
+  }
 }
 
-// Phones: drop the links under the title.
-@media (max-width: 575.98px) {
-  .lectures li {
-    grid-template-columns: 2.2rem 1fr;
+// ---------- One column of lectures ----------
+@media (max-width: 960px) {
+  .lectures ul {
+    display: block;
+  }
+}
+
+// ---------- Phones ----------
+@media (max-width: 640px) {
+  .lectures {
+    display: flex;
+    flex-direction: column;
+
+    &::after {
+      position: static;
+      order: -1;
+      margin: -4px 0 10px;
+    }
   }
 
-  .lectures .links,
-  .lectures .soon {
-    grid-column: 2;
-  }
+  // Taller box, readable type, and the three widest equations left out
+  .ink {
+    flex-basis: 100%;
+    aspect-ratio: auto;
+    height: 215px;
 
-  .lectures .links .pill {
-    margin: 0 0.3em 0 0;
+    .eq:not(.fundamental) {
+      font-size: 12.5px;
+    }
+
+    .returns      { inset: 6% auto auto 0; }
+    .riskfree     { inset: 7% 0 auto auto; }
+    .state-prices { inset: 15% auto auto 38%; }
+    .sdf-state    { inset: 61% auto auto 1%; }
+    .risk-neutral { inset: 61% 1% auto auto; }
+    .excess       { inset: 66% auto auto 22%; }
+    .premium      { inset: auto auto 0 14%; }
+
+    .price-cov, .dividends, .consumption {
+      display: none;
+    }
   }
 }
