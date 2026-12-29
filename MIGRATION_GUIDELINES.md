@@ -1,6 +1,8 @@
 # Migration Guidelines: 2026 Beamer → 2027 revealjs
 
-How to port a lecture from `../finance-1-2026` (read-only) into this repo's Quarto revealjs setup. Read [AGENTS.md](AGENTS.md) first for the layout, environment, render and publish workflows. The finished reference migration is Econometrics I's `../../Econometrics_I/econometrics-fgv-2026/lectures/lecture00/lecture00.qmd`, until this repo's own lecture 00 is done.
+Use [AGENTS.md](AGENTS.md) for repository rules and [finance-slides](.agents/skills/finance-slides/SKILL.md) for deck structure, style and the build workflow. This guide maps the 2026 sources to this year's decks. Paths in the first column are relative to `../finance-1-2026/`. Targets are relative to `lectures/`.
+
+The table inventories the old course. Copy only material actually used in the new deck. Read the original QMD and rendered PDF in place. Never edit or render in the 2026 tree.
 
 ## Sources
 
@@ -26,29 +28,26 @@ How to port a lecture from `../finance-1-2026` (read-only) into this repo's Quar
 | `lecture17/lecture17.qmd` | `lecture17/` | Python cells (13); `LW_monthly.csv`; `mydef` environments |
 | `lecture18/lecture18.qmd` | `lecture18/` | Python cells (4); reads lecture 17's data, so fix that path |
 
-Each 2026 folder also holds the rendered PDF. Use it to see the intended look, and never render inside the 2026 folder. Skip build leftovers (`*_files/`, `*.quarto_ipynb*`, `.aux`, `.nav`, `.toc`, `.log`, `__pycache__`, conflicted copies).
+## Port the lecture
 
-## Steps
+1. Compare the source with the PDF before editing. Note the section order, proofs, figures and worked examples. Skip build products, caches and conflicted copies.
+2. Follow the skill's [deck structure](.agents/skills/finance-slides/SKILL.md#deck-structure). Convert the constructs below. Update old dates, links and references to first-time teaching. Preserve notation, exercises and voice.
+3. For Python, preserve relevant cell options and replace `pyprojroot` paths with paths relative to the new deck. Follow [Figures and widgets](.agents/skills/finance-slides/references/figures.md). If a port requires a new package in the shared environment, ask before installing it.
+4. [Render and preview](.agents/skills/finance-slides/references/render.md). Compare the visible slides, including fragments, with the old PDF and source. Identify any deliberate omissions, additions or changes of sample. Flag facts still needing confirmation. Release only when requested.
 
-1. **Create the deck.** Write `lectures/lectureNN/lectureNN.qmd` (lecture 0 becomes `lecture00.qmd`) and delete that folder's `.gitkeep`. Copy the data and image files the deck uses into the same folder.
-2. **Replace the front matter** with just this (everything else comes from `lectures/_quarto.yml`):
-   ```yaml
-   ---
-   title: "Lecture 12: The Death of CAPM?"
-   talkdate: "March 2027"
-   bibliography: ../asset_pricing_references.bib   # only if the deck cites
-   jupyter: python3                                # only if the deck has code cells
-   ---
-   ```
-   Drop `date:`, `callout-appearance:` and anything Beamer-specific.
-3. **Convert every Beamer/LaTeX construct** using the table below. Pay most attention to raw-LaTeX blocks.
-4. **Refresh the content for 2027:** dates, the repo URL (`finance-1-2026` → `finance-1-2027`) and anything that says "first time teaching". Mark anything you can't confirm as `[...]{.todo}` and list it for the user. Keep the instructor's voice and jokes. Drop trailing semicolons on bullets. Don't rewrite content beyond that unless asked.
-5. **Render and verify** (see the checklist at the end).
-6. **Release on the landing page** only when the user says so (see AGENTS.md). Commit only when asked.
+### Data to check during migration
 
-## Raw LaTeX gets dropped silently
+- Lecture 11 can download during a render if a CSV is missing. Separate the download from the render.
+- Lecture 14 contains hard-coded results. Trace each array to its paper and table. The QMD does not read `Factor-List.xlsx`.
+- Lectures 17 and 18 share `LW_monthly.csv`. Keep one copy and preserve the import options in both decks.
 
-Revealjs output **silently discards** ```` ```{=latex} ```` blocks: there's no error, the content just disappears. The 2026 decks have about 70, mostly `table`/`tabular` blocks (lectures 11–13), theorem/definition environments and `\vspace`. Convert every one. After rendering, `grep -n '{=latex}' lectures/lectureNN/lectureNN.qmd` must return nothing.
+## Find leftover Beamer commands
+
+Revealjs output **silently discards** ```` ```{=latex} ```` blocks and reports no error. The 2026 decks have about 70, mostly `table`/`tabular` blocks (lectures 11–13), theorem/definition environments and `\vspace`. Convert every one. From the repository root, substitute the lecture number and review any matches for leftover Beamer commands.
+
+```sh
+grep -nE '\{=latex\}|\\begin\{(mydef|prop|theorem|table|tabular|itemize|columns)\}|\\(pause|vspace|footnotesize|scriptsize|onslide|only)([^[:alpha:]]|$)' lectures/lectureNN/lectureNN.qmd
+```
 
 ## Construct map
 
@@ -75,36 +74,3 @@ Revealjs output **silently discards** ```` ```{=latex} ```` blocks: there's no e
 | `\label` / `\eqref` | Avoid, or use Quarto's `{#eq-name}` / `@eq-name` |
 | `\emoji{…}` | A Unicode emoji character |
 | `![](x.png){width=80%}` | Keep; add `fig-alt="…"`. Prefer SVG for new figures |
-
-## Code cells
-
-- **Keep the Python cells and their options** (`#| echo`, `#| warning`, …). Figures render as SVG (`fig-format: svg`).
-- **Environment:** the conda env `econometrics_course`, selected through `lectures/_environment.local` (see AGENTS.md). If a deck needs a package the env lacks, ask before installing it, then refresh `environment.yml`.
-- **Paths:** load data by relative path from the deck's folder (`pd.read_csv("LW_monthly.csv")`). Replace 2026 `pyprojroot` paths (they assumed the old repo root) with relative ones.
-- **Network data:** `yfinance` and similar downloads re-run on every render and can break or drift. Prefer saving a CSV next to the deck with a small download script, as Econometrics I does in lecture 8, and ask the user which way to go.
-- **Reproducible randomness:** keep or add `np.random.seed(...)` in any cell that simulates.
-- **Figure style:** follow the figure rules in AGENTS.md's style contract (Arial everywhere, full box, inward ticks, a plain `Source:` line instead of grey captions). Copy Lecture 1's `rcParams` block.
-- **Widgets:** follow AGENTS.md's "Offline decks" rules (`ojs-local.qmd`, no `ojs_define`).
-
-## Fitting the slides
-
-Revealjs text (29px root at 1280×720) takes more room than Beamer at 11–12pt, so a frame that fit in 2026 may overflow now. Fix it in this order:
-
-1. Trim the words.
-2. Split the slide.
-3. Apply a `.scNN` class, going no smaller than `.sc84`.
-
-## Verification checklist
-
-Render cleanly (`rm -rf lectureNN/lectureNN_files && quarto render lectureNN/lectureNN.qmd` from `lectures/`), serve with `python3 -m http.server 8765 --directory lectures`, then check:
-
-- [ ] **No overflow.** With the viewport at 1280×720, this returns `[]` in the browser console:
-      `[...document.querySelectorAll('.reveal .slides section.slide')].filter(s => s.scrollHeight > s.clientHeight + 2).map(s => s.id)`
-- [ ] **No raw LaTeX left.** `grep -nE '\{=latex\}|\\begin\{(mydef|prop|theorem|table|tabular|itemize|columns)\}|\\pause|\\vspace|\\footnotesize|\\scriptsize' lectureNN.qmd` is empty.
-- [ ] **Math renders.** No red MathJax errors; the macros work.
-- [ ] **Citations resolve.** No `?key` placeholders; the References slide lists every cited paper.
-- [ ] **Pauses behave.** Each `. . .` reveals in order, and bullets stay evenly spaced across it.
-- [ ] **Links work.** Go-to buttons, `#/slide-id` links and figures all load.
-- [ ] **Print view works.** `lectureNN.html?print-pdf` shows one slide per page with every fragment visible.
-- [ ] **No `.todo` boxes left**, unless the user knows about them.
-- [ ] **Diff checked against the 2026 PDF.** No slide or result went missing.
