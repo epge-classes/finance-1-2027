@@ -2,7 +2,7 @@
 
 Use [AGENTS.md](AGENTS.md) for repository rules and [finance-slides](.agents/skills/finance-slides/SKILL.md) for deck structure, style and the build workflow. This guide maps the 2026 sources to this year's decks. Paths in the first column are relative to `../finance-1-2026/`. Targets are relative to `lectures/`.
 
-The table inventories the old course. Copy only material actually used in the new deck. Read the original QMD and rendered PDF in place. Never edit or render in the 2026 tree.
+The table inventories the old course. Copy only material actually used in the new deck. Read the original QMD and rendered PDF in place. Never edit or render in the 2026 tree. The 2027 order differs from 2026 in one place: the consumption block (2026 Lectures 5 to 10) comes right after Lecture 3 as Lectures 4 to 9, and the beta representation (2026 Lecture 4) follows it as Lecture 10.
 
 ## Sources
 
@@ -12,13 +12,13 @@ The table inventories the old course. Copy only material actually used in the ne
 | `lecture01/lecture01.qmd` | `lecture01/` | Python cells (21); `data/`, `DP_Returns.png`, `salient_days.png` |
 | `lecture02/lecture02.qmd` | `lecture02/` | Raw LaTeX (5) |
 | `lecture03/lecture03.qmd` | `lecture03/` | Raw LaTeX (10), `mydef`/theorem environments; `chat_gpt_cone.png` |
-| `lecture04/lecture04.qmd` | `lecture04/` | Raw LaTeX (7), `mydef`/`prop` environments, one `\pause` |
-| `lecture05/lecture05.qmd` | `lecture05/` | Raw LaTeX (10); 4 PNGs |
-| `lecture06/lecture06.qmd` | `lecture06/` | 16 PNGs |
-| `lecture07/lecture07.qmd` | `lecture07/` | 10 PNGs |
-| `lecture08/lecture08.qmd` | `lecture08/` | 13 PNGs |
-| `lecture09/lecture09.qmd` | `lecture09/` | Raw LaTeX (5); 4 PNGs (the PDFs in that folder are background reading, not slide assets) |
-| `lecture10/lecture10.qmd` | `lecture10/` | Raw LaTeX (4) |
+| `lecture04/lecture04.qmd` | `lecture10/` | Raw LaTeX (7), `mydef`/`prop` environments, one `\pause` |
+| `lecture05/lecture05.qmd` | `lecture04/` | Raw LaTeX (10); 4 PNGs |
+| `lecture06/lecture06.qmd` | `lecture05/` | 16 PNGs |
+| `lecture07/lecture07.qmd` | `lecture06/` | 10 PNGs |
+| `lecture08/lecture08.qmd` | `lecture07/` | 13 PNGs |
+| `lecture09/lecture09.qmd` | `lecture08/` | Raw LaTeX (5); 4 PNGs (the PDFs in that folder are background reading, not slide assets) |
+| `lecture10/lecture10.qmd` | `lecture09/` | Raw LaTeX (4) |
 | `lecture11/lecture11.qmd` | `lecture11/` | Python cells; raw LaTeX tables (5); `IWM_vs_SPY_data.csv`, 8 PNGs |
 | `lecture12/lecture12.qmd` | `lecture12/` | Python cells; raw LaTeX tables (10); 6 PNGs |
 | `lecture13/lecture13.qmd` | `lecture13/` | Raw LaTeX tables (8) |

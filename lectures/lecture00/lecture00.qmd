@@ -30,9 +30,9 @@ talkdate: "January 2027"
 This is a **foundational** course in Asset Pricing. Topics include:
 
 - No-arbitrage and the stochastic discount factor
-- Linear factor models and beta-representation of asset returns
 - Consumption-based asset pricing and the Equity Premium Puzzle
 - Habit models, long-run risk models, and rare disasters
+- Linear factor models and beta-representation of asset returns
 - The cross-section of returns: CAPM tests, anomalies, and the factor zoo
 - A bit of Machine Learning in Asset Pricing
 - Interest rate models and their term structure

@@ -21,7 +21,49 @@ This is a collection of recommended readings and references.
 - [Hansen and Richard, 1987](https://www.jstor.org/stable/1913601?seq=1)
 - [Hansen and Jagannathan, 1991](https://larspeterhansen.org/wp-content/uploads/2016/11/ImplicationsofSecurityMarketData.pdf)
 
-### Lecture 4: Beta-Representation of Returns and Factor Models
+### Lecture 4: The Equity Premium and Risk-Free Rate Puzzles
+- (C) Chapters 1 and 21
+- (Camp) Chapter 6
+- [Lucas, 1978](http://dx.doi.org/10.2307/1913837)
+- [Mehra and Prescott, 1985](http://dx.doi.org/10.1016/0304-3932(85)90061-3)
+- [Weil, 1989](http://dx.doi.org/10.1016/0304-3932(89)90028-7)
+- [Hansen and Singleton, 1983](https://doi.org/10.1086/261141)
+- [Mankiw and Zeldes, 1991](https://doi.org/10.1016/0304-405X(91)90015-C)
+- [Campbell, 2003](https://doi.org/10.1016/S1574-0102(03)01022-7)
+- [Constantinides and Duffie, 1996](https://doi.org/10.1086/262023)
+- [Jorion and Goetzmann, 1999](https://doi.org/10.1111/0022-1082.00133)
+
+### Lecture 5: Excessive Volatility in Prices and Returns
+- [Shiller, 1981](https://doi.org/10.2307/1802789)
+- [Campbell and Shiller, 1988](https://doi.org/10.2307/2297846)
+- [Campbell, 1991](https://doi.org/10.2307/2938211)
+- [Cochrane, 2011](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.2011.01671.x)
+- [Shiller, 2014](https://doi.org/10.1257/aer.104.8.2486)
+- [De La O and Myers, 2021](https://doi.org/10.1111/jofi.13016)
+
+### Lecture 6: By Force of Habit (Habit Models)
+- [Campbell and Cochrane, 1999](https://doi.org/10.1086/250059)
+- [Menzly, Santos, and Veronesi, 2004](https://doi.org/10.1086/379934)
+- [Wachter, 2006](https://doi.org/10.1016/j.jfineco.2005.02.004)
+- [Verdelhan, 2010](https://doi.org/10.1111/j.1540-6261.2009.01525.x)
+
+### Lecture 7: Rare Disasters and Asset Prices
+- [Rietz, 1988](https://doi.org/10.1086/261527)
+- [Barro, 2006](https://doi.org/10.1162/qjec.121.3.823)
+- [Wachter, 2013](https://doi.org/10.3982/ECTA10105)
+
+### Lecture 8: Risk Aversion vs Intertemporal Substitution
+- [Kreps and Porteus, 1978](http://dx.doi.org/10.2307/1913656)
+- [Epstein and Zin, 1989](https://EconPapers.repec.org/RePEc:ecm:emetrp:v:57:y:1989:i:4:p:937-69)
+- [Epstein and Zin, 1991](https://www.journals.uchicago.edu/doi/10.1086/261750)
+- [Weil, 1989](http://dx.doi.org/10.1016/0304-3932(89)90028-7)
+
+### Lecture 9: Long-Run Risks
+- (Camp) - Chapter 6
+- [Bansal and Yaron, 2004](https://doi.org/10.1111/j.1540-6261.2004.00670.x)
+- [Hall, 1988](https://doi.org/10.1086/261539)
+
+### Lecture 10: Beta-Representation of Returns and Factor Models
 - (C) Chapters 6, 7, and 9
 - [Ross, 1976](http://dx.doi.org/10.1016/0022-0531(76)90046-6)
 - [Huberman, 1982](http://dx.doi.org/10.1016/0022-0531(82)90098-9)
@@ -30,41 +72,6 @@ This is a collection of recommended readings and references.
 - [Connor and Korajczyk, 1995](http://dx.doi.org/10.1016/S0927-0507(05)80048-9)
 - [Bai and Ng, 2002](http://dx.doi.org/10.1111/1468-0262.00273)
 - [DeMiguel et al., 2023](https://doi.org/10.1016/j.jfineco.2023.103737)
-
-### Lecture 5: The Equity Premium and Risk-Free Rate Puzzles
-- [Lucas, 1978](http://dx.doi.org/10.2307/1913837)
-- [Mehra and Prescott, 1985](http://dx.doi.org/10.1016/0304-3932(85)90061-3)
-- [Weil, 1989](http://dx.doi.org/10.1016/0304-3932(89)90028-7)
-
-### Lecture 6: Excessive Volatility in Prices and Returns
-- [Shiller, 1981](https://doi.org/10.2307/1802789)
-- [Campbell and Shiller, 1988](https://doi.org/10.2307/2297846)
-- [Campbell, 1991](https://doi.org/10.2307/2938211)
-- [Cochrane, 2011](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.2011.01671.x)
-- [Shiller, 2014](https://doi.org/10.1257/aer.104.8.2486)
-- [De La O and Myers, 2021](https://doi.org/10.1111/jofi.13016)
-
-### Lecture 7: By Force of Habit (Habit Models)
-- [Campbell and Cochrane, 1999](https://doi.org/10.1086/250059)
-- [Menzly, Santos, and Veronesi, 2004](https://doi.org/10.1086/379934)
-- [Wachter, 2006](https://doi.org/10.1016/j.jfineco.2005.02.004)
-- [Verdelhan, 2010](https://doi.org/10.1111/j.1540-6261.2009.01525.x)
-
-### Lecture 8: Rare Disasters and Asset Prices
-- [Rietz, 1988](https://doi.org/10.1086/261527)
-- [Barro, 2006](https://doi.org/10.1162/qjec.121.3.823)
-- [Wachter, 2013](https://doi.org/10.3982/ECTA10105)
-
-### Lecture 9: Risk Aversion vs Intertemporal Substitution
-- [Kreps and Porteus, 1978](http://dx.doi.org/10.2307/1913656)
-- [Epstein and Zin, 1989](https://EconPapers.repec.org/RePEc:ecm:emetrp:v:57:y:1989:i:4:p:937-69)
-- [Epstein and Zin, 1991](https://www.journals.uchicago.edu/doi/10.1086/261750)
-- [Weil, 1989](http://dx.doi.org/10.1016/0304-3932(89)90028-7)
-
-### Lecture 10: Long-Run Risks
-- (Camp) - Chapter 6
-- [Bansal and Yaron, 2004](https://doi.org/10.1111/j.1540-6261.2004.00670.x)
-- [Hall, 1988](https://doi.org/10.1086/261539)
 
 ### Lecture 11: Early CAPM Tests and First Cracks
 - [Sharpe, 1964](https://doi.org/10.1111/j.1540-6261.1964.tb02865.x)

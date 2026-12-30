@@ -15,7 +15,7 @@ If your tool does not discover a skill, open its linked `SKILL.md` directly. Pat
 - [Proposal and peer review](Instructions_Research_Proposal.md) and [paper presentation](Instructions_Paper_Presentation.md) instructions govern the assignments. Link to them elsewhere so requirements stay consistent.
 - [Topics.md](Topics.md) holds the tentative reading list. Keep the `### Lecture N: Title` headings and concise bullets. Preserve older entries. Use plain text and Markdown links in course documents.
 - `lectures/` is both the Quarto project and the published site root. The landing page is `index.qmd`. Decks use `lectureNN/lectureNN.qmd` with two digits from 00 through 18. Shared resources live in `_quarto.yml`, `_theme/`, `_libs/` and `asset_pricing_references.bib`.
-- Lecture 00 illustrates logistics, 01 empirical work, 02 Observable JavaScript widgets and 03 proofs. Lecture 03 reads five CSVs from `lectures/lecture01/data/`. Rebuild affected decks when changing shared inputs.
+- Lecture 00 illustrates logistics, 01 empirical work, 02 Observable JavaScript widgets and 03 proofs. Lecture 03 reads five CSVs from `lectures/lecture01/data/`, and Lecture 04 reads four of them plus three of its own in `lectures/lecture04/data/`. Rebuild affected decks when changing shared inputs.
 
 ## Scientific integrity
 
