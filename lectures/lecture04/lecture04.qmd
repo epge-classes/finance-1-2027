@@ -1,0 +1,1078 @@
+---
+title: "Lecture 4: The Equity Premium and Risk-Free Rate Puzzles"
+talkdate: "January 2027"
+bibliography: ../asset_pricing_references.bib
+jupyter: python3
+---
+
+```{python}
+#| include: false
+# Data: this deck reads the CSVs that Lecture 1's download_*.py scripts saved in ../lecture01/data
+# and the three that download_brazil_macro.py saved in data/. It never touches the network.
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter
+
+blue, orange, slate, green, red, grey = "#0072BC", "#EB811B", "#2D3E50", "#2E7D32", "#C62828", "#9AA5B1"
+
+plt.rcParams.update({
+    "font.family": "Arial", "font.size": 13, "axes.labelsize": 13, "axes.titlesize": 14,
+    "axes.titlecolor": slate, "xtick.labelsize": 12, "ytick.labelsize": 12,
+    "legend.fontsize": 12, "legend.frameon": False,
+    "axes.spines.top": True, "axes.spines.right": True, "axes.linewidth": 0.9,
+    "xtick.direction": "in", "ytick.direction": "in", "xtick.top": True, "ytick.right": True,
+    "mathtext.fontset": "custom", "mathtext.rm": "Arial", "mathtext.it": "Arial:italic",
+    "mathtext.bf": "Arial:bold", "mathtext.sf": "Arial",
+    "axes.grid": True, "grid.alpha": 0.25, "axes.axisbelow": True,
+    "lines.linewidth": 2.0, "figure.dpi": 200,
+})
+
+
+def load(name, folder="../lecture01/data"):
+    return pd.read_csv(f"{folder}/{name}", parse_dates=["date"], index_col="date")
+
+
+def pct(x, d=1):
+    return f"{100 * x:.{d}f}%".replace("-", "−")
+
+
+def num(x, d=2):
+    return f"{x:.{d}f}".replace("-", "−")
+
+
+def q4_growth(level):
+    """Log growth from one fourth quarter to the next, indexed by year."""
+    g = np.log(level[level.index.month == 10]).diff()
+    g.index = g.index.year
+    return g.dropna()
+
+
+# ---- United States: Lecture 1's files and definitions ----
+ff3m, fred_m, fred_q, br = load("ff3_monthly.csv"), load("fred_monthly.csv"), load("fred_quarterly.csv"), load("brazil_daily.csv")
+us_m = ff3m.mkt_rf + ff3m.rf
+full_years = ff3m.groupby(ff3m.index.year).size().loc[lambda n: n == 12].index
+us_stock = (1 + us_m).groupby(us_m.index.year).prod().loc[full_years] - 1
+us_bill = (1 + ff3m.rf).groupby(ff3m.index.year).prod().loc[full_years] - 1
+cpi_dec = fred_m.cpi.dropna()
+us_infl = np.log(cpi_dec[cpi_dec.index.month == 12]).diff()      # December to December
+us_infl.index = us_infl.index.year
+us_dc = q4_growth(fred_q.real_pce_pc.dropna())
+
+# ---- Brazil: Lecture 1's Ibovespa and CDI, plus this lecture's three files ----
+ibov = br.ibov.dropna()
+cdi = (br.cdi_daily_pct / 100).dropna()
+br_years = range(1995, min(ibov.index.max().year, cdi.index.max().year))
+br_stock = ibov.groupby(ibov.index.year).last().pct_change().loc[br_years]
+br_bill = ((1 + cdi).groupby(cdi.index.year).prod() - 1).loc[br_years]
+ipca = np.log1p(load("brazil_ipca_monthly.csv", "data").ipca_pct / 100)
+months = ipca.groupby(ipca.index.year).size()
+br_infl = ipca.groupby(ipca.index.year).sum().loc[months[months == 12].index]   # December to December
+br_pop = load("brazil_population_annual.csv", "data").population
+br_pop.index = br_pop.index.year
+br_dc = q4_growth(load("brazil_consumption_quarterly.csv", "data").hh_consumption_index) - np.log(br_pop).diff()
+
+
+def moments(stock, bill, infl, dc):
+    """Annual real log returns and per capita consumption growth over the years that have all four series."""
+    yrs = stock.index.intersection(bill.index).intersection(infl.dropna().index).intersection(dc.dropna().index)
+    rs, rb, c = (np.log1p(stock) - infl).loc[yrs], (np.log1p(bill) - infl).loc[yrs], dc.loc[yrs]
+    er = rs - rb                                             # log excess return
+    m = dict(y0=int(yrs.min()), y1=int(yrs.max()), T=len(yrs), g=c.mean(), sc=c.std(), rf=rb.mean(), s_rf=rb.std(),
+             er=er.mean(), s_er=er.std(), se=er.std() / np.sqrt(len(yrs)), rho=er.corr(c), cov=er.cov(c))
+    m["prem"] = m["er"] + 0.5 * m["s_er"] ** 2               # Jensen-adjusted premium: the left side of the formula
+    m["g_one"] = m["prem"] / (m["s_er"] * m["sc"])           # gamma needed if the correlation were one
+    m["g_cov"] = m["prem"] / m["cov"]                        # gamma needed with the sample covariance
+    return m
+
+
+us, bz = moments(us_stock, us_bill, us_infl, us_dc), moments(br_stock, br_bill, br_infl, br_dc)
+BETA = 0.99
+
+
+def rf_model(m, gam, beta=BETA):
+    return -np.log(beta) + gam * m["g"] - 0.5 * gam ** 2 * m["sc"] ** 2
+
+
+g1, g2 = round(us["g_one"]), round(us["g_cov"])
+rf_g1, rf_g2 = rf_model(us, us["g_one"]), rf_model(us, us["g_cov"])
+g_peak = us["g"] / us["sc"] ** 2
+lo, hi = us["prem"] - 1.96 * us["se"], us["prem"] + 1.96 * us["se"]
+
+
+def ce(gam, low=50.0, high=100.0):
+    """Certainty equivalent of a 50/50 gamble between `low` and `high` under power utility."""
+    if gam == 1:
+        return float(np.sqrt(low * high))
+    return float((0.5 * low ** (1 - gam) + 0.5 * high ** (1 - gam)) ** (1 / (1 - gam)))
+
+
+# ---- Figures ----
+GMAX = 120
+gam_grid = np.linspace(0, GMAX, 601)
+
+
+def premium_fig(step):
+    """Premium the model delivers against gamma: data band, then correlation one, then the sample covariance."""
+    a1, a2 = (1.0 if step >= 1 else 0.0), (1.0 if step >= 2 else 0.0)
+    fig, ax = plt.subplots(figsize=(11, 3.2))
+    ax.axhspan(lo, hi, color=orange, alpha=0.13, lw=0)
+    ax.axhline(us["prem"], color=orange, lw=2.2)
+    ax.text(GMAX - 2, us["prem"] + 0.004, f"Data: {pct(us['prem'])}", color=orange, fontweight="bold", ha="right", va="bottom")
+    ax.text(GMAX - 2, lo + 0.004, "Rough 95% interval", color=orange, ha="right", va="bottom")
+    ax.plot(gam_grid, gam_grid * us["s_er"] * us["sc"], color=slate, lw=2.4, alpha=a1)
+    ax.plot(us["g_one"], us["prem"], "o", color=slate, ms=8, alpha=a1)
+    ax.text(us["g_one"] - 2, us["prem"] + 0.030, f"Correlation of one\n$\\gamma$ = {g1}", color=slate, fontweight="bold", ha="right", va="center", alpha=a1)
+    ax.plot(gam_grid, gam_grid * us["cov"], color=blue, lw=2.4, alpha=a2)
+    ax.plot(us["g_cov"], us["prem"], "o", color=blue, ms=8, alpha=a2)
+    ax.text(us["g_cov"] + 1.5, us["prem"] - 0.030, f"Correlation in the data\n$\\gamma$ = {g2}", color=blue, fontweight="bold", ha="left", va="center", alpha=a2)
+    ax.set_xlim(0, GMAX)
+    ax.set_ylim(0, 0.16)
+    ax.set_yticks(np.arange(0, 0.161, 0.04))
+    ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    ax.set_xlabel(r"Risk aversion $\gamma$")
+    ax.set_ylabel("Equity premium, per year")
+    fig.tight_layout()
+
+
+def rf_fig(step):
+    """Risk-free rate against gamma: the growth term alone, then the full formula."""
+    a = 1.0 if step >= 1 else 0.0
+    fig, ax = plt.subplots(figsize=(11, 3.7))
+    ax.axhline(us["rf"], color=orange, lw=2.2)
+    ax.text(60, us["rf"] + 0.02, f"Data: {pct(us['rf'])}", color=orange, fontweight="bold", ha="center", va="bottom")
+    ax.plot(gam_grid, -np.log(BETA) + gam_grid * us["g"], color=slate, lw=2.0, ls="--")
+    ax.text(31, 0.84, "Growth term only", color=slate, fontweight="bold", ha="right", va="center")
+    ax.plot(gam_grid, rf_model(us, gam_grid), color=blue, lw=2.6, alpha=a)
+    for gam, val, dx, dy, ha in [(us["g_one"], rf_g1, 3, -0.07, "left"), (us["g_cov"], rf_g2, 0, 0.09, "center")]:
+        ax.plot(gam, val, "o", color=blue, ms=8, alpha=a)
+        ax.text(gam + dx, val + dy, f"$\\gamma$ = {round(gam)}: {pct(val, 0)}", color=blue, fontweight="bold", ha=ha, va="center", alpha=a)
+    ax.set_xlim(0, GMAX)
+    ax.set_ylim(-0.10, 1.0)
+    ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    ax.set_xlabel(r"Risk aversion $\gamma$")
+    ax.set_ylabel("Real risk-free rate, per year")
+    fig.tight_layout()
+
+
+# ---- Mehra-Prescott economy in Python: only for the two numbers the bullets quote. The widget has its own copy ----
+def mp_solve(gam, beta, mu=0.018, delta=0.036, phi=0.43):
+    """Average net risk-free rate, average premium and price-dividend ratios by state; None if prices are infinite."""
+    lam = np.array([1 + mu + delta, 1 + mu - delta])
+    Phi = np.array([[phi, 1 - phi], [1 - phi, phi]])
+    A = beta * Phi * lam ** (1 - gam)
+    if np.max(np.abs(np.linalg.eigvals(A))) >= 1:
+        return None
+    f = np.linalg.solve(np.eye(2) - A, A @ np.ones(2))
+    Rf = 1 / (beta * Phi @ lam ** (-gam))
+    R = lam[None, :] * (f[None, :] + 1) / f[:, None]
+    return Rf.mean() - 1, (Phi * R).sum(1).mean() - Rf.mean(), f
+
+
+# Largest premium with gamma <= 10, beta < 1 and a risk-free rate of at most 4%. It sits on the edge beta -> 1
+mp_edge = [mp_solve(gam, 0.9999) for gam in np.linspace(1.0, 10.0, 1801)]
+mp_max = max(prem for rf, prem, f in mp_edge if rf <= 0.04)
+mp_pd = mp_solve(2, 0.99)[2]
+
+# ---- Strings for the slides ----
+sr_last = num(((us_stock - us_bill) / np.exp(us_infl)).loc[us["y0"]:us["y1"]].pipe(lambda x: x.mean() / x.std()))
+us_span, bz_span = f"{us['y0']}–{us['y1']}", f"{bz['y0']}–{bz['y1']}"
+g_lo = round(lo / us["cov"])
+bz_gam = float(np.roots([0.5 * bz["sc"] ** 2, -bz["g"], bz["rf"] + np.log(BETA)]).min())
+bz_lo, bz_hi = bz["prem"] - 1.96 * bz["se"], bz["prem"] + 1.96 * bz["se"]
+
+
+s_prem, s_rf, s_g, s_sc, s_var_c = pct(us["prem"]), pct(us["rf"]), pct(us["g"]), pct(us["sc"]), pct(us["sc"] ** 2, 2)
+s_rf_g1, s_rf_g2, s_peak = pct(rf_g1, 0), pct(rf_g2, 0), round(g_peak)
+s_mp_max, s_pd_hi, s_pd_lo = pct(mp_max, 2), num(mp_pd[0], 1), num(mp_pd[1], 1)
+s_bz_gam, s_bz_fit, s_bz_rf = round(bz_gam), pct(bz_gam * bz["cov"]), pct(bz["rf"])
+s_bz_lo, s_bz_hi, bz_T = pct(bz_lo, 0), pct(bz_hi, 0), bz["T"]
+```
+
+## Intro
+
+- @Lucas1978 set the stage for modern consumption-based asset pricing
+- Lucas changed asset pricing exactly like [Jimi Hendrix](https://www.youtube.com/watch?v=qFfnlYbFEiE) changed how we play the guitar!
+- Elegant framework, simple elements, but powerful insights with technical precision
+
+. . .
+
+**Then the 80s:** Guns N' Roses release [Appetite for Destruction](https://open.spotify.com/album/28yHV3Gdg30AiB8h8em1eW)
+
+:::: {.columns}
+
+::: {.column width="76%"}
+- Equity premium puzzle: a Lucas economy cannot fit stock returns
+- Risk-free rate puzzle: fit stocks, and interest rates explode
+- Volatility puzzle: returns move far more than consumption
+- Where is your Asset Pricing God now, huh?
+:::
+
+::: {.column width="24%"}
+![](appetite_for_destruction.png){width="82%" fig-alt="Cover of the Guns N' Roses album Appetite for Destruction"}
+:::
+
+::::
+
+## Flight Plan
+
+- From one investor's marginal utility to aggregate consumption growth
+- A lognormal toolkit: the risk-free rate, risk premia and Sharpe ratios in three formulas
+- The equity premium puzzle in the data
+- The Mehra-Prescott economy: setup, solution and calibration
+- The risk-free rate puzzle
+- Other countries, and the ways out
+
+# From Marginal Utility to Consumption Growth {visibility="uncounted"}
+
+## Two Open Questions
+
+- We met $m_{t+1} = \beta\, \frac{u'(c_{t+1})}{u'(c_t)}$ for _one_ investor. Whose consumption is it?
+- Last class: real US returns need $\sigma(m)/\E[m] \geq$ `{python} sr_last`
+- Real consumption growth per capita has a volatility of `{python} s_sc`
+
+. . .
+
+- Today we put a utility function inside $m$ and take it to the data
+- How risk averse must investors be? And what happens to interest rates?
+
+::: {.btnbar}
+[Risk sharing](../lecture02/lecture02.html#/risk-sharing){.gotobtn target="_blank"} [Last class's bound](../lecture03/lecture03.html#/what-do-we-learn-from-the-frontier){.gotobtn target="_blank"}
+:::
+
+## One SDF, Aggregate Consumption {.tightmath}
+
+- Complete markets, common probabilities, interior choices. For every investor $i$:
+
+$$
+\beta_i\, \frac{u_i'(c^i_{t+1})}{u_i'(c^i_t)} = m_{t+1}
+$$
+
+. . .
+
+- Give everyone the same $\beta$ and the same marginal utility, $u'(c) = c^{-\gamma}$:
+
+$$
+\left(\frac{c^i_{t+1}}{c^i_t}\right)^{-\gamma} = \frac{m_{t+1}}{\beta} \qquad \text{for every } i
+$$
+
+. . .
+
+- Everyone's consumption grows at the same rate, state by state
+- [Exercise: show that this rate is the growth of aggregate consumption, $C_t \equiv \sum_i c^i_t$]{.alert}
+- One _representative investor_ who eats $C_t$ prices every asset
+
+## Power Utility
+
+$$
+u(C) = \frac{C^{1-\gamma}}{1-\gamma} \quad \text{for } \gamma > 0,\ \gamma \neq 1, \qquad u(C) = \log C \quad \text{for } \gamma = 1
+$$
+
+- Relative risk aversion is constant: $-C\,u''(C)/u'(C) = \gamma$
+- Marginal utility is $u'(C) = C^{-\gamma}$, so the SDF depends on consumption _growth_ only:
+
+$$
+m_{t+1} = \beta \left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}
+$$
+
+. . .
+
+- Back to "$m$ high $\iff$ low consumption growth"
+- Consumption has a trend. Interest rates do not. Which utility functions can live with both?
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# The Lognormal Toolkit {visibility="uncounted"}
+
+## Levels and Logs
+
+- From now on, capital letters are levels and small letters are logs:
+
+$$
+c_t \equiv \log C_t, \qquad \Delta c_{t+1} \equiv c_{t+1} - c_t, \qquad r_{i,t+1} \equiv \log R_{i,t+1}, \qquad r_{f,t} \equiv \log R_{f,t}
+$$
+
+. . .
+
+- With power utility the log of the SDF is linear in consumption growth:
+
+$$
+\log m_{t+1} = \log \beta - \gamma\, \Delta c_{t+1}
+$$
+
+. . .
+
+- Pricing needs $\E_t[m_{t+1}] = \E_t\left[e^{\log m_{t+1}}\right]$: the expectation of an exponential
+- One lemma handles it. We will use it again and again
+
+## A Quick Math Lemma
+
+- If $X$ is normal, then **exactly**
+
+$$
+\log \E\left[e^X\right] = \E[X] + \tfrac{1}{2} \Var(X)
+$$
+
+- For any other distribution, this is a second-order approximation. Let's see why
+
+. . .
+
+- Moment generating function: $M_X(t) \equiv \E\left[e^{tX}\right]$, finite on an interval around $[0, 1]$
+- Cumulant generating function: $K_X(t) \equiv \log M_X(t)$
+- We want $K_X(1)$
+
+## Mr. Taylor to the Rescue {.tightmath}
+
+- Expand $K_X$ around $t = 0$, evaluate at $t = 1$:
+
+$$
+K_X(1) = K_X(0) + K_X'(0) + \tfrac{1}{2} K_X''(0) + \tfrac{1}{6} K_X'''(0) + \cdots
+$$
+
+- $K_X(0) = 0$ and $M_X^{(n)}(0) = \E[X^n]$:
+
+$$
+\begin{aligned}
+K_X'(t) &= \frac{M_X'(t)}{M_X(t)} &&\implies K_X'(0) = \E[X] \\
+K_X''(t) &= \frac{M_X''(t)\, M_X(t) - M_X'(t)^2}{M_X(t)^2} &&\implies K_X''(0) = \Var(X)
+\end{aligned}
+$$
+
+. . .
+
+- Normal $X$: $K_X(t) = t\,\E[X] + \tfrac{1}{2} t^2\, \Var(X)$, exactly
+- Otherwise we drop $K_X'''(0) = \E\left[(X - \E[X])^3\right]$ and higher terms
+- [Exercise: which kinds of risk does the approximation ignore?]{.alert}
+
+## The Risk-Free Rate {.tightmath}
+
+- Assume $\Delta c_{t+1}$ is normal given what we know at $t$. Then so is $\log m_{t+1}$
+- A sure payoff of one costs $1/R_{f,t} = \E_t[m_{t+1}]$. Take logs and use the lemma:
+
+$$
+-r_{f,t} = \log \E_t\left[e^{\log m_{t+1}}\right] = \E_t[\log m_{t+1}] + \tfrac{1}{2} \Var_t(\log m_{t+1})
+$$
+
+. . .
+
+- Plug in $\log m_{t+1} = \log \beta - \gamma\, \Delta c_{t+1}$:
+
+$$
+\boxed{r_{f,t} = -\log \beta + \gamma\, \E_t[\Delta c_{t+1}] - \tfrac{1}{2} \gamma^2\, \Var_t(\Delta c_{t+1})}
+$$
+
+## Three Forces in the Risk-Free Rate
+
+$$
+r_{f,t} = \underbrace{-\log \beta}_{\text{impatience}} + \underbrace{\gamma\, \E_t[\Delta c_{t+1}]}_{\text{substitution}} - \underbrace{\tfrac{1}{2} \gamma^2\, \Var_t(\Delta c_{t+1})}_{\text{precaution}}
+$$
+
+- **Impatience:** she prefers to consume today, so saving must pay
+- **Substitution:** she expects to be richer tomorrow and wants to borrow. The rate rises
+- **Precaution:** tomorrow is uncertain, so she wants to save. The rate falls
+
+. . .
+
+- $\gamma$ scales the second force and the third. What's the intuition?
+- Which one wins when $\gamma$ rises?
+
+## The Risk Premium: Setup {.tightmath}
+
+- Take any asset $i$. Assume $(\Delta c_{t+1},\, r_{i,t+1})$ are jointly normal given what we know at $t$
+- Its pricing equation, written with logs:
+
+$$
+1 = \E_t[m_{t+1}\, R_{i,t+1}] = \E_t\left[e^{\log m_{t+1} + r_{i,t+1}}\right]
+$$
+
+. . .
+
+- The exponent is normal. Take logs and use the lemma:
+
+$$
+0 = \E_t[\log m_{t+1}] + \E_t[r_{i,t+1}] + \tfrac{1}{2} \Var_t(\log m_{t+1} + r_{i,t+1})
+$$
+
+## The Risk Premium: Two Equations {.tightmath}
+
+- Open the variance of the sum:
+
+::: {.eqfit}
+$$
+0 = \E_t[\log m_{t+1}] + \E_t[r_{i,t+1}] + \tfrac{1}{2} \Var_t(\log m_{t+1}) + \tfrac{1}{2} \Var_t(r_{i,t+1}) + \Cov_t(\log m_{t+1},\, r_{i,t+1})
+$$
+:::
+
+. . .
+
+- The risk-free asset has no variance and no covariance:
+
+$$
+0 = \E_t[\log m_{t+1}] + r_{f,t} + \tfrac{1}{2} \Var_t(\log m_{t+1})
+$$
+
+## The Risk Premium: Result {.tightmath}
+
+- Subtract the risk-free asset's equation from the one for asset $i$:
+
+$$
+\E_t[r_{i,t+1}] - r_{f,t} + \tfrac{1}{2} \Var_t(r_{i,t+1}) = -\Cov_t(\log m_{t+1},\, r_{i,t+1})
+$$
+
+. . .
+
+- This holds for _any_ lognormal SDF. With power utility:
+
+$$
+\boxed{\E_t[r_{i,t+1}] - r_{f,t} + \tfrac{1}{2} \Var_t(r_{i,t+1}) = \gamma\, \Cov_t(\Delta c_{t+1},\, r_{i,t+1})}
+$$
+
+. . .
+
+- [Exercise: show that the left side is $\log\left(\E_t[R_{i,t+1}] / R_{f,t}\right)$. What is the variance term doing there?]{.alert}
+
+## The Sharpe Ratio {.tightmath}
+
+- Conditional volatilities $\sigma_c$ and $\sigma_i$, correlation $\rho_{ic}$:
+
+$$
+\frac{\E_t[r_{i,t+1}] - r_{f,t} + \tfrac{1}{2} \sigma_i^2}{\sigma_i} = \gamma\, \sigma_c\, \rho_{ic} \leq \gamma\, \sigma_c
+$$
+
+. . .
+
+- Compare with last class's bound. For this SDF:
+
+$$
+\frac{\sigma_t(m_{t+1})}{\E_t[m_{t+1}]} = \sqrt{e^{\gamma^2 \sigma_c^2} - 1} \approx \gamma\, \sigma_c
+$$
+
+- [Exercise: prove the equality. Tip: apply the lemma to $2 \log m_{t+1}$]{.alert}
+
+. . .
+
+- The best Sharpe ratio: risk aversion times the volatility of consumption growth
+
+## Three Formulas to Keep
+
+::: {.thm .takeaway}
+::: {.thmhead}
+Power utility and lognormal consumption growth
+:::
+$$
+\begin{aligned}
+& r_{f,t} = -\log \beta + \gamma\, \E_t[\Delta c_{t+1}] - \tfrac{1}{2} \gamma^2 \sigma_c^2 \\[0.5em]
+& \E_t[r_{i,t+1}] - r_{f,t} + \tfrac{1}{2} \sigma_i^2 = \gamma\, \sigma_{ic}, \qquad \sigma_{ic} \equiv \Cov_t(\Delta c_{t+1},\, r_{i,t+1}) \\[0.5em]
+& \text{maximum Sharpe ratio} \approx \gamma\, \sigma_c
+\end{aligned}
+$$
+:::
+
+- What we assumed: a representative investor, power utility, conditional joint normality
+- Two free parameters, $\beta$ and $\gamma$. Everything else can be measured
+- @HansenSingleton1983 took these restrictions to the data
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# The Equity Premium Puzzle {visibility="uncounted"}
+
+## What the Formulas Need to Match
+
+```{=html}
+<style>
+/* A two-column table: larger type, columns close together */
+.reveal .pairtable table { width: auto; font-size: 0.92em; }
+.reveal .pairtable table thead th:first-child { width: auto; }
+.reveal .pairtable table th, .reveal .pairtable table td { white-space: nowrap; padding-left: 0.7em; padding-right: 0.7em; }
+</style>
+```
+
+::: {.pairtable}
+```{python}
+#| output: asis
+rows = [("Stocks minus bills, mean", pct(us["er"])), ("Stocks minus bills, volatility", pct(us["s_er"])),
+        ("Premium with the Jensen term", pct(us["prem"])), ("Real bill return, mean", pct(us["rf"])),
+        ("Consumption growth, mean", pct(us["g"])), ("Consumption growth, volatility", pct(us["sc"])),
+        ("Correlation of stocks and consumption growth", num(us["rho"]))]
+print(pd.DataFrame(rows, columns=[f"United States, {us_span}", "Per year"]).to_markdown(
+    index=False, disable_numparse=True, colalign=["left", "right"]))
+```
+:::
+
+- Annual log returns. Consumption: real spending per capita, Q4 to Q4
+- Is this a risky economy?
+
+::: {.btnbar}
+[The figure from our first class](../lecture01/lecture01.html#/consumption-is-smooth-stocks-are-not){.gotobtn target="_blank"}
+:::
+
+Source: Ken French and FRED, `{python} us_span`
+
+## How Much Risk Aversion Do We Need? {.tightmath}
+
+$$
+\gamma = \frac{\E[r_i - r_f] + \tfrac{1}{2} \sigma_i^2}{\rho_{ic}\, \sigma_c\, \sigma_i}
+$$
+
+:::: {.r-stack}
+```{python}
+#| fig-align: center
+#| fig-alt: "Equity premium against risk aversion from 0 to 120. A horizontal line marks the premium in the data, 8.5 percent, inside a shaded band from about 5 to 12 percent."
+premium_fig(0)
+```
+
+::: {.fragment fragment-index=1}
+```{python}
+#| fig-align: center
+#| fig-alt: "Same chart with a line for the premium the model delivers if stocks and consumption growth were perfectly correlated. It reaches the data at a risk aversion of 26."
+premium_fig(1)
+```
+:::
+
+::: {.fragment fragment-index=2}
+```{python}
+#| fig-align: center
+#| fig-alt: "Same chart with a flatter line that uses the correlation in the data. It reaches the data at a risk aversion of 71."
+premium_fig(2)
+```
+:::
+::::
+
+::: {.fragment fragment-index=1}
+- Even if stocks and consumption moved one for one: $\gamma =$ `{python} g1`
+:::
+
+::: {.fragment fragment-index=2}
+- With the correlation in the data: $\gamma =$ `{python} g2`. At the bottom of the band: `{python} g_lo`
+:::
+
+Source: Ken French and FRED, `{python} us_span`
+
+## What Does That Much Risk Aversion Mean?
+
+- A coin flip sets your consumption for good: 50 thousand a year, or 100 thousand
+- What sure amount would you take instead?
+
+. . .
+
+```{python}
+#| output: asis
+gams = [1, 2, 5, 10, g1, g2]
+print(pd.DataFrame([["Sure amount, in thousands"] + [num(ce(x), 1) for x in gams]],
+                   columns=["Risk aversion"] + [str(x) for x in gams]).to_markdown(
+    index=False, disable_numparse=True, colalign=["left"] + ["center"] * len(gams)))
+```
+
+- [Exercise: derive these numbers]{.alert}
+
+. . .
+
+- @Mehra1985 take $\gamma \leq 10$ as the range the evidence allows
+- [The gamble follows @MankiwZeldes1991]{.todo}
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# The Mehra-Prescott Economy {visibility="uncounted"}
+
+## From a Formula to an Economy
+
+- So far we took consumption and returns from the data, one formula at a time
+- @Mehra1985 close the model: one tree and one investor, as in @Lucas1978
+- Consumption growth is the only primitive. Returns come out of the model
+
+. . .
+
+- In a standard general equilibrium economy, how large can the equity premium be?
+- And what does the risk-free rate look like in that same economy?
+
+## The Mehra-Prescott Economy {.tightmath}
+
+- A representative investor with power utility and $\beta \in (0, 1)$:
+
+$$
+\E_0\left[\sum_{t=0}^\infty \beta^t\, \frac{C_t^{1-\gamma}}{1-\gamma}\right]
+$$
+
+. . .
+
+- One tree, in unit supply. Its perishable dividend grows at a random rate:
+
+$$
+D_{t+1} = G_{t+1}\, D_t, \qquad G_{t+1} \in \{\lambda_1, \ldots, \lambda_n\}
+$$
+
+- Growth follows an ergodic Markov chain: $\Pr\left(G_{t+1} = \lambda_j \mid G_t = \lambda_i\right) = \phi_{ij}$
+
+. . .
+
+- @Lucas1978 put the chain on the dividend's _level_. Why move it to growth?
+
+## The Household Problem {.tightmath}
+
+- She chooses consumption $C_t$, shares of the tree $\theta_{t+1}$ and one-period bonds $B_{t+1}$
+- The tree costs $P_t$. A bond that pays one unit tomorrow costs $1/R_{f,t}$
+
+$$
+\begin{aligned}
+\max_{\{C_t,\, \theta_{t+1},\, B_{t+1}\}_{t \ge 0}} \quad & \E_0\left[\sum_{t=0}^\infty \beta^t\, \frac{C_t^{1-\gamma}}{1-\gamma}\right] \\
+\text{s.t.} \quad & C_t + P_t\, \theta_{t+1} + \frac{B_{t+1}}{R_{f,t}} \leq (P_t + D_t)\, \theta_t + B_t \quad \text{for all } t
+\end{aligned}
+$$
+
+. . .
+
+- Her state: holdings $(\theta_t, B_t)$, the dividend $D_t$ and the growth state $G_t$
+- Markets clear: $\theta_t = 1$ and $B_t = 0$, so $C_t = D_t$
+
+## The First-Order Conditions {.tightmath}
+
+- Let $\beta^t \Lambda_t$ be the multiplier on the budget constraint of date $t$:
+
+$$
+C_t^{-\gamma} = \Lambda_t, \qquad \frac{\Lambda_t}{R_{f,t}} = \beta\, \E_t[\Lambda_{t+1}], \qquad \Lambda_t\, P_t = \beta\, \E_t\left[\Lambda_{t+1} (P_{t+1} + D_{t+1})\right]
+$$
+
+. . .
+
+- Define the SDF, $m_{t+1} \equiv \beta\, \frac{\Lambda_{t+1}}{\Lambda_t} = \beta \left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}$:
+
+$$
+\E_t[m_{t+1}]\, R_{f,t} = 1, \qquad \E_t[m_{t+1}\, R_{t+1}] = 1 \quad \text{with} \quad R_{t+1} \equiv \frac{P_{t+1} + D_{t+1}}{P_t}
+$$
+
+- These equations are no surprise if you got this far in the class
+
+## Pricing the Tree {.tightmath}
+
+- Iterate the equation for the tree forward and rule out bubbles:
+
+$$
+P_t = \E_t\left[\sum_{j=1}^\infty \beta^j \left(\frac{C_{t+j}}{C_t}\right)^{-\gamma} D_{t+j}\right]
+$$
+
+. . .
+
+- Markets clear, so $C_t = D_t$:
+
+$$
+\frac{P_t}{D_t} = \E_t\left[\sum_{j=1}^\infty \beta^j \left(\frac{D_{t+j}}{D_t}\right)^{1-\gamma}\right]
+$$
+
+. . .
+
+- Only future growth rates appear, and growth is Markov. So $P_t / D_t = f(G_t)$
+- With $n$ states there are $n$ unknowns: $f_i \equiv f(\lambda_i)$
+- [Exercise: show that $P_t / D_t = \beta / (1 - \beta)$ in every state when $\gamma = 1$]{.alert}
+
+## Solving a Linear System {.tightmath}
+
+- Divide $P_t = \E_t[m_{t+1}(P_{t+1} + D_{t+1})]$ by $D_t$:
+
+$$
+f_i = \beta \sum_{j=1}^n \phi_{ij}\, \lambda_j^{1-\gamma}\, (f_j + 1), \qquad i = 1, \ldots, n
+$$
+
+. . .
+
+- Stack $F \equiv (f_1, \ldots, f_n)^\top$. Let $\mathbf{A}$ be the $n \times n$ matrix with entries $a_{ij} \equiv \beta\, \phi_{ij}\, \lambda_j^{1-\gamma}$:
+
+$$
+F = \mathbf{A} F + \mathbf{A} \mathbf{1} \implies F = (\mathbf{I} - \mathbf{A})^{-1} \mathbf{A} \mathbf{1} = \sum_{k=1}^\infty \mathbf{A}^k \mathbf{1}
+$$
+
+. . .
+
+- Finite sum $\iff$ spectral radius of $\mathbf{A}$ below one [@Mehra1985]
+- [Exercise: why is it not enough that $\mathbf{I} - \mathbf{A}$ is invertible?]{.alert}
+
+## Equilibrium Returns
+
+- The risk-free rate when today's growth state is $\lambda_i$:
+
+$$
+R_{f,i} = \frac{1}{\E_t[m_{t+1}]} = \frac{1}{\beta \sum_{j=1}^n \phi_{ij}\, \lambda_j^{-\gamma}}
+$$
+
+. . .
+
+- The gross return on the tree from state $i$ to state $j$:
+
+$$
+R_{ij} = \frac{P_{t+1} + D_{t+1}}{P_t} = \lambda_j\, \frac{f_j + 1}{f_i}
+$$
+
+. . .
+
+- Returns depend on growth states only. The level of the dividend drops out
+
+## Unconditional Averages
+
+- Let $\pi$ be the stationary distribution of the chain:
+
+$$
+\pi^\top = \pi^\top \Phi, \qquad \sum_{i=1}^n \pi_i = 1
+$$
+
+. . .
+
+- Average returns and the average premium:
+
+$$
+\bar R_f = \sum_{i=1}^n \pi_i\, R_{f,i}, \qquad \bar R = \sum_{i=1}^n \pi_i \sum_{j=1}^n \phi_{ij}\, R_{ij}, \qquad \text{premium} = \bar R - \bar R_f
+$$
+
+. . .
+
+- These are the two numbers the model must deliver
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+## Taking the Model to the Data {.tightmath}
+
+- Preferences: $\beta$ and $\gamma$. Technology: the $\lambda_i$ and $\Phi$
+- Two growth states and three parameters:
+
+$$
+\lambda_1 = 1 + \mu + \delta, \qquad \lambda_2 = 1 + \mu - \delta, \qquad \Phi = \begin{bmatrix} \phi & 1 - \phi \\ 1 - \phi & \phi \end{bmatrix}
+$$
+
+. . .
+
+- Growth then has mean $1 + \mu$, standard deviation $\delta$ and autocorrelation $2\phi - 1$
+- [Exercise: check the three moments]{.alert}
+
+. . .
+
+- US consumption per capita, 1889–1978: ${\mu = 0.018}$, ${\delta = 0.036}$, ${\phi = 0.43}$
+- Targets: a real risk-free rate of 0.80% and an equity premium of 6.18%
+
+Source: @Mehra1985, Table 1
+
+## How Far Is the Model From the Data?
+
+{{< include ../_libs/ojs-local.qmd >}}
+
+Average risk-free rate and equity premium in the model, for each pair $(\gamma, \beta)$
+
+```{ojs}
+//| echo: false
+//| output: false
+// Calibration of Mehra and Prescott (1985): mean, standard deviation and persistence of consumption growth
+mpPar = ({mu: 0.018, delta: 0.036, phi: 0.43})
+
+// A has entries beta * phi_ij * lambda_j^(1 - gamma). It is positive, so its spectral radius is its larger eigenvalue
+function mpMatrix(gam, beta) {
+  const {mu, delta, phi} = mpPar
+  const lam = [1 + mu + delta, 1 + mu - delta]
+  const Phi = [[phi, 1 - phi], [1 - phi, phi]]
+  const A = Phi.map(row => row.map((p, j) => beta * p * lam[j] ** (1 - gam)))
+  const tr = A[0][0] + A[1][1], det = A[0][0] * A[1][1] - A[0][1] * A[1][0]
+  return {lam, Phi, A, radius: (tr + Math.sqrt(tr * tr - 4 * det)) / 2}
+}
+
+// Average net risk-free rate, average premium and price-dividend ratio by state. null: the price of the tree is infinite
+function mpSolve(gam, beta) {
+  const {lam, Phi, A, radius} = mpMatrix(gam, beta)
+  if (radius >= 1) return null
+  const b = A.map(row => row[0] + row[1])                              // A times a vector of ones
+  const d = (1 - A[0][0]) * (1 - A[1][1]) - A[0][1] * A[1][0]          // det(I - A)
+  const f = [((1 - A[1][1]) * b[0] + A[0][1] * b[1]) / d, (A[1][0] * b[0] + (1 - A[0][0]) * b[1]) / d]
+  const Rf = Phi.map(row => 1 / (beta * (row[0] * lam[0] ** -gam + row[1] * lam[1] ** -gam)))
+  const R = Phi.map((row, i) => (row[0] * lam[0] * (f[0] + 1) + row[1] * lam[1] * (f[1] + 1)) / f[i])
+  const rf = (Rf[0] + Rf[1]) / 2 - 1                                   // the stationary distribution is (1/2, 1/2)
+  return {gam, beta, rf, prem: (R[0] + R[1]) / 2 - 1 - rf, f}
+}
+
+// Boundary of the admissible set (gamma <= 10, beta < 1), as a closed polygon of {rf, prem} points
+function mpRegion() {
+  const pts = []
+  for (let k = 1; k <= 200; k++) {                                     // left edge: the largest admissible beta
+    const gam = 0.05 * k
+    pts.push(mpSolve(gam, 0.9999 * Math.min(1, 1 / mpMatrix(gam, 1).radius)))
+  }
+  for (let k = 1; k <= 40; k++) pts.push(mpSolve(10, 0.9999 - 0.005 * k)) // top edge: gamma = 10, beta falls to 0.80
+  return [...pts, {rf: pts[pts.length - 1].rf, prem: 0}, {rf: pts[0].rf, prem: 0}, pts[0]]
+}
+```
+
+```{ojs}
+//| echo: false
+viewof mp = Inputs.form({
+  gam: Inputs.range([0.5, 40], {value: 2, step: 0.5, label: "Risk aversion γ"}),
+  beta: Inputs.range([0.90, 1.15], {value: 0.99, step: 0.005, label: "Discount factor β"})
+}, {template: ({gam, beta}) => {
+  for (const [el, w] of [[gam, "170px"], [beta, "190px"]]) {
+    el.style.setProperty("--input-width", "310px")
+    el.style.setProperty("--label-width", w)
+    el.style.maxWidth = "none"
+  }
+  return html`<div style="display: flex; justify-content: center; align-items: center; column-gap: 40px">${gam}${beta}</div>`
+}})
+```
+
+```{ojs}
+//| echo: false
+mpNow = mpSolve(mp.gam, mp.beta)
+
+// The range Mehra and Prescott allow
+mpInside = mp.gam <= 10 && mp.beta < 1 - 1e-9
+
+mpColor = mpInside ? "#EB811B" : "#C62828"
+
+// Where the model goes as gamma moves, at the current beta
+mpPath = d3.range(2, 161).map(k => mpSolve(k / 4, mp.beta)).filter(d => d !== null)
+
+mpArea = mpRegion()
+
+mpData = ({rf: 0.0080, prem: 0.0618})
+
+// Fixed decimals, with a true minus sign and no "−0.0"
+mpFmt = (x, k) => (Math.abs(x) < 0.5 * 10 ** -k ? 0 : x).toFixed(k).replace("-", "−")
+
+html`<div style="text-align: center; font-size: 18px; line-height: 28px; height: 28px; margin: 4px 0; white-space: nowrap">
+  ${mpNow === null ? html`<b style="color: #C62828">No equilibrium: the price of the tree is infinite</b>` : html`<span>
+  Risk-free rate: <b style="color: ${mpColor}">${mpFmt(100 * mpNow.rf, 1)}%</b>
+  &nbsp;·&nbsp; Equity premium: <b style="color: ${mpColor}">${mpFmt(100 * mpNow.prem, 2)}%</b>
+  &nbsp;·&nbsp; Price-dividend ratio: ${mpFmt(mpNow.f[0], 1)} after high growth, ${mpFmt(mpNow.f[1], 1)} after low
+  ${mpInside ? "" : html`<span style="color: #C62828">&nbsp;·&nbsp; Outside the paper's range</span>`}</span>`}
+</div>
+${Plot.plot({
+  width: 1100, height: 346, marginLeft: 75, marginBottom: 54, marginRight: 20, marginTop: 10,
+  style: {fontSize: "18px", fontFamily: "Arial, Arimo, sans-serif"},
+  x: {label: "Average risk-free rate", labelAnchor: "center", labelArrow: "none", domain: [-0.02, 0.20], tickFormat: v => `${mpFmt(100 * v, 0)}%`, ticks: 11},
+  y: {label: "Average equity premium", labelAnchor: "center", labelArrow: "none", domain: [0, 0.12], tickFormat: "%", ticks: 6},
+  grid: true,
+  clip: true,
+  marks: [
+    Plot.frame({stroke: "black"}),
+    Plot.line(mpArea, {x: "rf", y: "prem", fill: "#0072BC", fillOpacity: 0.25, stroke: "#0072BC", strokeWidth: 1}),
+    Plot.line(mpPath, {x: "rf", y: "prem", stroke: "#2D3E50", strokeWidth: 1.5, strokeOpacity: 0.6}),
+    Plot.text(["γ ≤ 10 and β < 1"], {x: 0.198, y: 0.036, textAnchor: "end", text: d => d, fill: "#0072BC", stroke: "white", strokeWidth: 5}),
+    Plot.dot([mpData], {x: "rf", y: "prem", r: 8, fill: "#2D3E50"}),
+    Plot.text([mpData], {x: "rf", y: "prem", dx: 16, textAnchor: "start", text: () => "Data, 1889–1978", fill: "#2D3E50", stroke: "white", strokeWidth: 5, fontWeight: "bold"}),
+    Plot.dot(mpNow === null ? [] : [mpNow], {x: "rf", y: "prem", r: 10, fill: mpColor, stroke: "white", strokeWidth: 2})
+  ]
+})}`
+```
+
+- Shaded: $\gamma \leq 10$ and $\beta < 1$. Below a 4% risk-free rate, the premium is at most `{python} s_mp_max`
+- [Exercise: hit the data. Would you defend those parameters in a seminar?]{.alert}
+
+Source: @Mehra1985, Table 1
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# The Risk-Free Rate Puzzle {visibility="uncounted"}
+
+## The Risk-Free Rate Puzzle
+
+- The equity premium puzzle has a close cousin, due to @Weil1989
+- Maybe everything we thought about $\gamma$ is wrong. Why not accept a large one?
+
+. . .
+
+- Then look at the other formula, with $g \equiv \E[\Delta c_{t+1}]$:
+
+$$
+r_f = -\log \beta + \gamma\, g - \tfrac{1}{2} \gamma^2 \sigma_c^2
+$$
+
+- In our data, $g =$ `{python} s_g` and $\sigma_c^2 =$ `{python} s_var_c`
+
+. . .
+
+- Moderate $\gamma$: growth dominates, and each unit of $\gamma$ adds about two points
+- Any intuition why? What would break this result?
+
+## Too Much Growth, Too Little Fear
+
+$$
+r_f = -\log \beta + \gamma\, g - \tfrac{1}{2} \gamma^2 \sigma_c^2, \qquad \beta = 0.99
+$$
+
+:::: {.r-stack}
+```{python}
+#| fig-align: center
+#| fig-alt: "Real risk-free rate against risk aversion from 0 to 120. A dashed line, the growth term alone, rises steeply. A horizontal line marks the rate in the data, 0.5 percent."
+rf_fig(0)
+```
+
+::: {.fragment fragment-index=1}
+```{python}
+#| fig-align: center
+#| fig-alt: "Same chart with the full formula, a parabola that peaks near 59 percent at a risk aversion of 56. It marks 43 percent at a risk aversion of 26 and 55 percent at 71."
+rf_fig(1)
+```
+:::
+::::
+
+::: {.fragment fragment-index=1}
+- The risk aversion that fits the premium puts the real rate at `{python} s_rf_g1` or `{python} s_rf_g2`. The data: `{python} s_rf`
+- Precaution takes over only beyond $\gamma =$ `{python} s_peak`
+:::
+
+Source: Ken French and FRED, `{python} us_span`
+
+## Risk Aversion and Intertemporal Substitution
+
+- Power utility asks one parameter to do two jobs
+- **Across states:** relative risk aversion is $\gamma$
+- **Across dates:** solve the risk-free rate formula for expected growth
+
+$$
+\E_t[\Delta c_{t+1}] = \frac{1}{\gamma} \left(r_{f,t} + \log \beta\right) + \frac{\gamma}{2}\, \sigma_c^2
+$$
+
+. . .
+
+- The slope is the elasticity of intertemporal substitution: $\text{EIS} = 1/\gamma$
+- $\uparrow \gamma \implies$ more risk averse **and** less willing to shift consumption over time
+
+. . .
+
+- The premium asks for a large $\gamma$. The risk-free rate asks for a small one
+- Must the same number govern both?
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+# Other Countries and the Ways Out {visibility="uncounted"}
+
+## Not Only in the United States {.sc88}
+
+::: {.camptable}
+```{python}
+#| output: asis
+# Transcribed from Campbell (2018), as typed on the 2026 slides. Percent per year from quarterly data; every sample ends in 2011Q2.
+# Country, first quarter, mean and volatility of the real log stock return, mean real log bill return,
+# mean and volatility of log consumption growth
+camp = [("United States", "1947Q2", 6.85, 15.98, 0.72, 1.74, 1.64),
+        ("Australia", "1970Q1", 3.84, 20.75, 2.00, 1.82, 1.77),
+        ("Canada", "1970Q2", 5.47, 17.85, 2.07, 1.69, 1.93),
+        ("France", "1973Q2", 7.06, 23.10, 2.08, 1.38, 1.80),
+        ("Germany", "1978Q4", 7.54, 23.85, 2.38, 1.74, 4.19),
+        ("Italy", "1971Q2", 1.51, 25.74, 1.86, 2.18, 2.23),
+        ("Japan", "1970Q2", 2.70, 21.41, 1.03, 1.72, 2.92),
+        ("Netherlands", "1977Q2", 8.57, 19.76, 2.29, 1.05, 2.21),
+        ("Sweden", "1970Q1", 8.93, 25.16, 1.68, 1.23, 1.81),
+        ("Switzerland", "1982Q2", 8.14, 20.05, 0.87, 0.75, 1.30),
+        ("United Kingdom", "1970Q1", 6.33, 19.85, 1.34, 2.14, 2.68)]
+
+
+def camp_gamma(re, se, rf, sc):
+    """Risk aversion that fits the premium if the correlation were one: (premium + half the variance) / (vol x vol)."""
+    return (re - rf + 0.5 * se ** 2 / 100) / (se * sc / 100)
+
+
+camp_need = [camp_gamma(re, se, rf, sc) for _, _, re, se, rf, _, sc in camp]
+camp_n, camp_pos, camp_above = len(camp), sum(row[2] > row[4] for row in camp), sum(x > 10 for x in camp_need)
+camp_rf_lo, camp_rf_hi = num(min(row[4] for row in camp), 1), num(max(row[4] for row in camp), 1)
+rows = [[c, start, num(re), num(se), num(rf), num(g), num(sc), str(round(need))]
+        for (c, start, re, se, rf, g, sc), need in zip(camp, camp_need)]
+print(pd.DataFrame(rows, columns=["Country", "From", "Stocks", "Their volatility", "Bills", "Consumption growth",
+                                  "Its volatility", "Risk aversion,<br>correlation of one"]).to_markdown(
+    index=False, disable_numparse=True, colalign=["left", "left"] + ["right"] * 6))
+```
+:::
+
+. . .
+
+- Stocks beat bills in `{python} camp_pos` of `{python} camp_n` countries. Real bill returns are low: `{python} camp_rf_lo`% to `{python} camp_rf_hi`%
+- Even granting a correlation of one, `{python} camp_above` countries need $\gamma$ above 10
+- These are markets that survived the twentieth century. Does that matter?
+
+Source: @campbell_financial_2018 [table number to confirm]{.todo}. Real, in logs, percent per year, from quarterly data ending in 2011Q2. Last column: our calculation
+
+## Is There a Puzzle in Brazil?
+
+```{python}
+#| output: asis
+def column(m):
+    return [pct(m["prem"]), pct(m["se"]), pct(m["rf"]), pct(m["g"]), pct(m["sc"]), num(m["rho"]), str(round(m["g_cov"]))]
+
+
+labels = ["Equity premium, with the Jensen term", "Its standard error", "Real return on bills or the CDI",
+          "Consumption growth, mean", "Consumption growth, volatility", "Correlation of stocks and consumption growth",
+          "Risk aversion that fits the premium"]
+print(pd.DataFrame({"Per year": labels, f"United States, {us_span}": column(us), f"Brazil, {bz_span}": column(bz)}).to_markdown(
+    index=False, disable_numparse=True, colalign=["left", "right", "right"]))
+```
+
+. . .
+
+- $\gamma \approx$ `{python} s_bz_gam` and $\beta = 0.99$ deliver the real CDI of `{python} s_bz_rf`, and a premium of `{python} s_bz_fit`
+- With `{python} bz_T` years, a rough 95% interval for the Brazilian premium runs from `{python} s_bz_lo` to `{python} s_bz_hi`
+- Does Brazil solve the puzzle, or is the sample too short to see it?
+
+Source: Ken French and FRED; B3, BCB, IBGE and World Bank
+
+## Ways Out
+
+$$
+\E_t[r_{i,t+1}] - r_{f,t} + \tfrac{1}{2} \sigma_i^2 = \gamma\, \sigma_{ic}
+$$
+
+```{=html}
+<style>.reveal #ways-out table thead th:first-child { width: 18%; }</style>
+```
+
+| What to change | The idea | Where to start |
+|:-----------------|:-------------------------------------|:-------------------------------------------|
+| Preferences | Habits: risk aversion rises in bad times | @CampbellCochrane1999, @MenzlySantosVeronesi2004 |
+| Preferences | Separate risk aversion from the EIS | @EpsteinZin1989, @Weil1989 |
+| Preferences | Loss aversion over financial wealth | @BarberisHuangSantos2001 |
+| Consumption risk | Rare disasters: the terms our lemma dropped | @Rietz1988, @Barro2006 |
+| Consumption risk | Disaster risk that moves over time | @Wachter2013, @Gabaix2012 |
+| Consumption risk | Small, persistent shocks to expected growth | @BansalYaron2004 |
+| Whose consumption | Uninsurable income risk | @ConstantinidesDuffie1996 |
+| Whose consumption | Few households hold stocks | @MankiwZeldes1991, @VissingJorgensen2002 |
+| Whose consumption | Intermediaries are the marginal investors | @HeKrishnamurthy2013 |
+| The target | A lucky century for US stocks | @JorionGoetzmann1999 |
+
+## Takeaways
+
+- Complete markets and identical power utility: $m_{t+1} = \beta\, (C_{t+1}/C_t)^{-\gamma}$
+- Risk-free rate: $r_{f,t} = -\log \beta + \gamma\, \E_t[\Delta c_{t+1}] - \tfrac{1}{2} \gamma^2 \sigma_c^2$
+- Risk premium: $\E_t[r_{i,t+1}] - r_{f,t} + \tfrac{1}{2} \sigma_i^2 = \gamma\, \sigma_{ic}$. The maximum Sharpe ratio is about $\gamma\, \sigma_c$
+- US, `{python} us_span`: a premium of `{python} s_prem` with consumption volatility of `{python} s_sc`
+- That needs $\gamma$ of `{python} g1` at the very least, and `{python} g2` with the correlation in the data
+- Mehra-Prescott, $\gamma \leq 10$, $\beta < 1$, rate below 4%: a premium of at most `{python} s_mp_max`
+- A large $\gamma$ fixes the premium and sends the real rate to about `{python} s_rf_g1`
+- Power utility ties the elasticity of intertemporal substitution to $1/\gamma$
+- Brazil: `{python} bz_T` years cannot pin down the premium, and a moderate $\gamma$ fits the real rate
+
+## &nbsp; {.standout background-color="var(--slate)" visibility="uncounted"}
+
+::: {.standout-body}
+Questions?
+:::
+
+## References {.scrollable visibility="uncounted"}
+
+**Readings:** (C), chapters 1 and 21; (Camp), chapter 6
+
+::: {#refs style="font-size: 0.68em;"}
+:::

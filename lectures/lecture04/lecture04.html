@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="lecture04_files/libs/clipboard/clipboard.min.js"></script>
+<script src="lecture04_files/libs/quarto-html/tabby.min.js"></script>
+<script src="lecture04_files/libs/quarto-html/popper.min.js"></script>
+<script src="lecture04_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="lecture04_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="lecture04_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="lecture04_files/libs/quarto-html/quarto-syntax-highlighting-1ade7394336d1331d49f32fb095297b4.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.10">
+
+  <title>Lecture 4: The Equity Premium and Risk-Free Rate Puzzles</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="lecture04_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="lecture04_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #24292e;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #24292e; } /* Normal */
+    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
+    code span.an { color: #6a737d; } /* Annotation */
+    code span.at { color: #d73a49; } /* Attribute */
+    code span.bn { color: #005cc5; } /* BaseN */
+    code span.bu { color: #d73a49; } /* BuiltIn */
+    code span.cf { color: #d73a49; } /* ControlFlow */
+    code span.ch { color: #032f62; } /* Char */
+    code span.cn { color: #005cc5; } /* Constant */
+    code span.co { color: #6a737d; } /* Comment */
+    code span.cv { color: #6a737d; } /* CommentVar */
+    code span.do { color: #6a737d; } /* Documentation */
+    code span.dt { color: #d73a49; } /* DataType */
+    code span.dv { color: #005cc5; } /* DecVal */
+    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
+    code span.ex { color: #d73a49; font-weight: bold; } /* Extension */
+    code span.fl { color: #005cc5; } /* Float */
+    code span.fu { color: #6f42c1; } /* Function */
+    code span.im { color: #032f62; } /* Import */
+    code span.in { color: #6a737d; } /* Information */
+    code span.kw { color: #d73a49; } /* Keyword */
+    code span.op { color: #24292e; } /* Operator */
+    code span.ot { color: #6f42c1; } /* Other */
+    code span.pp { color: #d73a49; } /* Preprocessor */
+    code span.re { color: #6a737d; } /* RegionMarker */
+    code span.sc { color: #005cc5; } /* SpecialChar */
+    code span.ss { color: #032f62; } /* SpecialString */
+    code span.st { color: #032f62; } /* String */
+    code span.va { color: #e36209; } /* Variable */
+    code span.vs { color: #032f62; } /* VerbatimString */
+    code span.wa { color: #ff5555; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="lecture04_files/libs/revealjs/dist/theme/quarto-f1287b4b9c84cc2be3a05f04e7d33ec0.css">
+  <link href="lecture04_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="lecture04_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="lecture04_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="lecture04_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <!-- Text is set in Arial. Arimo (metric-compatible with Arial) downloads only as a
+       fallback where Arial is not installed; browsers skip it when Arial is present.
+       Arimo has no 300 weight, so do not request one: Google Fonts rejects the whole URL.
+       Fira Mono is the code font. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Fira+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <!-- Math font: classic Computer Modern (MathJax 3's look), Raul's pick.
+       Quarto's RevealMath plugin overwrites window.MathJax, so trap the
+       first assignment, inject output.font, then step out of the way.
+       Built against Quarto 1.10.18; re-check math rendering after upgrading Quarto.
+       MathJax itself is the local copy in _libs/mathjax (url in _quarto.yml);
+       only mathjax-tex is stored there, so another font must be added first.
+       Alternatives: mathjax-newcm (MathJax 4 default, serif New CM),
+       mathjax-fira (sans-serif math), mathjax-modern,
+       mathjax-stix2, mathjax-pagella. -->
+  <script>
+  (function () {
+    var FONT = 'mathjax-tex';
+    Object.defineProperty(window, 'MathJax', {
+      configurable: true,
+      get: function () { return undefined; },
+      set: function (v) {
+        var cfg = Object.assign({}, v || {});
+        // MathJax-2 leftovers the plugin injects; MathJax 4 does not use them
+        delete cfg.messageStyle; delete cfg.tex2jax;
+        delete cfg.skipStartupTypeset; delete cfg.config; delete cfg.mathjax;
+        cfg.output = Object.assign({ font: FONT }, cfg.output);
+        // Fonts come from the repo's copy in _libs/mathjax/fonts (decks sit one folder down)
+        var loader = Object.assign({}, cfg.loader);
+        loader.paths = Object.assign({}, loader.paths,
+          { fonts: new URL('../_libs/mathjax/fonts', location.href).href });
+        cfg.loader = loader;
+        Object.defineProperty(window, 'MathJax', {
+          value: cfg, writable: true, configurable: true, enumerable: true
+        });
+      }
+    });
+  })();
+  </script>
+  <script type="module" src="lecture04_files/libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+  <link href="lecture04_files/libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+</head>
+<body class="quarto-light">
+<!-- Math macros shared by every lecture (MathJax reads them from this hidden block).
+     \symbf keeps the unicode-math spelling used throughout the 2025 Beamer lectures. -->
+<div style="position:absolute;visibility:hidden;height:0;overflow:hidden">
+$$
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\Pr}{\mathbb{P}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Corr}{\mathrm{Corr}}
+\newcommand{\plim}{\operatorname*{plim}}
+\newcommand{\symbf}[1]{\boldsymbol{#1}}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+$$
+</div>
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <div class="ttl">Lecture 4: The Equity Premium and Risk-Free Rate Puzzles</div>
+  <div class="ttlrule"></div>
+  <div class="presenter">Raul Riva</div>
+  <div class="affil">FGV, Brazilian School of Economics and Finance (<span class="fgv">FGV EPGE</span>)</div>
+  <div class="talkdate">January 2027</div>
+  <div class="venue">Finance I</div>
+</section>
+<section id="intro" class="slide level2">
+<h2>Intro</h2>
+<ul>
+<li><span class="citation" data-cites="Lucas1978">Lucas (<a href="#/references" role="doc-biblioref" onclick="">1978</a>)</span> set the stage for modern consumption-based asset pricing</li>
+<li>Lucas changed asset pricing exactly like <a href="https://www.youtube.com/watch?v=qFfnlYbFEiE">Jimi Hendrix</a> changed how we play the guitar!</li>
+<li>Elegant framework, simple elements, but powerful insights with technical precision</li>
+</ul>
+<div class="fragment">
+<p><strong>Then the 80s:</strong> Guns N’ Roses release <a href="https://open.spotify.com/album/28yHV3Gdg30AiB8h8em1eW">Appetite for Destruction</a></p>
+<div class="columns">
+<div class="column" style="width:76%;">
+<ul>
+<li>Equity premium puzzle: a Lucas economy cannot fit stock returns</li>
+<li>Risk-free rate puzzle: fit stocks, and interest rates explode</li>
+<li>Volatility puzzle: returns move far more than consumption</li>
+<li>Where is your Asset Pricing God now, huh?</li>
+</ul>
+</div><div class="column" style="width:24%;">
+<p><img data-src="appetite_for_destruction.png" style="width:82.0%" alt="Cover of the Guns N' Roses album Appetite for Destruction"></p>
+</div></div>
+</div>
+</section>
+<section id="flight-plan" class="slide level2">
+<h2>Flight Plan</h2>
+<ul>
+<li>From one investor’s marginal utility to aggregate consumption growth</li>
+<li>A lognormal toolkit: the risk-free rate, risk premia and Sharpe ratios in three formulas</li>
+<li>The equity premium puzzle in the data</li>
+<li>The Mehra-Prescott economy: setup, solution and calibration</li>
+<li>The risk-free rate puzzle</li>
+<li>Other countries, and the ways out</li>
+</ul>
+</section>
+<section>
+<section id="from-marginal-utility-to-consumption-growth" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>From Marginal Utility to Consumption Growth</h1>
+
+</section>
+<section id="two-open-questions" class="slide level2">
+<h2>Two Open Questions</h2>
+<ul>
+<li>We met <span class="math inline">\(m_{t+1} = \beta\, \frac{u'(c_{t+1})}{u'(c_t)}\)</span> for <em>one</em> investor. Whose consumption is it?</li>
+<li>Last class: real US returns need <span class="math inline">\(\sigma(m)/\E[m] \geq\)</span> 0.52</li>
+<li>Real consumption growth per capita has a volatility of 1.9%</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>Today we put a utility function inside <span class="math inline">\(m\)</span> and take it to the data</li>
+<li>How risk averse must investors be? And what happens to interest rates?</li>
+</ul>
+<div class="btnbar">
+<p><a href="../lecture02/lecture02.html#/risk-sharing" class="gotobtn" target="_blank">Risk sharing</a> <a href="../lecture03/lecture03.html#/what-do-we-learn-from-the-frontier" class="gotobtn" target="_blank">Last class’s bound</a></p>
+</div>
+</div>
+</section>
+<section id="one-sdf-aggregate-consumption" class="slide level2 tightmath">
+<h2>One SDF, Aggregate Consumption</h2>
+<ul>
+<li>Complete markets, common probabilities, interior choices. For every investor <span class="math inline">\(i\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\beta_i\, \frac{u_i'(c^i_{t+1})}{u_i'(c^i_t)} = m_{t+1}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Give everyone the same <span class="math inline">\(\beta\)</span> and the same marginal utility, <span class="math inline">\(u'(c) = c^{-\gamma}\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\left(\frac{c^i_{t+1}}{c^i_t}\right)^{-\gamma} = \frac{m_{t+1}}{\beta} \qquad \text{for every } i
+\]</span></p>
+</div>
+<div class="fragment">
+<ul>
+<li>Everyone’s consumption grows at the same rate, state by state</li>
+<li><span class="alert">Exercise: show that this rate is the growth of aggregate consumption, <span class="math inline">\(C_t \equiv \sum_i c^i_t\)</span></span></li>
+<li>One <em>representative investor</em> who eats <span class="math inline">\(C_t\)</span> prices every asset</li>
+</ul>
+</div>
+</section>
+<section id="power-utility" class="slide level2">
+<h2>Power Utility</h2>
+<p><span class="math display">\[
+u(C) = \frac{C^{1-\gamma}}{1-\gamma} \quad \text{for } \gamma &gt; 0,\ \gamma \neq 1, \qquad u(C) = \log C \quad \text{for } \gamma = 1
+\]</span></p>
+<ul>
+<li>Relative risk aversion is constant: <span class="math inline">\(-C\,u''(C)/u'(C) = \gamma\)</span></li>
+<li>Marginal utility is <span class="math inline">\(u'(C) = C^{-\gamma}\)</span>, so the SDF depends on consumption <em>growth</em> only:</li>
+</ul>
+<p><span class="math display">\[
+m_{t+1} = \beta \left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Back to “<span class="math inline">\(m\)</span> high <span class="math inline">\(\iff\)</span> low consumption growth”</li>
+<li>Consumption has a trend. Interest rates do not. Which utility functions can live with both?</li>
+</ul>
+</div>
+</section>
+<section id="section" class="slide level2 standout" data-background-color="var(--slate)" data-visibility="uncounted">
+<h2>&nbsp;</h2>
+<div class="standout-body">
+<p>Questions?</p>
+</div>
+</section></section>
+<section>
+<section id="the-lognormal-toolkit" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>The Lognormal Toolkit</h1>
+
+</section>
+<section id="levels-and-logs" class="slide level2">
+<h2>Levels and Logs</h2>
+<ul>
+<li>From now on, capital letters are levels and small letters are logs:</li>
+</ul>
+<p><span class="math display">\[
+c_t \equiv \log C_t, \qquad \Delta c_{t+1} \equiv c_{t+1} - c_t, \qquad r_{i,t+1} \equiv \log R_{i,t+1}, \qquad r_{f,t} \equiv \log R_{f,t}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>With power utility the log of the SDF is linear in consumption growth:</li>
+</ul>
+<p><span class="math display">\[
+\log m_{t+1} = \log \beta - \gamma\, \Delta c_{t+1}
+\]</span></p>
+</div>
+<div class="fragment">
+<ul>
+<li>Pricing needs <span class="math inline">\(\E_t[m_{t+1}] = \E_t\left[e^{\log m_{t+1}}\right]\)</span>: the expectation of an exponential</li>
+<li>One lemma handles it. We will use it again and again</li>
+</ul>
+</div>
+</section>
+<section id="a-quick-math-lemma" class="slide level2">
+<h2>A Quick Math Lemma</h2>
+<ul>
+<li>If <span class="math inline">\(X\)</span> is normal, then <strong>exactly</strong></li>
+</ul>
+<p><span class="math display">\[
+\log \E\left[e^X\right] = \E[X] + \tfrac{1}{2} \Var(X)
+\]</span></p>
+<ul>
+<li>For any other distribution, this is a second-order approximation. Let’s see why</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>Moment generating function: <span class="math inline">\(M_X(t) \equiv \E\left[e^{tX}\right]\)</span>, finite on an interval around <span class="math inline">\([0, 1]\)</span></li>
+<li>Cumulant generating function: <span class="math inline">\(K_X(t) \equiv \log M_X(t)\)</span></li>
+<li>We want <span class="math inline">\(K_X(1)\)</span></li>
+</ul>
+</div>
+</section>
+<section id="mr.-taylor-to-the-rescue" class="slide level2 tightmath">
+<h2>Mr.&nbsp;Taylor to the Rescue</h2>
+<ul>
+<li>Expand <span class="math inline">\(K_X\)</span> around <span class="math inline">\(t = 0\)</span>, evaluate at <span class="math inline">\(t = 1\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+K_X(1) = K_X(0) + K_X'(0) + \tfrac{1}{2} K_X''(0) + \tfrac{1}{6} K_X'''(0) + \cdots
+\]</span></p>
+<ul>
+<li><span class="math inline">\(K_X(0) = 0\)</span> and <span class="math inline">\(M_X^{(n)}(0) = \E[X^n]\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\begin{aligned}
+K_X'(t) &amp;= \frac{M_X'(t)}{M_X(t)} &amp;&amp;\implies K_X'(0) = \E[X] \\
+K_X''(t) &amp;= \frac{M_X''(t)\, M_X(t) - M_X'(t)^2}{M_X(t)^2} &amp;&amp;\implies K_X''(0) = \Var(X)
+\end{aligned}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Normal <span class="math inline">\(X\)</span>: <span class="math inline">\(K_X(t) = t\,\E[X] + \tfrac{1}{2} t^2\, \Var(X)\)</span>, exactly</li>
+<li>Otherwise we drop <span class="math inline">\(K_X'''(0) = \E\left[(X - \E[X])^3\right]\)</span> and higher terms</li>
+<li><span class="alert">Exercise: which kinds of risk does the approximation ignore?</span></li>
+</ul>
+</div>
+</section>
+<section id="the-risk-free-rate" class="slide level2 tightmath">
+<h2>The Risk-Free Rate</h2>
+<ul>
+<li>Assume <span class="math inline">\(\Delta c_{t+1}\)</span> is normal given what we know at <span class="math inline">\(t\)</span>. Then so is <span class="math inline">\(\log m_{t+1}\)</span></li>
+<li>A sure payoff of one costs <span class="math inline">\(1/R_{f,t} = \E_t[m_{t+1}]\)</span>. Take logs and use the lemma:</li>
+</ul>
+<p><span class="math display">\[
+-r_{f,t} = \log \E_t\left[e^{\log m_{t+1}}\right] = \E_t[\log m_{t+1}] + \tfrac{1}{2} \Var_t(\log m_{t+1})
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Plug in <span class="math inline">\(\log m_{t+1} = \log \beta - \gamma\, \Delta c_{t+1}\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\boxed{r_{f,t} = -\log \beta + \gamma\, \E_t[\Delta c_{t+1}] - \tfrac{1}{2} \gamma^2\, \Var_t(\Delta c_{t+1})}
+\]</span></p>
+</div>
+</section>
+<section id="three-forces-in-the-risk-free-rate" class="slide level2">
+<h2>Three Forces in the Risk-Free Rate</h2>
+<p><span class="math display">\[
+r_{f,t} = \underbrace{-\log \beta}_{\text{impatience}} + \underbrace{\gamma\, \E_t[\Delta c_{t+1}]}_{\text{substitution}} - \underbrace{\tfrac{1}{2} \gamma^2\, \Var_t(\Delta c_{t+1})}_{\text{precaution}}
+\]</span></p>
+<ul>
+<li><strong>Impatience:</strong> she prefers to consume today, so saving must pay</li>
+<li><strong>Substitution:</strong> she expects to be richer tomorrow and wants to borrow. The rate rises</li>
+<li><strong>Precaution:</strong> tomorrow is uncertain, so she wants to save. The rate falls</li>
+</ul>
+<div class="fragment">
+<ul>
+<li><span class="math inline">\(\gamma\)</span> scales the second force and the third. What’s the intuition?</li>
+<li>Which one wins when <span class="math inline">\(\gamma\)</span> rises?</li>
+</ul>
+</div>
+</section>
+<section id="the-risk-premium-setup" class="slide level2 tightmath">
+<h2>The Risk Premium: Setup</h2>
+<ul>
+<li>Take any asset <span class="math inline">\(i\)</span>. Assume <span class="math inline">\((\Delta c_{t+1},\, r_{i,t+1})\)</span> are jointly normal given what we know at <span class="math inline">\(t\)</span></li>
+<li>Its pricing equation, written with logs:</li>
+</ul>
+<p><span class="math display">\[
+1 = \E_t[m_{t+1}\, R_{i,t+1}] = \E_t\left[e^{\log m_{t+1} + r_{i,t+1}}\right]
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>The exponent is normal. Take logs and use the lemma:</li>
+</ul>
+<p><span class="math display">\[
+0 = \E_t[\log m_{t+1}] + \E_t[r_{i,t+1}] + \tfrac{1}{2} \Var_t(\log m_{t+1} + r_{i,t+1})
+\]</span></p>
+</div>
+</section>
+<section id="the-risk-premium-two-equations" class="slide level2 tightmath">
+<h2>The Risk Premium: Two Equations</h2>
+<ul>
+<li>Open the variance of the sum:</li>
+</ul>
+<div class="eqfit">
+<p><span class="math display">\[
+0 = \E_t[\log m_{t+1}] + \E_t[r_{i,t+1}] + \tfrac{1}{2} \Var_t(\log m_{t+1}) + \tfrac{1}{2} \Var_t(r_{i,t+1}) + \Cov_t(\log m_{t+1},\, r_{i,t+1})
+\]</span></p>
+</div>
+<div class="fragment">
+<ul>
+<li>The risk-free asset has no variance and no covariance:</li>
+</ul>
+<p><span class="math display">\[
+0 = \E_t[\log m_{t+1}] + r_{f,t} + \tfrac{1}{2} \Var_t(\log m_{t+1})
+\]</span></p>
+</div>
+</section>
+<section id="the-risk-premium-result" class="slide level2 tightmath">
+<h2>The Risk Premium: Result</h2>
+<ul>
+<li>Subtract the risk-free asset’s equation from the one for asset <span class="math inline">\(i\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\E_t[r_{i,t+1}] - r_{f,t} + \tfrac{1}{2} \Var_t(r_{i,t+1}) = -\Cov_t(\log m_{t+1},\, r_{i,t+1})
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>This holds for <em>any</em> lognormal SDF. With power utility:</li>
+</ul>
+<p><span class="math display">\[
+\boxed{\E_t[r_{i,t+1}] - r_{f,t} + \tfrac{1}{2} \Var_t(r_{i,t+1}) = \gamma\, \Cov_t(\Delta c_{t+1},\, r_{i,t+1})}
+\]</span></p>
+</div>
+<div class="fragment">
+<ul>
+<li><span class="alert">Exercise: show that the left side is <span class="math inline">\(\log\left(\E_t[R_{i,t+1}] / R_{f,t}\right)\)</span>. What is the variance term doing there?</span></li>
+</ul>
+</div>
+</section>
+<section id="the-sharpe-ratio" class="slide level2 tightmath">
+<h2>The Sharpe Ratio</h2>
+<ul>
+<li>Conditional volatilities <span class="math inline">\(\sigma_c\)</span> and <span class="math inline">\(\sigma_i\)</span>, correlation <span class="math inline">\(\rho_{ic}\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\frac{\E_t[r_{i,t+1}] - r_{f,t} + \tfrac{1}{2} \sigma_i^2}{\sigma_i} = \gamma\, \sigma_c\, \rho_{ic} \leq \gamma\, \sigma_c
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Compare with last class’s bound. For this SDF:</li>
+</ul>
+<p><span class="math display">\[
+\frac{\sigma_t(m_{t+1})}{\E_t[m_{t+1}]} = \sqrt{e^{\gamma^2 \sigma_c^2} - 1} \approx \gamma\, \sigma_c
+\]</span></p>
+<ul>
+<li><span class="alert">Exercise: prove the equality. Tip: apply the lemma to <span class="math inline">\(2 \log m_{t+1}\)</span></span></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>The best Sharpe ratio: risk aversion times the volatility of consumption growth</li>
+</ul>
+</div>
+</section>
+<section id="three-formulas-to-keep" class="slide level2">
+<h2>Three Formulas to Keep</h2>
+<div class="thm takeaway">
+<div class="thmhead">
+<p>Power utility and lognormal consumption growth</p>
+</div>
+<p><span class="math display">\[
+\begin{aligned}
+&amp; r_{f,t} = -\log \beta + \gamma\, \E_t[\Delta c_{t+1}] - \tfrac{1}{2} \gamma^2 \sigma_c^2 \\[0.5em]
+&amp; \E_t[r_{i,t+1}] - r_{f,t} + \tfrac{1}{2} \sigma_i^2 = \gamma\, \sigma_{ic}, \qquad \sigma_{ic} \equiv \Cov_t(\Delta c_{t+1},\, r_{i,t+1}) \\[0.5em]
+&amp; \text{maximum Sharpe ratio} \approx \gamma\, \sigma_c
+\end{aligned}
+\]</span></p>
+</div>
+<ul>
+<li>What we assumed: a representative investor, power utility, conditional joint normality</li>
+<li>Two free parameters, <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\gamma\)</span>. Everything else can be measured</li>
+<li><span class="citation" data-cites="HansenSingleton1983">Hansen and Singleton (<a href="#/references" role="doc-biblioref" onclick="">1983</a>)</span> took these restrictions to the data</li>
+</ul>
+</section>
+<section id="section-1" class="slide level2 standout" data-background-color="var(--slate)" data-visibility="uncounted">
+<h2>&nbsp;</h2>
+<div class="standout-body">
+<p>Questions?</p>
+</div>
+</section></section>
+<section>
+<section id="the-equity-premium-puzzle" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>The Equity Premium Puzzle</h1>
+
+</section>
+<section id="what-the-formulas-need-to-match" class="slide level2">
+<h2>What the Formulas Need to Match</h2>
+<style>
+/* A two-column table: larger type, columns close together */
+.reveal .pairtable table { width: auto; font-size: 0.92em; }
+.reveal .pairtable table thead th:first-child { width: auto; }
+.reveal .pairtable table th, .reveal .pairtable table td { white-space: nowrap; padding-left: 0.7em; padding-right: 0.7em; }
+</style>
+<div class="pairtable">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">United States, 1948–2025</th>
+<th style="text-align: right;">Per year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Stocks minus bills, mean</td>
+<td style="text-align: right;">7.1%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stocks minus bills, volatility</td>
+<td style="text-align: right;">16.8%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Premium with the Jensen term</td>
+<td style="text-align: right;">8.5%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Real bill return, mean</td>
+<td style="text-align: right;">0.5%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Consumption growth, mean</td>
+<td style="text-align: right;">2.1%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Consumption growth, volatility</td>
+<td style="text-align: right;">1.9%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Correlation of stocks and consumption growth</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Annual log returns. Consumption: real spending per capita, Q4 to Q4</li>
+<li>Is this a risky economy?</li>
+</ul>
+<div class="btnbar">
+<p><a href="../lecture01/lecture01.html#/consumption-is-smooth-stocks-are-not" class="gotobtn" target="_blank">The figure from our first class</a></p>
+</div>
+<div class="source">
+<p>Source: Ken French and FRED, 1948–2025</p>
+</div>
+</section>
+<section id="how-much-risk-aversion-do-we-need" class="slide level2 tightmath">
+<h2>How Much Risk Aversion Do We Need?</h2>
+<p><span class="math display">\[
+\gamma = \frac{\E[r_i - r_f] + \tfrac{1}{2} \sigma_i^2}{\rho_{ic}\, \sigma_c\, \sigma_i}
+\]</span></p>
+<div class="r-stack">
+<div id="0224fa17" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="lecture04_files/figure-revealjs/cell-4-output-1.svg" class="quarto-figure quarto-figure-center" alt="Equity premium against risk aversion from 0 to 120. A horizontal line marks the premium in the data, 8.5 percent, inside a shaded band from about 5 to 12 percent."></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="1">
+<div id="9bcef24b" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="lecture04_files/figure-revealjs/cell-5-output-1.svg" class="quarto-figure quarto-figure-center" alt="Same chart with a line for the premium the model delivers if stocks and consumption growth were perfectly correlated. It reaches the data at a risk aversion of 26."></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="2">
+<div id="85aac5ea" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="lecture04_files/figure-revealjs/cell-6-output-1.svg" class="quarto-figure quarto-figure-center" alt="Same chart with a flatter line that uses the correlation in the data. It reaches the data at a risk aversion of 71."></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="1">
+<ul>
+<li>Even if stocks and consumption moved one for one: <span class="math inline">\(\gamma =\)</span> 26</li>
+</ul>
+</div>
+<div class="fragment" data-fragment-index="2">
+<ul>
+<li>With the correlation in the data: <span class="math inline">\(\gamma =\)</span> 71. At the bottom of the band: 40</li>
+</ul>
+</div>
+<div class="source">
+<p>Source: Ken French and FRED, 1948–2025</p>
+</div>
+</section>
+<section id="what-does-that-much-risk-aversion-mean" class="slide level2">
+<h2>What Does That Much Risk Aversion Mean?</h2>
+<ul>
+<li>A coin flip sets your consumption for good: 50 thousand a year, or 100 thousand</li>
+<li>What sure amount would you take instead?</li>
+</ul>
+<div class="fragment">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Risk aversion</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">10</th>
+<th style="text-align: center;">26</th>
+<th style="text-align: center;">71</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Sure amount, in thousands</td>
+<td style="text-align: center;">70.7</td>
+<td style="text-align: center;">66.7</td>
+<td style="text-align: center;">58.6</td>
+<td style="text-align: center;">54.0</td>
+<td style="text-align: center;">51.4</td>
+<td style="text-align: center;">50.5</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><span class="alert">Exercise: derive these numbers</span></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li><span class="citation" data-cites="Mehra1985">Mehra and Prescott (<a href="#/references" role="doc-biblioref" onclick="">1985</a>)</span> take <span class="math inline">\(\gamma \leq 10\)</span> as the range the evidence allows</li>
+<li><span class="todo">The gamble follows <span class="citation" data-cites="MankiwZeldes1991">Mankiw and Zeldes (<a href="#/references" role="doc-biblioref" onclick="">1991</a>)</span></span></li>
+</ul>
+</div>
+</section>
+<section id="section-2" class="slide level2 standout" data-background-color="var(--slate)" data-visibility="uncounted">
+<h2>&nbsp;</h2>
+<div class="standout-body">
+<p>Questions?</p>
+</div>
+</section></section>
+<section>
+<section id="the-mehra-prescott-economy" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>The Mehra-Prescott Economy</h1>
+
+</section>
+<section id="from-a-formula-to-an-economy" class="slide level2">
+<h2>From a Formula to an Economy</h2>
+<ul>
+<li>So far we took consumption and returns from the data, one formula at a time</li>
+<li><span class="citation" data-cites="Mehra1985">Mehra and Prescott (<a href="#/references" role="doc-biblioref" onclick="">1985</a>)</span> close the model: one tree and one investor, as in <span class="citation" data-cites="Lucas1978">Lucas (<a href="#/references" role="doc-biblioref" onclick="">1978</a>)</span></li>
+<li>Consumption growth is the only primitive. Returns come out of the model</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>In a standard general equilibrium economy, how large can the equity premium be?</li>
+<li>And what does the risk-free rate look like in that same economy?</li>
+</ul>
+</div>
+</section>
+<section id="the-mehra-prescott-economy-1" class="slide level2 tightmath">
+<h2>The Mehra-Prescott Economy</h2>
+<ul>
+<li>A representative investor with power utility and <span class="math inline">\(\beta \in (0, 1)\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\E_0\left[\sum_{t=0}^\infty \beta^t\, \frac{C_t^{1-\gamma}}{1-\gamma}\right]
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>One tree, in unit supply. Its perishable dividend grows at a random rate:</li>
+</ul>
+<p><span class="math display">\[
+D_{t+1} = G_{t+1}\, D_t, \qquad G_{t+1} \in \{\lambda_1, \ldots, \lambda_n\}
+\]</span></p>
+<ul>
+<li>Growth follows an ergodic Markov chain: <span class="math inline">\(\Pr\left(G_{t+1} = \lambda_j \mid G_t = \lambda_i\right) = \phi_{ij}\)</span></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li><span class="citation" data-cites="Lucas1978">Lucas (<a href="#/references" role="doc-biblioref" onclick="">1978</a>)</span> put the chain on the dividend’s <em>level</em>. Why move it to growth?</li>
+</ul>
+</div>
+</section>
+<section id="the-household-problem" class="slide level2 tightmath">
+<h2>The Household Problem</h2>
+<ul>
+<li>She chooses consumption <span class="math inline">\(C_t\)</span>, shares of the tree <span class="math inline">\(\theta_{t+1}\)</span> and one-period bonds <span class="math inline">\(B_{t+1}\)</span></li>
+<li>The tree costs <span class="math inline">\(P_t\)</span>. A bond that pays one unit tomorrow costs <span class="math inline">\(1/R_{f,t}\)</span></li>
+</ul>
+<p><span class="math display">\[
+\begin{aligned}
+\max_{\{C_t,\, \theta_{t+1},\, B_{t+1}\}_{t \ge 0}} \quad &amp; \E_0\left[\sum_{t=0}^\infty \beta^t\, \frac{C_t^{1-\gamma}}{1-\gamma}\right] \\
+\text{s.t.} \quad &amp; C_t + P_t\, \theta_{t+1} + \frac{B_{t+1}}{R_{f,t}} \leq (P_t + D_t)\, \theta_t + B_t \quad \text{for all } t
+\end{aligned}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Her state: holdings <span class="math inline">\((\theta_t, B_t)\)</span>, the dividend <span class="math inline">\(D_t\)</span> and the growth state <span class="math inline">\(G_t\)</span></li>
+<li>Markets clear: <span class="math inline">\(\theta_t = 1\)</span> and <span class="math inline">\(B_t = 0\)</span>, so <span class="math inline">\(C_t = D_t\)</span></li>
+</ul>
+</div>
+</section>
+<section id="the-first-order-conditions" class="slide level2 tightmath">
+<h2>The First-Order Conditions</h2>
+<ul>
+<li>Let <span class="math inline">\(\beta^t \Lambda_t\)</span> be the multiplier on the budget constraint of date <span class="math inline">\(t\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+C_t^{-\gamma} = \Lambda_t, \qquad \frac{\Lambda_t}{R_{f,t}} = \beta\, \E_t[\Lambda_{t+1}], \qquad \Lambda_t\, P_t = \beta\, \E_t\left[\Lambda_{t+1} (P_{t+1} + D_{t+1})\right]
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Define the SDF, <span class="math inline">\(m_{t+1} \equiv \beta\, \frac{\Lambda_{t+1}}{\Lambda_t} = \beta \left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\E_t[m_{t+1}]\, R_{f,t} = 1, \qquad \E_t[m_{t+1}\, R_{t+1}] = 1 \quad \text{with} \quad R_{t+1} \equiv \frac{P_{t+1} + D_{t+1}}{P_t}
+\]</span></p>
+<ul>
+<li>These equations are no surprise if you got this far in the class</li>
+</ul>
+</div>
+</section>
+<section id="pricing-the-tree" class="slide level2 tightmath">
+<h2>Pricing the Tree</h2>
+<ul>
+<li>Iterate the equation for the tree forward and rule out bubbles:</li>
+</ul>
+<p><span class="math display">\[
+P_t = \E_t\left[\sum_{j=1}^\infty \beta^j \left(\frac{C_{t+j}}{C_t}\right)^{-\gamma} D_{t+j}\right]
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Markets clear, so <span class="math inline">\(C_t = D_t\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\frac{P_t}{D_t} = \E_t\left[\sum_{j=1}^\infty \beta^j \left(\frac{D_{t+j}}{D_t}\right)^{1-\gamma}\right]
+\]</span></p>
+</div>
+<div class="fragment">
+<ul>
+<li>Only future growth rates appear, and growth is Markov. So <span class="math inline">\(P_t / D_t = f(G_t)\)</span></li>
+<li>With <span class="math inline">\(n\)</span> states there are <span class="math inline">\(n\)</span> unknowns: <span class="math inline">\(f_i \equiv f(\lambda_i)\)</span></li>
+<li><span class="alert">Exercise: show that <span class="math inline">\(P_t / D_t = \beta / (1 - \beta)\)</span> in every state when <span class="math inline">\(\gamma = 1\)</span></span></li>
+</ul>
+</div>
+</section>
+<section id="solving-a-linear-system" class="slide level2 tightmath">
+<h2>Solving a Linear System</h2>
+<ul>
+<li>Divide <span class="math inline">\(P_t = \E_t[m_{t+1}(P_{t+1} + D_{t+1})]\)</span> by <span class="math inline">\(D_t\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+f_i = \beta \sum_{j=1}^n \phi_{ij}\, \lambda_j^{1-\gamma}\, (f_j + 1), \qquad i = 1, \ldots, n
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Stack <span class="math inline">\(F \equiv (f_1, \ldots, f_n)^\top\)</span>. Let <span class="math inline">\(\mathbf{A}\)</span> be the <span class="math inline">\(n \times n\)</span> matrix with entries <span class="math inline">\(a_{ij} \equiv \beta\, \phi_{ij}\, \lambda_j^{1-\gamma}\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+F = \mathbf{A} F + \mathbf{A} \mathbf{1} \implies F = (\mathbf{I} - \mathbf{A})^{-1} \mathbf{A} \mathbf{1} = \sum_{k=1}^\infty \mathbf{A}^k \mathbf{1}
+\]</span></p>
+</div>
+<div class="fragment">
+<ul>
+<li>Finite sum <span class="math inline">\(\iff\)</span> spectral radius of <span class="math inline">\(\mathbf{A}\)</span> below one <span class="citation" data-cites="Mehra1985">(<a href="#/references" role="doc-biblioref" onclick="">Mehra and Prescott 1985</a>)</span></li>
+<li><span class="alert">Exercise: why is it not enough that <span class="math inline">\(\mathbf{I} - \mathbf{A}\)</span> is invertible?</span></li>
+</ul>
+</div>
+</section>
+<section id="equilibrium-returns" class="slide level2">
+<h2>Equilibrium Returns</h2>
+<ul>
+<li>The risk-free rate when today’s growth state is <span class="math inline">\(\lambda_i\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+R_{f,i} = \frac{1}{\E_t[m_{t+1}]} = \frac{1}{\beta \sum_{j=1}^n \phi_{ij}\, \lambda_j^{-\gamma}}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>The gross return on the tree from state <span class="math inline">\(i\)</span> to state <span class="math inline">\(j\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+R_{ij} = \frac{P_{t+1} + D_{t+1}}{P_t} = \lambda_j\, \frac{f_j + 1}{f_i}
+\]</span></p>
+</div>
+<div class="fragment">
+<ul>
+<li>Returns depend on growth states only. The level of the dividend drops out</li>
+</ul>
+</div>
+</section>
+<section id="unconditional-averages" class="slide level2">
+<h2>Unconditional Averages</h2>
+<ul>
+<li>Let <span class="math inline">\(\pi\)</span> be the stationary distribution of the chain:</li>
+</ul>
+<p><span class="math display">\[
+\pi^\top = \pi^\top \Phi, \qquad \sum_{i=1}^n \pi_i = 1
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Average returns and the average premium:</li>
+</ul>
+<p><span class="math display">\[
+\bar R_f = \sum_{i=1}^n \pi_i\, R_{f,i}, \qquad \bar R = \sum_{i=1}^n \pi_i \sum_{j=1}^n \phi_{ij}\, R_{ij}, \qquad \text{premium} = \bar R - \bar R_f
+\]</span></p>
+</div>
+<div class="fragment">
+<ul>
+<li>These are the two numbers the model must deliver</li>
+</ul>
+</div>
+</section>
+<section id="section-3" class="slide level2 standout" data-background-color="var(--slate)" data-visibility="uncounted">
+<h2>&nbsp;</h2>
+<div class="standout-body">
+<p>Questions?</p>
+</div>
+</section>
+<section id="taking-the-model-to-the-data" class="slide level2 tightmath">
+<h2>Taking the Model to the Data</h2>
+<ul>
+<li>Preferences: <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\gamma\)</span>. Technology: the <span class="math inline">\(\lambda_i\)</span> and <span class="math inline">\(\Phi\)</span></li>
+<li>Two growth states and three parameters:</li>
+</ul>
+<p><span class="math display">\[
+\lambda_1 = 1 + \mu + \delta, \qquad \lambda_2 = 1 + \mu - \delta, \qquad \Phi = \begin{bmatrix} \phi &amp; 1 - \phi \\ 1 - \phi &amp; \phi \end{bmatrix}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Growth then has mean <span class="math inline">\(1 + \mu\)</span>, standard deviation <span class="math inline">\(\delta\)</span> and autocorrelation <span class="math inline">\(2\phi - 1\)</span></li>
+<li><span class="alert">Exercise: check the three moments</span></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>US consumption per capita, 1889–1978: <span class="math inline">\({\mu = 0.018}\)</span>, <span class="math inline">\({\delta = 0.036}\)</span>, <span class="math inline">\({\phi = 0.43}\)</span></li>
+<li>Targets: a real risk-free rate of 0.80% and an equity premium of 6.18%</li>
+</ul>
+<div class="source">
+<p>Source: <span class="citation" data-cites="Mehra1985">Mehra and Prescott (<a href="#/references" role="doc-biblioref" onclick="">1985</a>)</span>, Table 1</p>
+</div>
+</div>
+</section>
+<section id="how-far-is-the-model-from-the-data" class="slide level2">
+<h2>How Far Is the Model From the Data?</h2>
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="778" data-source-offset="-171"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 777;"><span id="cb1-778"><a href="" aria-label="778"></a>ojsLocal <span class="op">=</span> require<span class="op">.</span><span class="fu">alias</span>({</span>
+<span id="cb1-779"><a href="" aria-label="779"></a>  <span class="st">"d3@7.8.5/dist/d3.min.js"</span><span class="op">:</span> <span class="st">"../_libs/ojs/d3-7.8.5.min.js"</span><span class="op">,</span></span>
+<span id="cb1-780"><a href="" aria-label="780"></a>  <span class="st">"htl@0.3.1/dist/htl.min.js"</span><span class="op">:</span> <span class="st">"../_libs/ojs/htl-0.3.1.min.js"</span></span>
+<span id="cb1-781"><a href="" aria-label="781"></a>})</span>
+<span id="cb1-782"><a href="" aria-label="782"></a>d3 <span class="op">=</span> <span class="fu">ojsLocal</span>(<span class="st">"d3@7.8.5/dist/d3.min.js"</span>)</span>
+<span id="cb1-783"><a href="" aria-label="783"></a>htl <span class="op">=</span> <span class="fu">ojsLocal</span>(<span class="st">"htl@0.3.1/dist/htl.min.js"</span>)</span>
+<span id="cb1-784"><a href="" aria-label="784"></a>html <span class="op">=</span> htl<span class="op">.</span><span class="at">html</span></span>
+<span id="cb1-785"><a href="" aria-label="785"></a>svg <span class="op">=</span> htl<span class="op">.</span><span class="at">svg</span></span>
+<span id="cb1-786"><a href="" aria-label="786"></a>Plot <span class="op">=</span> <span class="fu">ojsLocal</span>(<span class="st">"../_libs/ojs/plot-0.6.11.umd.min.js"</span>)</span>
+<span id="cb1-787"><a href="" aria-label="787"></a>Inputs <span class="op">=</span> <span class="fu">ojsLocal</span>(<span class="st">"../_libs/ojs/inputs-0.10.6.min.js"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<p>Average risk-free rate and equity premium in the model, for each pair <span class="math inline">\((\gamma, \beta)\)</span></p>
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="818" data-source-offset="-108"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 817;"><span id="cb2-818"><a href="" aria-label="818"></a>mpPar <span class="op">=</span> ({<span class="dt">mu</span><span class="op">:</span> <span class="fl">0.018</span><span class="op">,</span> <span class="dt">delta</span><span class="op">:</span> <span class="fl">0.036</span><span class="op">,</span> <span class="dt">phi</span><span class="op">:</span> <span class="fl">0.43</span>})</span>
+<span id="cb2-819"><a href="" aria-label="819"></a></span>
+<span id="cb2-820"><a href="" aria-label="820"></a><span class="co">// A has entries beta * phi_ij * lambda_j^(1 - gamma). It is positive, so its spectral radius is its larger eigenvalue</span></span>
+<span id="cb2-821"><a href="" aria-label="821"></a><span class="kw">function</span> <span class="fu">mpMatrix</span>(gam<span class="op">,</span> beta) {</span>
+<span id="cb2-822"><a href="" aria-label="822"></a>  <span class="kw">const</span> {mu<span class="op">,</span> delta<span class="op">,</span> phi} <span class="op">=</span> mpPar</span>
+<span id="cb2-823"><a href="" aria-label="823"></a>  <span class="kw">const</span> lam <span class="op">=</span> [<span class="dv">1</span> <span class="op">+</span> mu <span class="op">+</span> delta<span class="op">,</span> <span class="dv">1</span> <span class="op">+</span> mu <span class="op">-</span> delta]</span>
+<span id="cb2-824"><a href="" aria-label="824"></a>  <span class="kw">const</span> Phi <span class="op">=</span> [[phi<span class="op">,</span> <span class="dv">1</span> <span class="op">-</span> phi]<span class="op">,</span> [<span class="dv">1</span> <span class="op">-</span> phi<span class="op">,</span> phi]]</span>
+<span id="cb2-825"><a href="" aria-label="825"></a>  <span class="kw">const</span> A <span class="op">=</span> Phi<span class="op">.</span><span class="fu">map</span>(row <span class="kw">=&gt;</span> row<span class="op">.</span><span class="fu">map</span>((p<span class="op">,</span> j) <span class="kw">=&gt;</span> beta <span class="op">*</span> p <span class="op">*</span> lam[j] <span class="op">**</span> (<span class="dv">1</span> <span class="op">-</span> gam)))</span>
+<span id="cb2-826"><a href="" aria-label="826"></a>  <span class="kw">const</span> tr <span class="op">=</span> A[<span class="dv">0</span>][<span class="dv">0</span>] <span class="op">+</span> A[<span class="dv">1</span>][<span class="dv">1</span>]<span class="op">,</span> det <span class="op">=</span> A[<span class="dv">0</span>][<span class="dv">0</span>] <span class="op">*</span> A[<span class="dv">1</span>][<span class="dv">1</span>] <span class="op">-</span> A[<span class="dv">0</span>][<span class="dv">1</span>] <span class="op">*</span> A[<span class="dv">1</span>][<span class="dv">0</span>]</span>
+<span id="cb2-827"><a href="" aria-label="827"></a>  <span class="cf">return</span> {lam<span class="op">,</span> Phi<span class="op">,</span> A<span class="op">,</span> <span class="dt">radius</span><span class="op">:</span> (tr <span class="op">+</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">sqrt</span>(tr <span class="op">*</span> tr <span class="op">-</span> <span class="dv">4</span> <span class="op">*</span> det)) <span class="op">/</span> <span class="dv">2</span>}</span>
+<span id="cb2-828"><a href="" aria-label="828"></a>}</span>
+<span id="cb2-829"><a href="" aria-label="829"></a></span>
+<span id="cb2-830"><a href="" aria-label="830"></a><span class="co">// Average net risk-free rate, average premium and price-dividend ratio by state. null: the price of the tree is infinite</span></span>
+<span id="cb2-831"><a href="" aria-label="831"></a><span class="kw">function</span> <span class="fu">mpSolve</span>(gam<span class="op">,</span> beta) {</span>
+<span id="cb2-832"><a href="" aria-label="832"></a>  <span class="kw">const</span> {lam<span class="op">,</span> Phi<span class="op">,</span> A<span class="op">,</span> radius} <span class="op">=</span> <span class="fu">mpMatrix</span>(gam<span class="op">,</span> beta)</span>
+<span id="cb2-833"><a href="" aria-label="833"></a>  <span class="cf">if</span> (radius <span class="op">&gt;=</span> <span class="dv">1</span>) <span class="cf">return</span> <span class="kw">null</span></span>
+<span id="cb2-834"><a href="" aria-label="834"></a>  <span class="kw">const</span> b <span class="op">=</span> A<span class="op">.</span><span class="fu">map</span>(row <span class="kw">=&gt;</span> row[<span class="dv">0</span>] <span class="op">+</span> row[<span class="dv">1</span>])                              <span class="co">// A times a vector of ones</span></span>
+<span id="cb2-835"><a href="" aria-label="835"></a>  <span class="kw">const</span> d <span class="op">=</span> (<span class="dv">1</span> <span class="op">-</span> A[<span class="dv">0</span>][<span class="dv">0</span>]) <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> A[<span class="dv">1</span>][<span class="dv">1</span>]) <span class="op">-</span> A[<span class="dv">0</span>][<span class="dv">1</span>] <span class="op">*</span> A[<span class="dv">1</span>][<span class="dv">0</span>]          <span class="co">// det(I - A)</span></span>
+<span id="cb2-836"><a href="" aria-label="836"></a>  <span class="kw">const</span> f <span class="op">=</span> [((<span class="dv">1</span> <span class="op">-</span> A[<span class="dv">1</span>][<span class="dv">1</span>]) <span class="op">*</span> b[<span class="dv">0</span>] <span class="op">+</span> A[<span class="dv">0</span>][<span class="dv">1</span>] <span class="op">*</span> b[<span class="dv">1</span>]) <span class="op">/</span> d<span class="op">,</span> (A[<span class="dv">1</span>][<span class="dv">0</span>] <span class="op">*</span> b[<span class="dv">0</span>] <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> A[<span class="dv">0</span>][<span class="dv">0</span>]) <span class="op">*</span> b[<span class="dv">1</span>]) <span class="op">/</span> d]</span>
+<span id="cb2-837"><a href="" aria-label="837"></a>  <span class="kw">const</span> Rf <span class="op">=</span> Phi<span class="op">.</span><span class="fu">map</span>(row <span class="kw">=&gt;</span> <span class="dv">1</span> <span class="op">/</span> (beta <span class="op">*</span> (row[<span class="dv">0</span>] <span class="op">*</span> lam[<span class="dv">0</span>] <span class="op">**</span> <span class="op">-</span>gam <span class="op">+</span> row[<span class="dv">1</span>] <span class="op">*</span> lam[<span class="dv">1</span>] <span class="op">**</span> <span class="op">-</span>gam)))</span>
+<span id="cb2-838"><a href="" aria-label="838"></a>  <span class="kw">const</span> R <span class="op">=</span> Phi<span class="op">.</span><span class="fu">map</span>((row<span class="op">,</span> i) <span class="kw">=&gt;</span> (row[<span class="dv">0</span>] <span class="op">*</span> lam[<span class="dv">0</span>] <span class="op">*</span> (f[<span class="dv">0</span>] <span class="op">+</span> <span class="dv">1</span>) <span class="op">+</span> row[<span class="dv">1</span>] <span class="op">*</span> lam[<span class="dv">1</span>] <span class="op">*</span> (f[<span class="dv">1</span>] <span class="op">+</span> <span class="dv">1</span>)) <span class="op">/</span> f[i])</span>
+<span id="cb2-839"><a href="" aria-label="839"></a>  <span class="kw">const</span> rf <span class="op">=</span> (Rf[<span class="dv">0</span>] <span class="op">+</span> Rf[<span class="dv">1</span>]) <span class="op">/</span> <span class="dv">2</span> <span class="op">-</span> <span class="dv">1</span>                                   <span class="co">// the stationary distribution is (1/2, 1/2)</span></span>
+<span id="cb2-840"><a href="" aria-label="840"></a>  <span class="cf">return</span> {gam<span class="op">,</span> beta<span class="op">,</span> rf<span class="op">,</span> <span class="dt">prem</span><span class="op">:</span> (R[<span class="dv">0</span>] <span class="op">+</span> R[<span class="dv">1</span>]) <span class="op">/</span> <span class="dv">2</span> <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> rf<span class="op">,</span> f}</span>
+<span id="cb2-841"><a href="" aria-label="841"></a>}</span>
+<span id="cb2-842"><a href="" aria-label="842"></a></span>
+<span id="cb2-843"><a href="" aria-label="843"></a><span class="co">// Boundary of the admissible set (gamma &lt;= 10, beta &lt; 1), as a closed polygon of {rf, prem} points</span></span>
+<span id="cb2-844"><a href="" aria-label="844"></a><span class="kw">function</span> <span class="fu">mpRegion</span>() {</span>
+<span id="cb2-845"><a href="" aria-label="845"></a>  <span class="kw">const</span> pts <span class="op">=</span> []</span>
+<span id="cb2-846"><a href="" aria-label="846"></a>  <span class="cf">for</span> (<span class="kw">let</span> k <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> k <span class="op">&lt;=</span> <span class="dv">200</span><span class="op">;</span> k<span class="op">++</span>) {                                     <span class="co">// left edge: the largest admissible beta</span></span>
+<span id="cb2-847"><a href="" aria-label="847"></a>    <span class="kw">const</span> gam <span class="op">=</span> <span class="fl">0.05</span> <span class="op">*</span> k</span>
+<span id="cb2-848"><a href="" aria-label="848"></a>    pts<span class="op">.</span><span class="fu">push</span>(<span class="fu">mpSolve</span>(gam<span class="op">,</span> <span class="fl">0.9999</span> <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">1</span><span class="op">,</span> <span class="dv">1</span> <span class="op">/</span> <span class="fu">mpMatrix</span>(gam<span class="op">,</span> <span class="dv">1</span>)<span class="op">.</span><span class="at">radius</span>)))</span>
+<span id="cb2-849"><a href="" aria-label="849"></a>  }</span>
+<span id="cb2-850"><a href="" aria-label="850"></a>  <span class="cf">for</span> (<span class="kw">let</span> k <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> k <span class="op">&lt;=</span> <span class="dv">40</span><span class="op">;</span> k<span class="op">++</span>) pts<span class="op">.</span><span class="fu">push</span>(<span class="fu">mpSolve</span>(<span class="dv">10</span><span class="op">,</span> <span class="fl">0.9999</span> <span class="op">-</span> <span class="fl">0.005</span> <span class="op">*</span> k)) <span class="co">// top edge: gamma = 10, beta falls to 0.80</span></span>
+<span id="cb2-851"><a href="" aria-label="851"></a>  <span class="cf">return</span> [<span class="op">...</span>pts<span class="op">,</span> {<span class="dt">rf</span><span class="op">:</span> pts[pts<span class="op">.</span><span class="at">length</span> <span class="op">-</span> <span class="dv">1</span>]<span class="op">.</span><span class="at">rf</span><span class="op">,</span> <span class="dt">prem</span><span class="op">:</span> <span class="dv">0</span>}<span class="op">,</span> {<span class="dt">rf</span><span class="op">:</span> pts[<span class="dv">0</span>]<span class="op">.</span><span class="at">rf</span><span class="op">,</span> <span class="dt">prem</span><span class="op">:</span> <span class="dv">0</span>}<span class="op">,</span> pts[<span class="dv">0</span>]]</span>
+<span id="cb2-852"><a href="" aria-label="852"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-2-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-2-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="830" data-source-offset="0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 829;"><span id="cb3-830"><a href="" aria-label="830"></a>viewof mp <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb3-831"><a href="" aria-label="831"></a>  <span class="dt">gam</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.5</span><span class="op">,</span> <span class="dv">40</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Risk aversion γ"</span>})<span class="op">,</span></span>
+<span id="cb3-832"><a href="" aria-label="832"></a>  <span class="dt">beta</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.90</span><span class="op">,</span> <span class="fl">1.15</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.99</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.005</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Discount factor β"</span>})</span>
+<span id="cb3-833"><a href="" aria-label="833"></a>}<span class="op">,</span> {<span class="dt">template</span><span class="op">:</span> ({gam<span class="op">,</span> beta}) <span class="kw">=&gt;</span> {</span>
+<span id="cb3-834"><a href="" aria-label="834"></a>  <span class="cf">for</span> (<span class="kw">const</span> [el<span class="op">,</span> w] <span class="kw">of</span> [[gam<span class="op">,</span> <span class="st">"170px"</span>]<span class="op">,</span> [beta<span class="op">,</span> <span class="st">"190px"</span>]]) {</span>
+<span id="cb3-835"><a href="" aria-label="835"></a>    el<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="fu">setProperty</span>(<span class="st">"--input-width"</span><span class="op">,</span> <span class="st">"310px"</span>)</span>
+<span id="cb3-836"><a href="" aria-label="836"></a>    el<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="fu">setProperty</span>(<span class="st">"--label-width"</span><span class="op">,</span> w)</span>
+<span id="cb3-837"><a href="" aria-label="837"></a>    el<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">maxWidth</span> <span class="op">=</span> <span class="st">"none"</span></span>
+<span id="cb3-838"><a href="" aria-label="838"></a>  }</span>
+<span id="cb3-839"><a href="" aria-label="839"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div style="display: flex; justify-content: center; align-items: center; column-gap: 40px"&gt;</span><span class="sc">${</span>gam<span class="sc">}${</span>beta<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span></span>
+<span id="cb3-840"><a href="" aria-label="840"></a>}})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="1" data-source-offset="-0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a href="" aria-label="1"></a>mpNow <span class="op">=</span> <span class="fu">mpSolve</span>(mp<span class="op">.</span><span class="at">gam</span><span class="op">,</span> mp<span class="op">.</span><span class="at">beta</span>)</span>
+<span id="cb4-2"><a href="" aria-label="2"></a></span>
+<span id="cb4-3"><a href="" aria-label="3"></a><span class="co">// The range Mehra and Prescott allow</span></span>
+<span id="cb4-4"><a href="" aria-label="4"></a>mpInside <span class="op">=</span> mp<span class="op">.</span><span class="at">gam</span> <span class="op">&lt;=</span> <span class="dv">10</span> <span class="op">&amp;&amp;</span> mp<span class="op">.</span><span class="at">beta</span> <span class="op">&lt;</span> <span class="dv">1</span> <span class="op">-</span> <span class="fl">1e-9</span></span>
+<span id="cb4-5"><a href="" aria-label="5"></a></span>
+<span id="cb4-6"><a href="" aria-label="6"></a>mpColor <span class="op">=</span> mpInside <span class="op">?</span> <span class="st">"#EB811B"</span> <span class="op">:</span> <span class="st">"#C62828"</span></span>
+<span id="cb4-7"><a href="" aria-label="7"></a></span>
+<span id="cb4-8"><a href="" aria-label="8"></a><span class="co">// Where the model goes as gamma moves, at the current beta</span></span>
+<span id="cb4-9"><a href="" aria-label="9"></a>mpPath <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">2</span><span class="op">,</span> <span class="dv">161</span>)<span class="op">.</span><span class="fu">map</span>(k <span class="kw">=&gt;</span> <span class="fu">mpSolve</span>(k <span class="op">/</span> <span class="dv">4</span><span class="op">,</span> mp<span class="op">.</span><span class="at">beta</span>))<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d <span class="op">!==</span> <span class="kw">null</span>)</span>
+<span id="cb4-10"><a href="" aria-label="10"></a></span>
+<span id="cb4-11"><a href="" aria-label="11"></a>mpArea <span class="op">=</span> <span class="fu">mpRegion</span>()</span>
+<span id="cb4-12"><a href="" aria-label="12"></a></span>
+<span id="cb4-13"><a href="" aria-label="13"></a>mpData <span class="op">=</span> ({<span class="dt">rf</span><span class="op">:</span> <span class="fl">0.0080</span><span class="op">,</span> <span class="dt">prem</span><span class="op">:</span> <span class="fl">0.0618</span>})</span>
+<span id="cb4-14"><a href="" aria-label="14"></a></span>
+<span id="cb4-15"><a href="" aria-label="15"></a><span class="co">// Fixed decimals, with a true minus sign and no "−0.0"</span></span>
+<span id="cb4-16"><a href="" aria-label="16"></a>mpFmt <span class="op">=</span> (x<span class="op">,</span> k) <span class="kw">=&gt;</span> (<span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(x) <span class="op">&lt;</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="dv">10</span> <span class="op">**</span> <span class="op">-</span>k <span class="op">?</span> <span class="dv">0</span> <span class="op">:</span> x)<span class="op">.</span><span class="fu">toFixed</span>(k)<span class="op">.</span><span class="fu">replace</span>(<span class="st">"-"</span><span class="op">,</span> <span class="st">"−"</span>)</span>
+<span id="cb4-17"><a href="" aria-label="17"></a></span>
+<span id="cb4-18"><a href="" aria-label="18"></a><span class="fu">html</span><span class="vs">`&lt;div style="text-align: center; font-size: 18px; line-height: 28px; height: 28px; margin: 4px 0; white-space: nowrap"&gt;</span></span>
+<span id="cb4-19"><a href="" aria-label="19"></a><span class="vs">  </span><span class="sc">${</span>mpNow <span class="op">===</span> <span class="kw">null</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;b style="color: #C62828"&gt;No equilibrium: the price of the tree is infinite&lt;/b&gt;`</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;span&gt;</span></span>
+<span id="cb4-20"><a href="" aria-label="20"></a><span class="vs">  Risk-free rate: &lt;b style="color: </span><span class="sc">${</span>mpColor<span class="sc">}</span><span class="vs">"&gt;</span><span class="sc">${</span><span class="fu">mpFmt</span>(<span class="dv">100</span> <span class="op">*</span> mpNow<span class="op">.</span><span class="at">rf</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">%&lt;/b&gt;</span></span>
+<span id="cb4-21"><a href="" aria-label="21"></a><span class="vs">  &amp;nbsp;·&amp;nbsp; Equity premium: &lt;b style="color: </span><span class="sc">${</span>mpColor<span class="sc">}</span><span class="vs">"&gt;</span><span class="sc">${</span><span class="fu">mpFmt</span>(<span class="dv">100</span> <span class="op">*</span> mpNow<span class="op">.</span><span class="at">prem</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">%&lt;/b&gt;</span></span>
+<span id="cb4-22"><a href="" aria-label="22"></a><span class="vs">  &amp;nbsp;·&amp;nbsp; Price-dividend ratio: </span><span class="sc">${</span><span class="fu">mpFmt</span>(mpNow<span class="op">.</span><span class="at">f</span>[<span class="dv">0</span>]<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> after high growth, </span><span class="sc">${</span><span class="fu">mpFmt</span>(mpNow<span class="op">.</span><span class="at">f</span>[<span class="dv">1</span>]<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> after low</span></span>
+<span id="cb4-23"><a href="" aria-label="23"></a><span class="vs">  </span><span class="sc">${</span>mpInside <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;span style="color: #C62828"&gt;&amp;nbsp;·&amp;nbsp; Outside the paper's range&lt;/span&gt;`</span><span class="sc">}</span><span class="vs">&lt;/span&gt;`</span><span class="sc">}</span></span>
+<span id="cb4-24"><a href="" aria-label="24"></a><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb4-25"><a href="" aria-label="25"></a><span class="sc">${</span>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb4-26"><a href="" aria-label="26"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">1100</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">346</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">75</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">54</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">marginTop</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span></span>
+<span id="cb4-27"><a href="" aria-label="27"></a>  <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="st">"18px"</span><span class="op">,</span> <span class="dt">fontFamily</span><span class="op">:</span> <span class="st">"Arial, Arimo, sans-serif"</span>}<span class="op">,</span></span>
+<span id="cb4-28"><a href="" aria-label="28"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Average risk-free rate"</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="op">-</span><span class="fl">0.02</span><span class="op">,</span> <span class="fl">0.20</span>]<span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> v <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">mpFmt</span>(<span class="dv">100</span> <span class="op">*</span> v<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> <span class="dv">11</span>}<span class="op">,</span></span>
+<span id="cb4-29"><a href="" aria-label="29"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Average equity premium"</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="fl">0.12</span>]<span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> <span class="st">"%"</span><span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> <span class="dv">6</span>}<span class="op">,</span></span>
+<span id="cb4-30"><a href="" aria-label="30"></a>  <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span></span>
+<span id="cb4-31"><a href="" aria-label="31"></a>  <span class="dt">clip</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span></span>
+<span id="cb4-32"><a href="" aria-label="32"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb4-33"><a href="" aria-label="33"></a>    Plot<span class="op">.</span><span class="fu">frame</span>({<span class="dt">stroke</span><span class="op">:</span> <span class="st">"black"</span>})<span class="op">,</span></span>
+<span id="cb4-34"><a href="" aria-label="34"></a>    Plot<span class="op">.</span><span class="fu">line</span>(mpArea<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"rf"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"prem"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#0072BC"</span><span class="op">,</span> <span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.25</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#0072BC"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">1</span>})<span class="op">,</span></span>
+<span id="cb4-35"><a href="" aria-label="35"></a>    Plot<span class="op">.</span><span class="fu">line</span>(mpPath<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"rf"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"prem"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#2D3E50"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.5</span><span class="op">,</span> <span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.6</span>})<span class="op">,</span></span>
+<span id="cb4-36"><a href="" aria-label="36"></a>    Plot<span class="op">.</span><span class="fu">text</span>([<span class="st">"γ ≤ 10 and β &lt; 1"</span>]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="fl">0.198</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">0.036</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"end"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#0072BC"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">5</span>})<span class="op">,</span></span>
+<span id="cb4-37"><a href="" aria-label="37"></a>    Plot<span class="op">.</span><span class="fu">dot</span>([mpData]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"rf"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"prem"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">8</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#2D3E50"</span>})<span class="op">,</span></span>
+<span id="cb4-38"><a href="" aria-label="38"></a>    Plot<span class="op">.</span><span class="fu">text</span>([mpData]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"rf"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"prem"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="dv">16</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> () <span class="kw">=&gt;</span> <span class="st">"Data, 1889–1978"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#2D3E50"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="st">"bold"</span>})<span class="op">,</span></span>
+<span id="cb4-39"><a href="" aria-label="39"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(mpNow <span class="op">===</span> <span class="kw">null</span> <span class="op">?</span> [] <span class="op">:</span> [mpNow]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"rf"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"prem"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> mpColor<span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span>})</span>
+<span id="cb4-40"><a href="" aria-label="40"></a>  ]</span>
+<span id="cb4-41"><a href="" aria-label="41"></a>})<span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-8" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li>Shaded: <span class="math inline">\(\gamma \leq 10\)</span> and <span class="math inline">\(\beta &lt; 1\)</span>. Below a 4% risk-free rate, the premium is at most 0.37%</li>
+<li><span class="alert">Exercise: hit the data. Would you defend those parameters in a seminar?</span></li>
+</ul>
+<div class="source">
+<p>Source: <span class="citation" data-cites="Mehra1985">Mehra and Prescott (<a href="#/references" role="doc-biblioref" onclick="">1985</a>)</span>, Table 1</p>
+</div>
+</section>
+<section id="section-4" class="slide level2 standout" data-background-color="var(--slate)" data-visibility="uncounted">
+<h2>&nbsp;</h2>
+<div class="standout-body">
+<p>Questions?</p>
+</div>
+</section></section>
+<section>
+<section id="the-risk-free-rate-puzzle" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>The Risk-Free Rate Puzzle</h1>
+
+</section>
+<section id="the-risk-free-rate-puzzle-1" class="slide level2">
+<h2>The Risk-Free Rate Puzzle</h2>
+<ul>
+<li>The equity premium puzzle has a close cousin, due to <span class="citation" data-cites="Weil1989">Weil (<a href="#/references" role="doc-biblioref" onclick="">1989</a>)</span></li>
+<li>Maybe everything we thought about <span class="math inline">\(\gamma\)</span> is wrong. Why not accept a large one?</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>Then look at the other formula, with <span class="math inline">\(g \equiv \E[\Delta c_{t+1}]\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+r_f = -\log \beta + \gamma\, g - \tfrac{1}{2} \gamma^2 \sigma_c^2
+\]</span></p>
+<ul>
+<li>In our data, <span class="math inline">\(g =\)</span> 2.1% and <span class="math inline">\(\sigma_c^2 =\)</span> 0.04%</li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>Moderate <span class="math inline">\(\gamma\)</span>: growth dominates, and each unit of <span class="math inline">\(\gamma\)</span> adds about two points</li>
+<li>Any intuition why? What would break this result?</li>
+</ul>
+</div>
+</section>
+<section id="too-much-growth-too-little-fear" class="slide level2">
+<h2>Too Much Growth, Too Little Fear</h2>
+<p><span class="math display">\[
+r_f = -\log \beta + \gamma\, g - \tfrac{1}{2} \gamma^2 \sigma_c^2, \qquad \beta = 0.99
+\]</span></p>
+<div class="r-stack">
+<div id="0629d028" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="lecture04_files/figure-revealjs/cell-8-output-1.svg" class="quarto-figure quarto-figure-center" alt="Real risk-free rate against risk aversion from 0 to 120. A dashed line, the growth term alone, rises steeply. A horizontal line marks the rate in the data, 0.5 percent."></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="1">
+<div id="1dd1c8d1" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="lecture04_files/figure-revealjs/cell-9-output-1.svg" class="quarto-figure quarto-figure-center" alt="Same chart with the full formula, a parabola that peaks near 59 percent at a risk aversion of 56. It marks 43 percent at a risk aversion of 26 and 55 percent at 71."></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="1">
+<ul>
+<li>The risk aversion that fits the premium puts the real rate at 43% or 55%. The data: 0.5%</li>
+<li>Precaution takes over only beyond <span class="math inline">\(\gamma =\)</span> 56</li>
+</ul>
+</div>
+<div class="source">
+<p>Source: Ken French and FRED, 1948–2025</p>
+</div>
+</section>
+<section id="risk-aversion-and-intertemporal-substitution" class="slide level2">
+<h2>Risk Aversion and Intertemporal Substitution</h2>
+<ul>
+<li>Power utility asks one parameter to do two jobs</li>
+<li><strong>Across states:</strong> relative risk aversion is <span class="math inline">\(\gamma\)</span></li>
+<li><strong>Across dates:</strong> solve the risk-free rate formula for expected growth</li>
+</ul>
+<p><span class="math display">\[
+\E_t[\Delta c_{t+1}] = \frac{1}{\gamma} \left(r_{f,t} + \log \beta\right) + \frac{\gamma}{2}\, \sigma_c^2
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>The slope is the elasticity of intertemporal substitution: <span class="math inline">\(\text{EIS} = 1/\gamma\)</span></li>
+<li><span class="math inline">\(\uparrow \gamma \implies\)</span> more risk averse <strong>and</strong> less willing to shift consumption over time</li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>The premium asks for a large <span class="math inline">\(\gamma\)</span>. The risk-free rate asks for a small one</li>
+<li>Must the same number govern both?</li>
+</ul>
+</div>
+</section>
+<section id="section-5" class="slide level2 standout" data-background-color="var(--slate)" data-visibility="uncounted">
+<h2>&nbsp;</h2>
+<div class="standout-body">
+<p>Questions?</p>
+</div>
+</section></section>
+<section>
+<section id="other-countries-and-the-ways-out" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>Other Countries and the Ways Out</h1>
+
+</section>
+<section id="not-only-in-the-united-states" class="slide level2 sc88">
+<h2>Not Only in the United States</h2>
+<div class="camptable">
+<table class="caption-top">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 13%">
+<col style="width: 6%">
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Country</th>
+<th style="text-align: left;">From</th>
+<th style="text-align: right;">Stocks</th>
+<th style="text-align: right;">Their volatility</th>
+<th style="text-align: right;">Bills</th>
+<th style="text-align: right;">Consumption growth</th>
+<th style="text-align: right;">Its volatility</th>
+<th style="text-align: right;">Risk aversion,<br>correlation of one</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">United States</td>
+<td style="text-align: left;">1947Q2</td>
+<td style="text-align: right;">6.85</td>
+<td style="text-align: right;">15.98</td>
+<td style="text-align: right;">0.72</td>
+<td style="text-align: right;">1.74</td>
+<td style="text-align: right;">1.64</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Australia</td>
+<td style="text-align: left;">1970Q1</td>
+<td style="text-align: right;">3.84</td>
+<td style="text-align: right;">20.75</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">1.82</td>
+<td style="text-align: right;">1.77</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Canada</td>
+<td style="text-align: left;">1970Q2</td>
+<td style="text-align: right;">5.47</td>
+<td style="text-align: right;">17.85</td>
+<td style="text-align: right;">2.07</td>
+<td style="text-align: right;">1.69</td>
+<td style="text-align: right;">1.93</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">France</td>
+<td style="text-align: left;">1973Q2</td>
+<td style="text-align: right;">7.06</td>
+<td style="text-align: right;">23.10</td>
+<td style="text-align: right;">2.08</td>
+<td style="text-align: right;">1.38</td>
+<td style="text-align: right;">1.80</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Germany</td>
+<td style="text-align: left;">1978Q4</td>
+<td style="text-align: right;">7.54</td>
+<td style="text-align: right;">23.85</td>
+<td style="text-align: right;">2.38</td>
+<td style="text-align: right;">1.74</td>
+<td style="text-align: right;">4.19</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Italy</td>
+<td style="text-align: left;">1971Q2</td>
+<td style="text-align: right;">1.51</td>
+<td style="text-align: right;">25.74</td>
+<td style="text-align: right;">1.86</td>
+<td style="text-align: right;">2.18</td>
+<td style="text-align: right;">2.23</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Japan</td>
+<td style="text-align: left;">1970Q2</td>
+<td style="text-align: right;">2.70</td>
+<td style="text-align: right;">21.41</td>
+<td style="text-align: right;">1.03</td>
+<td style="text-align: right;">1.72</td>
+<td style="text-align: right;">2.92</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Netherlands</td>
+<td style="text-align: left;">1977Q2</td>
+<td style="text-align: right;">8.57</td>
+<td style="text-align: right;">19.76</td>
+<td style="text-align: right;">2.29</td>
+<td style="text-align: right;">1.05</td>
+<td style="text-align: right;">2.21</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sweden</td>
+<td style="text-align: left;">1970Q1</td>
+<td style="text-align: right;">8.93</td>
+<td style="text-align: right;">25.16</td>
+<td style="text-align: right;">1.68</td>
+<td style="text-align: right;">1.23</td>
+<td style="text-align: right;">1.81</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Switzerland</td>
+<td style="text-align: left;">1982Q2</td>
+<td style="text-align: right;">8.14</td>
+<td style="text-align: right;">20.05</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">United Kingdom</td>
+<td style="text-align: left;">1970Q1</td>
+<td style="text-align: right;">6.33</td>
+<td style="text-align: right;">19.85</td>
+<td style="text-align: right;">1.34</td>
+<td style="text-align: right;">2.14</td>
+<td style="text-align: right;">2.68</td>
+<td style="text-align: right;">13</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fragment">
+<ul>
+<li>Stocks beat bills in 10 of 11 countries. Real bill returns are low: 0.7% to 2.4%</li>
+<li>Even granting a correlation of one, 8 countries need <span class="math inline">\(\gamma\)</span> above 10</li>
+<li>These are markets that survived the twentieth century. Does that matter?</li>
+</ul>
+<div class="source">
+<p>Source: <span class="citation" data-cites="campbell_financial_2018">Campbell (<a href="#/references" role="doc-biblioref" onclick="">2018</a>)</span> <span class="todo">table number to confirm</span>. Real, in logs, percent per year, from quarterly data ending in 2011Q2. Last column: our calculation</p>
+</div>
+</div>
+</section>
+<section id="is-there-a-puzzle-in-brazil" class="slide level2">
+<h2>Is There a Puzzle in Brazil?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 48%">
+<col style="width: 29%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Per year</th>
+<th style="text-align: right;">United States, 1948–2025</th>
+<th style="text-align: right;">Brazil, 1997–2025</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Equity premium, with the Jensen term</td>
+<td style="text-align: right;">8.5%</td>
+<td style="text-align: right;">2.9%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Its standard error</td>
+<td style="text-align: right;">1.9%</td>
+<td style="text-align: right;">5.7%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Real return on bills or the CDI</td>
+<td style="text-align: right;">0.5%</td>
+<td style="text-align: right;">6.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Consumption growth, mean</td>
+<td style="text-align: right;">2.1%</td>
+<td style="text-align: right;">1.3%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Consumption growth, volatility</td>
+<td style="text-align: right;">1.9%</td>
+<td style="text-align: right;">3.2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Correlation of stocks and consumption growth</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">0.21</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Risk aversion that fits the premium</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<ul>
+<li><span class="math inline">\(\gamma \approx\)</span> 6 and <span class="math inline">\(\beta = 0.99\)</span> deliver the real CDI of 6.8%, and a premium of 1.2%</li>
+<li>With 29 years, a rough 95% interval for the Brazilian premium runs from −8% to 14%</li>
+<li>Does Brazil solve the puzzle, or is the sample too short to see it?</li>
+</ul>
+<div class="source">
+<p>Source: Ken French and FRED; B3, BCB, IBGE and World Bank</p>
+</div>
+</div>
+</section>
+<section id="ways-out" class="slide level2">
+<h2>Ways Out</h2>
+<p><span class="math display">\[
+\E_t[r_{i,t+1}] - r_{f,t} + \tfrac{1}{2} \sigma_i^2 = \gamma\, \sigma_{ic}
+\]</span></p>
+<style>.reveal #ways-out table thead th:first-child { width: 18%; }</style>
+<table class="caption-top">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 38%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What to change</th>
+<th style="text-align: left;">The idea</th>
+<th style="text-align: left;">Where to start</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Preferences</td>
+<td style="text-align: left;">Habits: risk aversion rises in bad times</td>
+<td style="text-align: left;"><span class="citation" data-cites="CampbellCochrane1999">Campbell and Cochrane (<a href="#/references" role="doc-biblioref" onclick="">1999</a>)</span>, <span class="citation" data-cites="MenzlySantosVeronesi2004">Menzly et al. (<a href="#/references" role="doc-biblioref" onclick="">2004</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Preferences</td>
+<td style="text-align: left;">Separate risk aversion from the EIS</td>
+<td style="text-align: left;"><span class="citation" data-cites="EpsteinZin1989">Epstein and Zin (<a href="#/references" role="doc-biblioref" onclick="">1989</a>)</span>, <span class="citation" data-cites="Weil1989">Weil (<a href="#/references" role="doc-biblioref" onclick="">1989</a>)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Preferences</td>
+<td style="text-align: left;">Loss aversion over financial wealth</td>
+<td style="text-align: left;"><span class="citation" data-cites="BarberisHuangSantos2001">Barberis et al. (<a href="#/references" role="doc-biblioref" onclick="">2001</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Consumption risk</td>
+<td style="text-align: left;">Rare disasters: the terms our lemma dropped</td>
+<td style="text-align: left;"><span class="citation" data-cites="Rietz1988">Rietz (<a href="#/references" role="doc-biblioref" onclick="">1988</a>)</span>, <span class="citation" data-cites="Barro2006">Barro (<a href="#/references" role="doc-biblioref" onclick="">2006</a>)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Consumption risk</td>
+<td style="text-align: left;">Disaster risk that moves over time</td>
+<td style="text-align: left;"><span class="citation" data-cites="Wachter2013">Wachter (<a href="#/references" role="doc-biblioref" onclick="">2013</a>)</span>, <span class="citation" data-cites="Gabaix2012">Gabaix (<a href="#/references" role="doc-biblioref" onclick="">2012</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Consumption risk</td>
+<td style="text-align: left;">Small, persistent shocks to expected growth</td>
+<td style="text-align: left;"><span class="citation" data-cites="BansalYaron2004">Bansal and Yaron (<a href="#/references" role="doc-biblioref" onclick="">2004</a>)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Whose consumption</td>
+<td style="text-align: left;">Uninsurable income risk</td>
+<td style="text-align: left;"><span class="citation" data-cites="ConstantinidesDuffie1996">Constantinides and Duffie (<a href="#/references" role="doc-biblioref" onclick="">1996</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Whose consumption</td>
+<td style="text-align: left;">Few households hold stocks</td>
+<td style="text-align: left;"><span class="citation" data-cites="MankiwZeldes1991">Mankiw and Zeldes (<a href="#/references" role="doc-biblioref" onclick="">1991</a>)</span>, <span class="citation" data-cites="VissingJorgensen2002">Vissing-Jørgensen (<a href="#/references" role="doc-biblioref" onclick="">2002</a>)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Whose consumption</td>
+<td style="text-align: left;">Intermediaries are the marginal investors</td>
+<td style="text-align: left;"><span class="citation" data-cites="HeKrishnamurthy2013">He and Krishnamurthy (<a href="#/references" role="doc-biblioref" onclick="">2013</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The target</td>
+<td style="text-align: left;">A lucky century for US stocks</td>
+<td style="text-align: left;"><span class="citation" data-cites="JorionGoetzmann1999">Jorion and Goetzmann (<a href="#/references" role="doc-biblioref" onclick="">1999</a>)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="takeaways" class="slide level2">
+<h2>Takeaways</h2>
+<ul>
+<li>Complete markets and identical power utility: <span class="math inline">\(m_{t+1} = \beta\, (C_{t+1}/C_t)^{-\gamma}\)</span></li>
+<li>Risk-free rate: <span class="math inline">\(r_{f,t} = -\log \beta + \gamma\, \E_t[\Delta c_{t+1}] - \tfrac{1}{2} \gamma^2 \sigma_c^2\)</span></li>
+<li>Risk premium: <span class="math inline">\(\E_t[r_{i,t+1}] - r_{f,t} + \tfrac{1}{2} \sigma_i^2 = \gamma\, \sigma_{ic}\)</span>. The maximum Sharpe ratio is about <span class="math inline">\(\gamma\, \sigma_c\)</span></li>
+<li>US, 1948–2025: a premium of 8.5% with consumption volatility of 1.9%</li>
+<li>That needs <span class="math inline">\(\gamma\)</span> of 26 at the very least, and 71 with the correlation in the data</li>
+<li>Mehra-Prescott, <span class="math inline">\(\gamma \leq 10\)</span>, <span class="math inline">\(\beta &lt; 1\)</span>, rate below 4%: a premium of at most 0.37%</li>
+<li>A large <span class="math inline">\(\gamma\)</span> fixes the premium and sends the real rate to about 43%</li>
+<li>Power utility ties the elasticity of intertemporal substitution to <span class="math inline">\(1/\gamma\)</span></li>
+<li>Brazil: 29 years cannot pin down the premium, and a moderate <span class="math inline">\(\gamma\)</span> fits the real rate</li>
+</ul>
+</section>
+<section id="section-6" class="slide level2 standout" data-background-color="var(--slate)" data-visibility="uncounted">
+<h2>&nbsp;</h2>
+<div class="standout-body">
+<p>Questions?</p>
+</div>
+</section>
+<section id="references" class="slide level2 scrollable smaller" data-visibility="uncounted">
+<h2>References</h2>
+<p><strong>Readings:</strong> (C), chapters 1 and 21; (Camp), chapter 6</p>
+<div id="refs" class="references csl-bib-body hanging-indent" style="font-size: 0.68em;" role="list">
+<div id="ref-BansalYaron2004" class="csl-entry" role="listitem">
+Bansal, Ravi, and Amir Yaron. 2004. <span>“Risks for the Long Run: A Potential Resolution of Asset Pricing Puzzles.”</span> <em>The Journal of Finance</em> 59 (4): 1481–509. <a href="https://doi.org/10.1111/j.1540-6261.2004.00670.x">https://doi.org/10.1111/j.1540-6261.2004.00670.x</a>.
+</div>
+<div id="ref-BarberisHuangSantos2001" class="csl-entry" role="listitem">
+Barberis, Nicholas, Ming Huang, and Tano Santos. 2001. <span>“Prospect Theory and Asset Prices.”</span> <em>The Quarterly Journal of Economics</em> 116 (1): 1–53. <a href="https://doi.org/10.1162/003355301556310">https://doi.org/10.1162/003355301556310</a>.
+</div>
+<div id="ref-Barro2006" class="csl-entry" role="listitem">
+Barro, Robert J. 2006. <span>“Rare Disasters and Asset Markets in the Twentieth Century.”</span> <em>The Quarterly Journal of Economics</em> 121 (3): 823–66. <a href="https://doi.org/10.1162/qjec.121.3.823">https://doi.org/10.1162/qjec.121.3.823</a>.
+</div>
+<div id="ref-campbell_financial_2018" class="csl-entry" role="listitem">
+Campbell, John Y. 2018. <em>Financial Decisions and Markets: A Course in Asset Pricing</em>. Princeton University Press.
+</div>
+<div id="ref-CampbellCochrane1999" class="csl-entry" role="listitem">
+Campbell, John Y., and John H. Cochrane. 1999. <span>“By Force of Habit: A Consumption-Based Explanation of Aggregate Stock Market Behavior.”</span> <em>Journal of Political Economy</em> 107 (2): 205–51. <a href="https://doi.org/10.1086/250059">https://doi.org/10.1086/250059</a>.
+</div>
+<div id="ref-ConstantinidesDuffie1996" class="csl-entry" role="listitem">
+Constantinides, George M., and Darrell Duffie. 1996. <span>“Asset Pricing with Heterogeneous Consumers.”</span> <em>Journal of Political Economy</em> 104 (2): 219–40. <a href="https://doi.org/10.1086/262023">https://doi.org/10.1086/262023</a>.
+</div>
+<div id="ref-EpsteinZin1989" class="csl-entry" role="listitem">
+Epstein, Larry, and Stanley Zin. 1989. <span>“Substitution, Risk Aversion, and the Temporal Behavior of Consumption and Asset Returns: A Theoretical Framework.”</span> <em>Econometrica</em> 57 (4): 937–69. <a href="https://EconPapers.repec.org/RePEc:ecm:emetrp:v:57:y:1989:i:4:p:937-69">https://EconPapers.repec.org/RePEc:ecm:emetrp:v:57:y:1989:i:4:p:937-69</a>.
+</div>
+<div id="ref-Gabaix2012" class="csl-entry" role="listitem">
+Gabaix, Xavier. 2012. <span>“Variable Rare Disasters: An Exactly Solved Framework for Ten Puzzles in Macro-Finance.”</span> <em>The Quarterly Journal of Economics</em> 127 (2): 645–700. <a href="https://doi.org/10.1093/qje/qjs001">https://doi.org/10.1093/qje/qjs001</a>.
+</div>
+<div id="ref-HansenSingleton1983" class="csl-entry" role="listitem">
+Hansen, Lars Peter, and Kenneth J. Singleton. 1983. <span>“Stochastic Consumption, Risk Aversion, and the Temporal Behavior of Asset Returns.”</span> <em>Journal of Political Economy</em> 91 (2): 249–65. <a href="https://doi.org/10.1086/261141">https://doi.org/10.1086/261141</a>.
+</div>
+<div id="ref-HeKrishnamurthy2013" class="csl-entry" role="listitem">
+He, Zhiguo, and Arvind Krishnamurthy. 2013. <span>“Intermediary Asset Pricing.”</span> <em>American Economic Review</em> 103 (2): 732–70. <a href="https://doi.org/10.1257/aer.103.2.732">https://doi.org/10.1257/aer.103.2.732</a>.
+</div>
+<div id="ref-JorionGoetzmann1999" class="csl-entry" role="listitem">
+Jorion, Philippe, and William N. Goetzmann. 1999. <span>“Global Stock Markets in the Twentieth Century.”</span> <em>The Journal of Finance</em> 54 (3): 953–80. <a href="https://doi.org/10.1111/0022-1082.00133">https://doi.org/10.1111/0022-1082.00133</a>.
+</div>
+<div id="ref-Lucas1978" class="csl-entry" role="listitem">
+Lucas, Robert E. 1978. <span>“Asset Prices in an Exchange Economy.”</span> <em>Econometrica</em> 46 (6): 1429. <a href="https://doi.org/10.2307/1913837">https://doi.org/10.2307/1913837</a>.
+</div>
+<div id="ref-MankiwZeldes1991" class="csl-entry" role="listitem">
+Mankiw, N. Gregory, and Stephen P. Zeldes. 1991. <span>“The Consumption of Stockholders and Nonstockholders.”</span> <em>Journal of Financial Economics</em> 29 (1): 97–112. <a href="https://doi.org/10.1016/0304-405X(91)90015-C">https://doi.org/10.1016/0304-405X(91)90015-C</a>.
+</div>
+<div id="ref-Mehra1985" class="csl-entry" role="listitem">
+Mehra, Rajnish, and Edward C. Prescott. 1985. <span>“The Equity Premium: A Puzzle.”</span> <em>Journal of Monetary Economics</em> 15 (2): 145–61. <a href="https://doi.org/10.1016/0304-3932(85)90061-3">https://doi.org/10.1016/0304-3932(85)90061-3</a>.
+</div>
+<div id="ref-MenzlySantosVeronesi2004" class="csl-entry" role="listitem">
+Menzly, Lior, Tano Santos, and Pietro Veronesi. 2004. <span>“Understanding Predictability.”</span> <em>Journal of Political Economy</em> 112 (1): 1–47. <a href="https://doi.org/10.1086/379934">https://doi.org/10.1086/379934</a>.
+</div>
+<div id="ref-Rietz1988" class="csl-entry" role="listitem">
+Rietz, Thomas A. 1988. <span>“The Equity Risk Premium: A Solution.”</span> <em>Journal of Monetary Economics</em> 22 (1): 117–31. <a href="https://doi.org/10.1016/0304-3932(88)90172-9">https://doi.org/10.1016/0304-3932(88)90172-9</a>.
+</div>
+<div id="ref-VissingJorgensen2002" class="csl-entry" role="listitem">
+Vissing-Jørgensen, Annette. 2002. <span>“Limited Asset Market Participation and the Elasticity of Intertemporal Substitution.”</span> <em>Journal of Political Economy</em> 110 (4): 825–53. <a href="https://doi.org/10.1086/340782">https://doi.org/10.1086/340782</a>.
+</div>
+<div id="ref-Wachter2013" class="csl-entry" role="listitem">
+Wachter, Jessica A. 2013. <span>“Can Time-Varying Risk of Rare Disasters Explain Aggregate Stock Market Volatility?”</span> <em>The Journal of Finance</em> 68 (3): 987–1035. <a href="https://doi.org/10.1111/jofi.12018">https://doi.org/10.1111/jofi.12018</a>.
+</div>
+<div id="ref-Weil1989" class="csl-entry" role="listitem">
+Weil, Philippe. 1989. <span>“The Equity Premium Puzzle and the Risk-Free Rate Puzzle.”</span> <em>Journal of Monetary Economics</em> 24 (3): 401–21. <a href="https://doi.org/10.1016/0304-3932(89)90028-7">https://doi.org/10.1016/0304-3932(89)90028-7</a>.
+</div>
+</div>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="lecture04_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="lecture04_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="lecture04_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="lecture04_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="lecture04_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="lecture04_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="lecture04_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="lecture04_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="lecture04_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="lecture04_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 4.0e-2,
+
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+
+        maxScale: 2,
+
+        math: {
+          mathjax: '../_libs/mathjax/tex-chtml.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script type="ojs-module-contents">
+    eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIExvY2FsIGNvcGllcyBvZiB0aGUgT0pTIGxpYnJhcmllcywgc28gd2lkZ2V0cyB3b3JrIG9mZmxpbmUgKHNlZSBfbGlicy9SRUFETUUubWQpLlxuLy8gVGhlc2UgY2VsbHMgc2hhZG93IFF1YXJ0bydzIGJ1aWx0LWlucywgd2hpY2ggd291bGQgbG9hZCB0aGUgc2FtZSBmaWxlcyBmcm9tIGEgQ0ROLlxub2pzTG9jYWwgPSByZXF1aXJlLmFsaWFzKHtcbiAgXCJkM0A3LjguNS9kaXN0L2QzLm1pbi5qc1wiOiBcIi4uL19saWJzL29qcy9kMy03LjguNS5taW4uanNcIixcbiAgXCJodGxAMC4zLjEvZGlzdC9odGwubWluLmpzXCI6IFwiLi4vX2xpYnMvb2pzL2h0bC0wLjMuMS5taW4uanNcIlxufSlcbmQzID0gb2pzTG9jYWwoXCJkM0A3LjguNS9kaXN0L2QzLm1pbi5qc1wiKVxuaHRsID0gb2pzTG9jYWwoXCJodGxAMC4zLjEvZGlzdC9odGwubWluLmpzXCIpXG5odG1sID0gaHRsLmh0bWxcbnN2ZyA9IGh0bC5zdmdcblBsb3QgPSBvanNMb2NhbChcIi4uL19saWJzL29qcy9wbG90LTAuNi4xMS51bWQubWluLmpzXCIpXG5JbnB1dHMgPSBvanNMb2NhbChcIi4uL19saWJzL29qcy9pbnB1dHMtMC4xMC42Lm1pbi5qc1wiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gQ2FsaWJyYXRpb24gb2YgTWVocmEgYW5kIFByZXNjb3R0ICgxOTg1KTogbWVhbiwgc3RhbmRhcmQgZGV2aWF0aW9uIGFuZCBwZXJzaXN0ZW5jZSBvZiBjb25zdW1wdGlvbiBncm93dGhcbm1wUGFyID0gKHttdTogMC4wMTgsIGRlbHRhOiAwLjAzNiwgcGhpOiAwLjQzfSlcblxuLy8gQSBoYXMgZW50cmllcyBiZXRhICogcGhpX2lqICogbGFtYmRhX2peKDEgLSBnYW1tYSkuIEl0IGlzIHBvc2l0aXZlLCBzbyBpdHMgc3BlY3RyYWwgcmFkaXVzIGlzIGl0cyBsYXJnZXIgZWlnZW52YWx1ZVxuZnVuY3Rpb24gbXBNYXRyaXgoZ2FtLCBiZXRhKSB7XG4gIGNvbnN0IHttdSwgZGVsdGEsIHBoaX0gPSBtcFBhclxuICBjb25zdCBsYW0gPSBbMSArIG11ICsgZGVsdGEsIDEgKyBtdSAtIGRlbHRhXVxuICBjb25zdCBQaGkgPSBbW3BoaSwgMSAtIHBoaV0sIFsxIC0gcGhpLCBwaGldXVxuICBjb25zdCBBID0gUGhpLm1hcChyb3cgPT4gcm93Lm1hcCgocCwgaikgPT4gYmV0YSAqIHAgKiBsYW1bal0gKiogKDEgLSBnYW0pKSlcbiAgY29uc3QgdHIgPSBBWzBdWzBdICsgQVsxXVsxXSwgZGV0ID0gQVswXVswXSAqIEFbMV1bMV0gLSBBWzBdWzFdICogQVsxXVswXVxuICByZXR1cm4ge2xhbSwgUGhpLCBBLCByYWRpdXM6ICh0ciArIE1hdGguc3FydCh0ciAqIHRyIC0gNCAqIGRldCkpIC8gMn1cbn1cblxuLy8gQXZlcmFnZSBuZXQgcmlzay1mcmVlIHJhdGUsIGF2ZXJhZ2UgcHJlbWl1bSBhbmQgcHJpY2UtZGl2aWRlbmQgcmF0aW8gYnkgc3RhdGUuIG51bGw6IHRoZSBwcmljZSBvZiB0aGUgdHJlZSBpcyBpbmZpbml0ZVxuZnVuY3Rpb24gbXBTb2x2ZShnYW0sIGJldGEpIHtcbiAgY29uc3Qge2xhbSwgUGhpLCBBLCByYWRpdXN9ID0gbXBNYXRyaXgoZ2FtLCBiZXRhKVxuICBpZiAocmFkaXVzID49IDEpIHJldHVybiBudWxsXG4gIGNvbnN0IGIgPSBBLm1hcChyb3cgPT4gcm93WzBdICsgcm93WzFdKSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC8vIEEgdGltZXMgYSB2ZWN0b3Igb2Ygb25lc1xuICBjb25zdCBkID0gKDEgLSBBWzBdWzBdKSAqICgxIC0gQVsxXVsxXSkgLSBBWzBdWzFdICogQVsxXVswXSAgICAgICAgICAvLyBkZXQoSSAtIEEpXG4gIGNvbnN0IGYgPSBbKCgxIC0gQVsxXVsxXSkgKiBiWzBdICsgQVswXVsxXSAqIGJbMV0pIC8gZCwgKEFbMV1bMF0gKiBiWzBdICsgKDEgLSBBWzBdWzBdKSAqIGJbMV0pIC8gZF1cbiAgY29uc3QgUmYgPSBQaGkubWFwKHJvdyA9PiAxIC8gKGJldGEgKiAocm93WzBdICogbGFtWzBdICoqIC1nYW0gKyByb3dbMV0gKiBsYW1bMV0gKiogLWdhbSkpKVxuICBjb25zdCBSID0gUGhpLm1hcCgocm93LCBpKSA9PiAocm93WzBdICogbGFtWzBdICogKGZbMF0gKyAxKSArIHJvd1sxXSAqIGxhbVsxXSAqIChmWzFdICsgMSkpIC8gZltpXSlcbiAgY29uc3QgcmYgPSAoUmZbMF0gKyBSZlsxXSkgLyAyIC0gMSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLy8gdGhlIHN0YXRpb25hcnkgZGlzdHJpYnV0aW9uIGlzICgxLzIsIDEvMilcbiAgcmV0dXJuIHtnYW0sIGJldGEsIHJmLCBwcmVtOiAoUlswXSArIFJbMV0pIC8gMiAtIDEgLSByZiwgZn1cbn1cblxuLy8gQm91bmRhcnkgb2YgdGhlIGFkbWlzc2libGUgc2V0IChnYW1tYSA8PSAxMCwgYmV0YSA8IDEpLCBhcyBhIGNsb3NlZCBwb2x5Z29uIG9mIHtyZiwgcHJlbX0gcG9pbnRzXG5mdW5jdGlvbiBtcFJlZ2lvbigpIHtcbiAgY29uc3QgcHRzID0gW11cbiAgZm9yIChsZXQgayA9IDE7IGsgPD0gMjAwOyBrKyspIHsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLy8gbGVmdCBlZGdlOiB0aGUgbGFyZ2VzdCBhZG1pc3NpYmxlIGJldGFcbiAgICBjb25zdCBnYW0gPSAwLjA1ICoga1xuICAgIHB0cy5wdXNoKG1wU29sdmUoZ2FtLCAwLjk5OTkgKiBNYXRoLm1pbigxLCAxIC8gbXBNYXRyaXgoZ2FtLCAxKS5yYWRpdXMpKSlcbiAgfVxuICBmb3IgKGxldCBrID0gMTsgayA8PSA0MDsgaysrKSBwdHMucHVzaChtcFNvbHZlKDEwLCAwLjk5OTkgLSAwLjAwNSAqIGspKSAvLyB0b3AgZWRnZTogZ2FtbWEgPSAxMCwgYmV0YSBmYWxscyB0byAwLjgwXG4gIHJldHVybiBbLi4ucHRzLCB7cmY6IHB0c1twdHMubGVuZ3RoIC0gMV0ucmYsIHByZW06IDB9LCB7cmY6IHB0c1swXS5yZiwgcHJlbTogMH0sIHB0c1swXV1cbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBtcCA9IElucHV0cy5mb3JtKHtcbiAgZ2FtOiBJbnB1dHMucmFuZ2UoWzAuNSwgNDBdLCB7dmFsdWU6IDIsIHN0ZXA6IDAuNSwgbGFiZWw6IFwiUmlzayBhdmVyc2lvbiDOs1wifSksXG4gIGJldGE6IElucHV0cy5yYW5nZShbMC45MCwgMS4xNV0sIHt2YWx1ZTogMC45OSwgc3RlcDogMC4wMDUsIGxhYmVsOiBcIkRpc2NvdW50IGZhY3RvciDOslwifSlcbn0sIHt0ZW1wbGF0ZTogKHtnYW0sIGJldGF9KSA9PiB7XG4gIGZvciAoY29uc3QgW2VsLCB3XSBvZiBbW2dhbSwgXCIxNzBweFwiXSwgW2JldGEsIFwiMTkwcHhcIl1dKSB7XG4gICAgZWwuc3R5bGUuc2V0UHJvcGVydHkoXCItLWlucHV0LXdpZHRoXCIsIFwiMzEwcHhcIilcbiAgICBlbC5zdHlsZS5zZXRQcm9wZXJ0eShcIi0tbGFiZWwtd2lkdGhcIiwgdylcbiAgICBlbC5zdHlsZS5tYXhXaWR0aCA9IFwibm9uZVwiXG4gIH1cbiAgcmV0dXJuIGh0bWxgPGRpdiBzdHlsZT1cImRpc3BsYXk6IGZsZXg7IGp1c3RpZnktY29udGVudDogY2VudGVyOyBhbGlnbi1pdGVtczogY2VudGVyOyBjb2x1bW4tZ2FwOiA0MHB4XCI+JHtnYW19JHtiZXRhfTwvZGl2PmBcbn19KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibXBOb3cgPSBtcFNvbHZlKG1wLmdhbSwgbXAuYmV0YSlcblxuLy8gVGhlIHJhbmdlIE1laHJhIGFuZCBQcmVzY290dCBhbGxvd1xubXBJbnNpZGUgPSBtcC5nYW0gPD0gMTAgJiYgbXAuYmV0YSA8IDEgLSAxZS05XG5cbm1wQ29sb3IgPSBtcEluc2lkZSA/IFwiI0VCODExQlwiIDogXCIjQzYyODI4XCJcblxuLy8gV2hlcmUgdGhlIG1vZGVsIGdvZXMgYXMgZ2FtbWEgbW92ZXMsIGF0IHRoZSBjdXJyZW50IGJldGFcbm1wUGF0aCA9IGQzLnJhbmdlKDIsIDE2MSkubWFwKGsgPT4gbXBTb2x2ZShrIC8gNCwgbXAuYmV0YSkpLmZpbHRlcihkID0+IGQgIT09IG51bGwpXG5cbm1wQXJlYSA9IG1wUmVnaW9uKClcblxubXBEYXRhID0gKHtyZjogMC4wMDgwLCBwcmVtOiAwLjA2MTh9KVxuXG4vLyBGaXhlZCBkZWNpbWFscywgd2l0aCBhIHRydWUgbWludXMgc2lnbiBhbmQgbm8gXCLiiJIwLjBcIlxubXBGbXQgPSAoeCwgaykgPT4gKE1hdGguYWJzKHgpIDwgMC41ICogMTAgKiogLWsgPyAwIDogeCkudG9GaXhlZChrKS5yZXBsYWNlKFwiLVwiLCBcIuKIklwiKVxuXG5odG1sYDxkaXYgc3R5bGU9XCJ0ZXh0LWFsaWduOiBjZW50ZXI7IGZvbnQtc2l6ZTogMThweDsgbGluZS1oZWlnaHQ6IDI4cHg7IGhlaWdodDogMjhweDsgbWFyZ2luOiA0cHggMDsgd2hpdGUtc3BhY2U6IG5vd3JhcFwiPlxuICAke21wTm93ID09PSBudWxsID8gaHRtbGA8YiBzdHlsZT1cImNvbG9yOiAjQzYyODI4XCI+Tm8gZXF1aWxpYnJpdW06IHRoZSBwcmljZSBvZiB0aGUgdHJlZSBpcyBpbmZpbml0ZTwvYj5gIDogaHRtbGA8c3Bhbj5cbiAgUmlzay1mcmVlIHJhdGU6IDxiIHN0eWxlPVwiY29sb3I6ICR7bXBDb2xvcn1cIj4ke21wRm10KDEwMCAqIG1wTm93LnJmLCAxKX0lPC9iPlxuICAmbmJzcDvCtyZuYnNwOyBFcXVpdHkgcHJlbWl1bTogPGIgc3R5bGU9XCJjb2xvcjogJHttcENvbG9yfVwiPiR7bXBGbXQoMTAwICogbXBOb3cucHJlbSwgMil9JTwvYj5cbiAgJm5ic3A7wrcmbmJzcDsgUHJpY2UtZGl2aWRlbmQgcmF0aW86ICR7bXBGbXQobXBOb3cuZlswXSwgMSl9IGFmdGVyIGhpZ2ggZ3Jvd3RoLCAke21wRm10KG1wTm93LmZbMV0sIDEpfSBhZnRlciBsb3dcbiAgJHttcEluc2lkZSA/IFwiXCIgOiBodG1sYDxzcGFuIHN0eWxlPVwiY29sb3I6ICNDNjI4MjhcIj4mbmJzcDvCtyZuYnNwOyBPdXRzaWRlIHRoZSBwYXBlcidzIHJhbmdlPC9zcGFuPmB9PC9zcGFuPmB9XG48L2Rpdj5cbiR7UGxvdC5wbG90KHtcbiAgd2lkdGg6IDExMDAsIGhlaWdodDogMzQ2LCBtYXJnaW5MZWZ0OiA3NSwgbWFyZ2luQm90dG9tOiA1NCwgbWFyZ2luUmlnaHQ6IDIwLCBtYXJnaW5Ub3A6IDEwLFxuICBzdHlsZToge2ZvbnRTaXplOiBcIjE4cHhcIiwgZm9udEZhbWlseTogXCJBcmlhbCwgQXJpbW8sIHNhbnMtc2VyaWZcIn0sXG4gIHg6IHtsYWJlbDogXCJBdmVyYWdlIHJpc2stZnJlZSByYXRlXCIsIGxhYmVsQW5jaG9yOiBcImNlbnRlclwiLCBsYWJlbEFycm93OiBcIm5vbmVcIiwgZG9tYWluOiBbLTAuMDIsIDAuMjBdLCB0aWNrRm9ybWF0OiB2ID0+IGAke21wRm10KDEwMCAqIHYsIDApfSVgLCB0aWNrczogMTF9LFxuICB5OiB7bGFiZWw6IFwiQXZlcmFnZSBlcXVpdHkgcHJlbWl1bVwiLCBsYWJlbEFuY2hvcjogXCJjZW50ZXJcIiwgbGFiZWxBcnJvdzogXCJub25lXCIsIGRvbWFpbjogWzAsIDAuMTJdLCB0aWNrRm9ybWF0OiBcIiVcIiwgdGlja3M6IDZ9LFxuICBncmlkOiB0cnVlLFxuICBjbGlwOiB0cnVlLFxuICBtYXJrczogW1xuICAgIFBsb3QuZnJhbWUoe3N0cm9rZTogXCJibGFja1wifSksXG4gICAgUGxvdC5saW5lKG1wQXJlYSwge3g6IFwicmZcIiwgeTogXCJwcmVtXCIsIGZpbGw6IFwiIzAwNzJCQ1wiLCBmaWxsT3BhY2l0eTogMC4yNSwgc3Ryb2tlOiBcIiMwMDcyQkNcIiwgc3Ryb2tlV2lkdGg6IDF9KSxcbiAgICBQbG90LmxpbmUobXBQYXRoLCB7eDogXCJyZlwiLCB5OiBcInByZW1cIiwgc3Ryb2tlOiBcIiMyRDNFNTBcIiwgc3Ryb2tlV2lkdGg6IDEuNSwgc3Ryb2tlT3BhY2l0eTogMC42fSksXG4gICAgUGxvdC50ZXh0KFtcIs6zIOKJpCAxMCBhbmQgzrIgPCAxXCJdLCB7eDogMC4xOTgsIHk6IDAuMDM2LCB0ZXh0QW5jaG9yOiBcImVuZFwiLCB0ZXh0OiBkID0+IGQsIGZpbGw6IFwiIzAwNzJCQ1wiLCBzdHJva2U6IFwid2hpdGVcIiwgc3Ryb2tlV2lkdGg6IDV9KSxcbiAgICBQbG90LmRvdChbbXBEYXRhXSwge3g6IFwicmZcIiwgeTogXCJwcmVtXCIsIHI6IDgsIGZpbGw6IFwiIzJEM0U1MFwifSksXG4gICAgUGxvdC50ZXh0KFttcERhdGFdLCB7eDogXCJyZlwiLCB5OiBcInByZW1cIiwgZHg6IDE2LCB0ZXh0QW5jaG9yOiBcInN0YXJ0XCIsIHRleHQ6ICgpID0+IFwiRGF0YSwgMTg4OeKAkzE5NzhcIiwgZmlsbDogXCIjMkQzRTUwXCIsIHN0cm9rZTogXCJ3aGl0ZVwiLCBzdHJva2VXaWR0aDogNSwgZm9udFdlaWdodDogXCJib2xkXCJ9KSxcbiAgICBQbG90LmRvdChtcE5vdyA9PT0gbnVsbCA/IFtdIDogW21wTm93XSwge3g6IFwicmZcIiwgeTogXCJwcmVtXCIsIHI6IDEwLCBmaWxsOiBtcENvbG9yLCBzdHJva2U6IFwid2hpdGVcIiwgc3Ryb2tlV2lkdGg6IDJ9KVxuICBdXG59KX1gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ21wJykifV19
+    </script>
+    <script type="module">
+    if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+    window._ojs.paths.runtimeToDoc = "../../..";
+    window._ojs.paths.runtimeToRoot = "../../../..";
+    window._ojs.paths.docToRoot = "..";
+    window._ojs.selfContained = false;
+    window._ojs.runtime.interpretFromScriptTags();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          const newWindowLabel = "(opens in a new tab)";
+          const newWindowNoteId = "quarto-ext-newwindow-label";
+          // Links reference one hidden label through aria-describedby, so the
+          // announcement never changes their accessible name.
+          var describeNewWindow = (link) => {
+            if (!window.document.getElementById(newWindowNoteId)) {
+              var newWindowNote = window.document.createElement("span");
+              newWindowNote.id = newWindowNoteId;
+              newWindowNote.hidden = true;
+              newWindowNote.textContent = newWindowLabel;
+              window.document.body.appendChild(newWindowNote);
+            }
+            var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+            if (!describedBy.includes(newWindowNoteId)) {
+              describedBy.push(newWindowNoteId);
+              link.setAttribute("aria-describedby", describedBy.join(" "));
+            }
+          }
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
+                describeNewWindow(link);
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
